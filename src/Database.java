@@ -140,7 +140,7 @@ class Database extends Util implements AutoCloseable {
    synchronized Map<String, Object> backup() throws Exception {
       Map var1 = m("format", "EduTestSuite-2", "created", now());
 
-      for (String var3 : List.of("users", "groups", "materials", "tasks", "attempts", "audit", "chats", "chatMessages", "chatAttachments", "courses", "courseProgress", "tutorDialogs", "tutorMessages")) {
+      for (String var3 : List.of("users", "groups", "materials", "tasks", "attempts", "audit", "chats", "chatMessages", "chatAttachments", "chatTranslations", "courses", "courseProgress", "tutorDialogs", "tutorMessages")) {
          var1.put(var3, this.all(var3));
       }
 
@@ -149,7 +149,7 @@ class Database extends Util implements AutoCloseable {
 
    synchronized void restore(Map<String, Object> var1) throws Exception {
       check(s(var1, "format").equals("EduTestSuite-2"), "Это не резервная копия EduTest Suite 2");
-      List<String> var2 = List.of("users", "groups", "materials", "tasks", "attempts", "audit", "chats", "chatMessages", "chatAttachments", "courses", "courseProgress", "tutorDialogs", "tutorMessages");
+      List<String> var2 = List.of("users", "groups", "materials", "tasks", "attempts", "audit", "chats", "chatMessages", "chatAttachments", "chatTranslations", "courses", "courseProgress", "tutorDialogs", "tutorMessages");
 
       for (String var4 : var2) {
          HashSet var5 = new HashSet();
@@ -219,6 +219,8 @@ class Database extends Util implements AutoCloseable {
          Map chat=obj(list(var1,"chats").stream().filter(c->s(obj(c),"id").equals(s(msg,"chat"))).findFirst().orElseThrow());
          check(s(msg,"from").equals(s(chat,"teacher"))||s(msg,"from").equals(s(chat,"student")),"Отправитель сообщения не состоит в диалоге");
       }
+      HashSet messageIds=new HashSet(); for(Object value:list(var1,"chatMessages")) messageIds.add(s(obj(value),"id"));
+      for(Object value:list(var1,"chatTranslations")){Map tr=obj(value);check(messageIds.contains(s(tr,"message"))&&var19.contains(s(tr,"recipient")),"Перевод ссылается на отсутствующее сообщение или пользователя");check(List.of("ru","kk","en").contains(s(tr,"language"))&&!s(tr,"text").isBlank(),"Некорректный перевод сообщения");}
       for(Object value:list(var1,"chatAttachments")){
          Map attachment=obj(value); String chatId=req(attachment,"chat",60), owner=req(attachment,"from",60);
          check(chatIds.contains(chatId)&&var19.contains(owner),"Вложение ссылается на отсутствующий диалог или пользователя");

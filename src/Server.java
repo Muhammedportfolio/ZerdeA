@@ -5,6 +5,7 @@ import java.io.InputStream;
 import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.net.URLDecoder;
 import java.net.NetworkInterface;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -21,6 +22,7 @@ import java.util.concurrent.TimeUnit;
 class Server extends Util {
    final GoogleLink google;
    final Service svc;
+   final VoiceCalls voiceCalls;
    final Database db;
    final HttpServer http;
    final Map<String, Server.Session> sessions = new ConcurrentHashMap<>();
@@ -35,6 +37,7 @@ class Server extends Util {
          throw new IllegalStateException("База Supabase пока пуста. Сначала перенесите проверенную резервную копию H2; записи и учётные записи автоматически не создаются.");
       }
       this.svc = new Service(this.db);
+      this.voiceCalls = new VoiceCalls(this.svc);
       this.google = new GoogleLink(this.svc.ai);
 
       for (Map var5 : this.db.all("attempts")) {
@@ -53,6 +56,7 @@ class Server extends Util {
       this.timer.scheduleAtFixedRate(() -> {
          try {
             this.svc.expire();
+            this.voiceCalls.expire();
             this.sessions.entrySet().removeIf(var0 -> var0.getValue().expires < now());
          } catch (Exception var2x) {
             System.err.println("Timer: " + var2x.getClass().getSimpleName());
@@ -75,7 +79,7 @@ class Server extends Util {
          }
       }
 
-      return m("shared", var2, "addresses", var1, "database", this.db.provider, "version", "2.3.0");
+      return m("shared", var2, "addresses", var1, "database", this.db.provider, "version", "2.4.0-beta.2");
    }
 
    static String cookie(HttpExchange var0, String var1) {
@@ -100,6 +104,7 @@ class Server extends Util {
                case "/", "/index.html" -> "index.html";
                case "/app.js" -> "app.js";
                case "/style.css" -> "style.css";
+               case "/ringtone.mp3" -> "ringtone.mp3";
                default -> null;
             };
             if (var26 == null) {
@@ -112,7 +117,7 @@ class Server extends Util {
                bytes(
                   var1,
                   200,
-                  var26.endsWith("js") ? "text/javascript; charset=utf-8" : (var26.endsWith("css") ? "text/css; charset=utf-8" : "text/html; charset=utf-8"),
+                  var26.endsWith("js") ? "text/javascript; charset=utf-8" : (var26.endsWith("css") ? "text/css; charset=utf-8" : (var26.endsWith("mp3") ? "audio/mpeg" : "text/html; charset=utf-8")),
                   var29,
                   null
                );
@@ -183,6 +188,7 @@ class Server extends Util {
             switch (var2) {
                case "/api/state":
                   Map var38 = this.svc.state(var9);
+                  var38.put("voiceCalls", this.voiceCalls.visible(var9));
                   var38.put("csrf", var32.csrf);
                   if (s(var9, "role").equals("teacher")) {
                      var38.put("network", this.network());
@@ -194,6 +200,16 @@ class Server extends Util {
 
                   send(var1, 200, var38);
                   return;
+               case "/api/voicecall/poll": {
+                  String query=var1.getRequestURI().getRawQuery();
+                  String callId="";
+                  if(query!=null) for(String pair:query.split("&")) {
+                     String[] kv=pair.split("=",2);
+                     if(kv.length==2&&kv[0].equals("call")) callId=URLDecoder.decode(kv[1],StandardCharsets.UTF_8);
+                  }
+                  send(var1,200,this.voiceCalls.poll(var9,callId));
+                  return;
+               }
                case "/api/backup":
                   teacher(var9);
                   bytes(var1, 200, "application/json", Json.write(this.db.backup()).getBytes(StandardCharsets.UTF_8), "ZerdeAI-backup.json");
@@ -216,6 +232,7 @@ class Server extends Util {
          }
          Object var10 = switch (var2) {
             case "/api/logout" -> {
+               this.voiceCalls.logout(s(var9,"id"));
                this.sessions.remove(var30);
                var1.getResponseHeaders().set("Set-Cookie", "edutest=; Max-Age=0; HttpOnly; SameSite=Strict; Path=/");
                yield m("ok", true);
@@ -226,14 +243,24 @@ class Server extends Util {
                yield var40;
             }
             case "/api/profile" -> this.svc.profile(var9, var6);
+            case "/api/translation/settings" -> this.svc.saveTranslationSettings(var9, var6);
+            case "/api/voicecall/start" -> this.voiceCalls.start(var9,var6);
+            case "/api/voicecall/accept" -> this.voiceCalls.accept(var9,var6);
+            case "/api/voicecall/consent" -> this.voiceCalls.consent(var9,var6);
+            case "/api/voicecall/token" -> this.voiceCalls.token(var9,var6);
+            case "/api/voicecall/relay" -> this.voiceCalls.relay(var9,var6);
+            case "/api/voicecall/stop" -> this.voiceCalls.stop(var9,var6);
             case "/api/groups/save" -> this.svc.groups(var9, var6);
             case "/api/chat/open" -> this.svc.chatOpen(var9, var6);
             case "/api/chat/send" -> this.svc.chatSend(var9, var6);
+            case "/api/chat/translate" -> this.svc.chatTranslate(var9, var6);
             case "/api/chat/read" -> this.svc.chatRead(var9, var6);
             case "/api/chat/attachment/upload" -> this.svc.chatAttachmentUpload(var9, var6);
             case "/api/chat/attachment/download" -> this.svc.chatAttachmentDownload(var9, var6);
             case "/api/course/save" -> this.svc.courseSave(var9, var6);
+            case "/api/course/generate" -> this.svc.courseGenerate(var9, var6);
             case "/api/course/progress" -> this.svc.courseProgress(var9, var6);
+            case "/api/course/material/download" -> this.svc.courseMaterialDownload(var9, var6);
             case "/api/tutor/new" -> this.svc.tutorNew(var9);
             case "/api/tutor/ask" -> this.svc.tutorAsk(var9, var6);
             case "/api/tutor/delete" -> this.svc.tutorDelete(var9, var6);
@@ -252,6 +279,8 @@ class Server extends Util {
             case "/api/attempt/get" -> this.svc.attemptPublic(var9, this.svc.getAttempt(var9, req(var6, "id", 60)));
             case "/api/attempt/save" -> this.svc.autosave(var9, var6);
             case "/api/attempt/submit" -> this.svc.submit(var9, var6);
+            case "/api/code/run" -> this.svc.runCode(var9, var6);
+            case "/api/code/status" -> this.svc.compilerStatus(var9);
             case "/api/attempt/review" -> this.svc.review(var9, var6);
             case "/api/grade" -> this.svc.correctGrade(var9, var6);
             case "/api/google/setup" -> {
@@ -329,7 +358,7 @@ class Server extends Util {
       var0.getResponseHeaders()
          .set(
             "Content-Security-Policy",
-            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'"
+            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' wss://generativelanguage.googleapis.com; frame-ancestors 'none'"
          );
       if (var4 != null) {
          var0.getResponseHeaders().set("Content-Disposition", "attachment; filename=\"" + var4 + "\"");

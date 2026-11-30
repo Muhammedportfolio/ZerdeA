@@ -5,6 +5,14 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Base64;
 import java.util.Set;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
+import javax.sound.sampled.AudioFormat;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.DataLine;
+import javax.sound.sampled.Mixer;
+import javax.sound.sampled.SourceDataLine;
+import javax.sound.sampled.TargetDataLine;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.concurrent.Worker.State;
@@ -25,6 +33,7 @@ public class DesktopWindow extends Application {
    DesktopWindow.Bridge bridge;
    Server local;
    Tunnel tunnel;
+   WebView webView;
 
    public void start(Stage var1) {
       String var2 = System.getProperty("edutest.url", "");
@@ -52,6 +61,7 @@ public class DesktopWindow extends Application {
 
       var1.getIcons().add(new Image(DesktopWindow.class.getResourceAsStream("/assets/icon.png")));
       WebView var8 = new WebView();
+      this.webView = var8;
       var8.getEngine().setJavaScriptEnabled(true);
       var8.getEngine().setConfirmHandler(var0 -> {
          Alert var1x = new Alert(AlertType.CONFIRMATION, var0, new ButtonType[]{ButtonType.YES, ButtonType.NO});
@@ -99,6 +109,10 @@ public class DesktopWindow extends Application {
    }
 
    public void stop() {
+      if (this.bridge != null) {
+         this.bridge.stopMicrophone();
+         this.bridge.stopAudio();
+      }
       if (this.tunnel != null) {
          this.tunnel.close();
       }
@@ -120,6 +134,13 @@ public class DesktopWindow extends Application {
    public static class Bridge {
       final Stage stage;
       final DesktopWindow owner;
+      private volatile TargetDataLine microphone;
+      private volatile String microphoneError = "";
+      private volatile SourceDataLine speaker;
+      private final BlockingQueue<byte[]> speakerQueue = new ArrayBlockingQueue<>(6);
+      private volatile boolean speakerWorkerRunning;
+      private volatile Thread speakerWorker;
+      private volatile String speakerError = "";
 
       Bridge(Stage var1, DesktopWindow var2) {
          this.stage = var1;
@@ -128,6 +149,16 @@ public class DesktopWindow extends Application {
 
       public boolean hasOnlineSite() {
          return this.owner.local != null;
+      }
+
+      public boolean startDockerDesktop() throws Exception {
+         String local = System.getenv("LOCALAPPDATA");
+         String programFiles = System.getenv("ProgramFiles");
+         Path executable = local == null ? Path.of(System.getProperty("user.home"), "AppData", "Local", "Programs", "DockerDesktop", "Docker Desktop.exe") : Path.of(local, "Programs", "DockerDesktop", "Docker Desktop.exe");
+         if (!Files.isRegularFile(executable) && programFiles != null) executable = Path.of(programFiles, "Docker", "Docker", "Docker Desktop.exe");
+         if (!Files.isRegularFile(executable)) throw new IllegalStateException("Docker Desktop не найден. Запустите его из меню Пуск.");
+         new ProcessBuilder(executable.toString()).start();
+         return true;
       }
 
       public String onlineState() {
@@ -156,6 +187,164 @@ public class DesktopWindow extends Application {
                var2.putString(var1.url());
                Clipboard.getSystemClipboard().setContent(var2);
             }
+         }
+      }
+
+      public void openOnline() {
+         if (this.owner.tunnel == null) return;
+         String url = this.owner.tunnel.snapshot().url();
+         if (!Tunnel.ADDRESS.matcher(url).matches()) return;
+         try {
+            Desktop.getDesktop().browse(URI.create(url));
+         } catch (Exception error) {
+            Platform.runLater(() -> new Alert(AlertType.INFORMATION, "Откройте в Chrome или Edge: " + url, new ButtonType[0]).showAndWait());
+         }
+      }
+
+      public String microphoneDevices() {
+         java.util.ArrayList<java.util.Map<String,Object>> devices = new java.util.ArrayList<>();
+         devices.add(Util.m("id", "default", "label", "Устройство по умолчанию"));
+         Mixer.Info[] mixers = AudioSystem.getMixerInfo();
+         for (int i = 0; i < mixers.length; i++) {
+            try {
+               if (AudioSystem.getMixer(mixers[i]).getTargetLineInfo().length > 0) {
+                  devices.add(Util.m("id", String.valueOf(i), "label", mixers[i].getName()));
+               }
+            } catch (Exception ignored) {}
+         }
+         return Json.write(devices);
+      }
+
+      public synchronized boolean startMicrophone(String deviceId) {
+         if (this.microphone != null && this.microphone.isOpen()) return true;
+         try {
+            AudioFormat format = new AudioFormat(16000.0f, 16, 1, true, false);
+            DataLine.Info info = new DataLine.Info(TargetDataLine.class, format);
+            TargetDataLine line;
+            if (deviceId == null || deviceId.isBlank() || deviceId.equals("default")) {
+               line = AudioSystem.getTargetDataLine(format);
+            } else {
+               int mixerIndex = Integer.parseInt(deviceId);
+               Mixer.Info[] mixers = AudioSystem.getMixerInfo();
+               if (mixerIndex < 0 || mixerIndex >= mixers.length) throw new IllegalArgumentException("Устройство микрофона больше недоступно.");
+               line = (TargetDataLine)AudioSystem.getMixer(mixers[mixerIndex]).getLine(info);
+            }
+            line.open(format, 8192);
+            line.start();
+            this.microphone = line;
+            Thread worker = new Thread(() -> this.streamMicrophone(line), "zerde-microphone");
+            worker.setDaemon(true);
+            worker.start();
+            this.microphoneError = "";
+            return true;
+         } catch (Exception error) {
+            this.microphone = null;
+            this.microphoneError = error.getMessage() == null ? "Микрофон недоступен." : error.getMessage();
+            return false;
+         }
+      }
+
+      public String microphoneError() { return this.microphoneError; }
+
+      private void streamMicrophone(TargetDataLine line) {
+         byte[] buffer = new byte[3200];
+         try {
+            while (this.microphone == line && line.isOpen()) {
+               int count = line.read(buffer, 0, buffer.length);
+               int length = count & ~1;
+               if (length <= 0) continue;
+               String audio = Base64.getEncoder().encodeToString(java.util.Arrays.copyOf(buffer, length));
+               Platform.runLater(() -> {
+                  if (this.owner.webView != null) {
+                     this.owner.webView.getEngine().executeScript("if(window.nativeMicChunk)window.nativeMicChunk('" + audio + "')");
+                  }
+               });
+            }
+         } catch (Exception error) {
+            if (this.microphone == line) {
+               Platform.runLater(() -> {
+                  if (this.owner.webView != null) this.owner.webView.getEngine().executeScript("if(window.nativeMicError)window.nativeMicError()");
+               });
+            }
+         }
+      }
+
+      public synchronized void stopMicrophone() {
+         TargetDataLine line = this.microphone;
+         this.microphone = null;
+         if (line != null) {
+            try { line.stop(); } catch (Exception ignored) {}
+            try { line.close(); } catch (Exception ignored) {}
+         }
+      }
+
+      public synchronized boolean playAudio(String encoded, double volumePercent) {
+         try {
+            if (encoded == null || encoded.isBlank()) return true;
+            SourceDataLine line = this.speaker;
+            if (line == null || !line.isOpen()) {
+               AudioFormat format = new AudioFormat(24000.0f, 16, 1, true, false);
+               line = AudioSystem.getSourceDataLine(format);
+               line.open(format, 8192);
+               line.start();
+               this.speaker = line;
+            }
+            byte[] pcm = Base64.getDecoder().decode(encoded);
+            double gain = Math.max(0.0, Math.min(1.5, volumePercent / 100.0));
+            for (int i = 0; i + 1 < pcm.length; i += 2) {
+               int sample = (short)((pcm[i] & 0xff) | (pcm[i + 1] << 8));
+               int adjusted = (int)Math.round(sample * gain);
+               adjusted = Math.max(Short.MIN_VALUE, Math.min(Short.MAX_VALUE, adjusted));
+               pcm[i] = (byte)(adjusted & 0xff);
+               pcm[i + 1] = (byte)((adjusted >>> 8) & 0xff);
+            }
+            if (!this.speakerQueue.offer(pcm)) {
+               this.speakerQueue.poll();
+               this.speakerQueue.offer(pcm);
+            }
+            if (!this.speakerWorkerRunning) {
+               this.speakerWorkerRunning = true;
+               Thread worker = new Thread(this::writeSpeakerAudio, "zerde-speaker");
+               worker.setDaemon(true);
+               this.speakerWorker = worker;
+               worker.start();
+            }
+            this.speakerError = "";
+            return true;
+         } catch (Exception error) {
+            this.speakerError = error.getMessage() == null ? "Не удалось включить звук переводчика." : error.getMessage();
+            return false;
+         }
+      }
+
+      public String speakerError() { return this.speakerError; }
+
+      private void writeSpeakerAudio() {
+         try {
+            while (this.speakerWorkerRunning) {
+               byte[] pcm = this.speakerQueue.take();
+               SourceDataLine line = this.speaker;
+               if (line != null && line.isOpen()) line.write(pcm, 0, pcm.length);
+            }
+         } catch (InterruptedException ignored) {
+            Thread.currentThread().interrupt();
+         } catch (Exception error) {
+            this.speakerError = error.getMessage() == null ? "Не удалось воспроизвести звук звонка." : error.getMessage();
+         }
+      }
+
+      public synchronized void stopAudio() {
+         this.speakerWorkerRunning = false;
+         this.speakerQueue.clear();
+         Thread worker = this.speakerWorker;
+         this.speakerWorker = null;
+         if (worker != null) worker.interrupt();
+         SourceDataLine line = this.speaker;
+         this.speaker = null;
+         if (line != null) {
+            try { line.stop(); } catch (Exception ignored) {}
+            try { line.flush(); } catch (Exception ignored) {}
+            try { line.close(); } catch (Exception ignored) {}
          }
       }
 

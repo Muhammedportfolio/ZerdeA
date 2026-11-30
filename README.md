@@ -14,9 +14,9 @@
 
 Распакуйте архив целиком. Для запуска на Windows используйте `START_WINDOWS.bat`. Для сборки и проверок нужны команды `BUILD_PROJECT.cmd` и `TEST_PROJECT.cmd`; сборка исходников требует полного JDK 17.
 
-## Последнее обновление — 11 ноября 2026 · версия 2.3.0 Beta
+## Последнее обновление — 23 ноября 2026 · версия 2.4.0 Beta 2
 
-В версии 2.3.0 Beta добавлен экспериментальный режим общей базы Supabase PostgreSQL, при этом H2 остаётся локальным режимом по умолчанию. Подготовлены запускатель Supabase, защищённая TLS-проверка и утилита переноса H2 с резервной копией и сверкой данных. Бета требует дальнейшей проверки: приложение дошло до окна входа при запуске с Supabase, но полный сценарий записи и повторного чтения после перезапуска приложения не подтверждён. Предыдущие улучшения версии 2.2.1 сохранены. Полная история — в [CHANGELOG_RU.md](CHANGELOG_RU.md).
+Version 2.4.0 Beta 2 adds consent-gated live speech translation in chats: captions, translated audio with a ready Gemini voice, and per-user target-language settings. Both participants must accept and agree before microphone access or the provider token is requested. Audio is not stored in the database; translated chunks pass through memory only. This update adds a repeating incoming-call ringtone, Java Sound microphone and speaker playback for the Windows app, and a redesigned responsive call screen with participant, live transcript, microphone and volume controls. Gemini HTTP 400 errors now include the provider's short diagnostic message. Personal voice profiles are not enabled in this beta. This is a local preview, not a published release; an actual provider call still needs a manual check on a real PC and phone over HTTPS. Full history: [CHANGELOG_RU.md](CHANGELOG_RU.md).
 
 ## Возможности
 
@@ -45,3 +45,5 @@ Java 17, JavaFX/WebView, встроенный HTTP-сервер, H2, HTML, CSS �
 - Setup EXE собран, но полные сценарии установки, обновления и удаления через Windows отдельно не проверялись.
 
 Перенос пользовательской базы H2 в Supabase был выполнен отдельно с резервной копией и сверкой количества записей и связей. Публичный релиз не содержит паролей базы, ключей доступа или резервной копии пользовательских данных. Не публикуйте собственные базы и секреты.
+
+[Изменения от 30 ноября и скриншоты интерфейса](CHANGELOG_RU.md)

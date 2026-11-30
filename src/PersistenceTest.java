@@ -72,6 +72,10 @@ class PersistenceTest extends Util {
          String var12 = s(call(var9, var8, "login", var11, ""), "csrf");
          String var13 = s(call(var10, var8, "login", var11, ""), "csrf");
          ok(!var12.equals(var13), "independent browser sessions");
+         Map savedTranslationSettings=call(var9,var8,"translation/settings",m("interface_language","en","translate_messages",true,"message_target_language","kk","translate_calls",true,"call_target_language","ru","show_captions",true,"voice_translation",true),var12);
+         ok(s(savedTranslationSettings,"interface_language").equals("en")&&s(savedTranslationSettings,"message_target_language").equals("kk")&&yes(savedTranslationSettings,"translate_messages"),"translation preferences accept and persist the requested language settings");
+         ok(status(var9,var8,"translation/settings",m("message_target_language","xx"),var12)!=200,"unsupported translation languages are rejected");
+         ok(s(obj(call(var9,var8,"state",null,"" ).get("translationSettings")),"interface_language").equals("en"),"translation preferences reload for their owner");
          Map var14 = call(var9, var8, "users/save", m("login", "Тестов", "name", "Тестов Студент", "password", "student-test-123", "active", true), var12);
          var5 = s(var14, "id");
          Map studentUser=var2.db.get("users",var5);studentUser.put("avatar","data:image/png;base64,U1RVREVOVA==");var2.db.put("users",studentUser);
@@ -86,15 +90,20 @@ class PersistenceTest extends Util {
          String studentCsrf=s(call(var15,var8,"login",m("role","student","login","Тестов","password","student-test-123"),""),"csrf");
          Map var16 = call(var15, var8, "state", null, "");
          ok(list(var16, "users").isEmpty() && !var16.containsKey("network"), "student cannot see teacher directory or network details");
+         ok(s(obj(var16.get("translationSettings")),"interface_language").equals("ru")&&!obj(var16.get("user")).containsKey("translationSettings"),"translation preferences default per user and stay private from public user data");
          ok(list(var16,"availableTeachers").size()==1&&s(obj(list(var16,"availableTeachers").get(0)),"id").equals("teacher-main"),"assigned student can select the teacher who owns the group");
          Map chat=call(var15,var8,"chat/open",m("teacher","teacher-main"),studentCsrf);
          Map studentChatState=call(var15,var8,"state",null,"");Map studentPeer=obj(obj(list(studentChatState,"chats").get(0)).get("peer"));
-         ok(s(studentPeer,"avatar").equals("data:image/png;base64,VEFDSEVS"),"student chat state includes the teacher profile photo");
+         ok(s(studentPeer,"avatar").equals("data:image/png;base64,VEFDSEVS")&&!studentPeer.containsKey("translationSettings"),"student chat state includes teacher photo but keeps their preferences private");
          Map teacherChatState=call(var9,var8,"state",null,"");Map teacherPeer=obj(obj(list(teacherChatState,"chats").get(0)).get("peer"));
          ok(s(teacherPeer,"avatar").equals("data:image/png;base64,U1RVREVOVA=="),"teacher chat state includes the student profile photo");
          Map sent=call(var15,var8,"chat/send",m("chat",s(chat,"id"),"clientId","retry-1","text","Сохранённое сообщение"),studentCsrf);
          Map sentAgain=call(var15,var8,"chat/send",m("chat",s(chat,"id"),"clientId","retry-1","text","Сохранённое сообщение"),studentCsrf);
          ok(s(sent,"id").equals(s(sentAgain,"id")) && list(call(var15,var8,"state",null,""),"chatMessages").size()==1,"chat retry is idempotent and isolated state contains the sent message");
+         var2.db.put("chatTranslations",m("id",id(),"chat",s(chat,"id"),"message",s(sent,"id"),"recipient","teacher-main","language","kk","source_language","ru","text","Сақталған хабарлама","created",now()));
+         Map recipientTranslationState=call(var9,var8,"state",null,"");
+         ok(list(recipientTranslationState,"chatTranslations").size()==1&&list(call(var15,var8,"state",null,""),"chatTranslations").isEmpty(),"cached message translation is visible only to its intended recipient");
+         ok(status(var15,var8,"chat/translate",m("chat",s(chat,"id"),"message",s(sent,"id"),"target","kk"),studentCsrf)!=200,"sender cannot request a recipient-only translation for their own message");
           byte[] attachmentBytes="print('чат работает')\n".getBytes(StandardCharsets.UTF_8);
           String attachmentData=Base64.getEncoder().encodeToString(attachmentBytes);
           Map uploaded=call(var15,var8,"chat/attachment/upload",m("chat",s(chat,"id"),"clientId","upload-1","filename","пример.py","data",attachmentData),studentCsrf);
@@ -154,7 +163,7 @@ class PersistenceTest extends Util {
          ok(var17.contains("hasKey") && !var17.contains(var6), "shared AI setting never exposes secret");
          ok(!Json.write(var2.db.backup()).contains(var6), "backup excludes API secret");
          Map snapshot=var2.db.backup(); Path restored=Files.createTempDirectory("zerde-restore-new-kinds-");
-          try(Database restoredDb=new Database(restored)){restoredDb.restore(snapshot);ok(restoredDb.all("chats").size()==1&&restoredDb.all("chatMessages").size()==2&&restoredDb.all("chatAttachments").size()==17&&restoredDb.all("courses").size()==1&&restoredDb.all("courseProgress").size()==1&&restoredDb.all("tutorDialogs").size()==1&&restoredDb.all("tutorMessages").size()==2,"backup restore preserves linked chat attachments, course progress and tutor history records");}
+          try(Database restoredDb=new Database(restored)){restoredDb.restore(snapshot);ok(restoredDb.all("chats").size()==1&&restoredDb.all("chatMessages").size()==2&&restoredDb.all("chatAttachments").size()==17&&restoredDb.all("chatTranslations").size()==1&&restoredDb.all("courses").size()==1&&restoredDb.all("courseProgress").size()==1&&restoredDb.all("tutorDialogs").size()==1&&restoredDb.all("tutorMessages").size()==2,"backup restore preserves linked chat translations, attachments, course progress and tutor history records");}
          ok(
             !new String(Files.readAllBytes(var1.resolve("private-ai/settings.enc")), StandardCharsets.ISO_8859_1).contains(var6),
             "on-disk settings are encrypted"

@@ -10,12 +10,90 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Stream;
 
 class Runner extends Util {
+   private static final Set<String> ACTIVE_CONTAINERS = ConcurrentHashMap.newKeySet();
+   private static final Map<String, String> IMAGES = Map.of(
+      "Java", "eclipse-temurin:17-jdk", "Python", "python:3.12-slim", "C++", "gcc:14");
+
+   static {
+      Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+         for (String name : List.copyOf(ACTIVE_CONTAINERS)) stopContainer(name);
+      }, "zerde-compiler-stop"));
+   }
+
+   private static void stopContainer(String name) {
+      ACTIVE_CONTAINERS.remove(name);
+      try { process(List.of("docker", "rm", "-f", name), "", 5); } catch (Exception ignored) { }
+   }
+
+   static Map<String, Object> status() throws Exception {
+      Proc version;
+      try { version = process(List.of("docker", "--version"), "", 5); }
+      catch (IllegalArgumentException missing) { return m("ready", false, "reason", "cli", "message", missing.getMessage()); }
+      if (version.exit != 0) return m("ready", false, "reason", "cli", "message", "Docker Desktop не найден. Установите Docker Desktop и перезапустите Zerde AI.");
+      Proc server = process(List.of("docker", "info", "--format", "{{.ServerVersion}}"), "", 6);
+      if (server.exit != 0) return m("ready", false, "reason", "daemon", "message", "Docker установлен, но движок не запущен. Откройте Docker Desktop, дождитесь статуса «Работает» и повторите проверку.");
+      ArrayList<String> missing = new ArrayList<>();
+      for (String image : IMAGES.values()) {
+         Proc inspected = process(List.of("docker", "image", "inspect", image), "", 8);
+         if (inspected.exit != 0) missing.add(image);
+      }
+      return m("ready", true, "reason", missing.isEmpty() ? "ready" : "images", "message", missing.isEmpty() ? "Docker готов к безопасному запуску кода." : "Docker работает. Для выбранных языков нужно загрузить образы: " + String.join(", ", missing), "missingImages", missing, "serverVersion", server.out.strip());
+   }
+
+   static Map<String, Object> runSnippet(String language, String code, String input) throws Exception {
+      check(List.of("Java", "Python", "C++").contains(language), "Выберите язык Java, Python или C++");
+      check(code != null && !code.isBlank() && code.length() <= 30000, "Введите код (до 30000 символов)");
+      check(input != null && input.length() <= 10000, "Ввод слишком длинный (максимум 10000 символов)");
+      String image = switch (language) {
+         case "Python" -> "python:3.12-slim";
+         case "C++" -> "gcc:14";
+         default -> "eclipse-temurin:17-jdk";
+      };
+      Proc inspected = process(List.of("docker", "image", "inspect", image), "", 10);
+      if (inspected.exit != 0) {
+         Proc server = process(List.of("docker", "info", "--format", "{{.ServerVersion}}"), "", 6);
+         if (server.exit != 0) throw new IllegalArgumentException("Docker установлен, но движок не запущен. Запустите Docker Desktop в режиме Linux containers и повторите запуск.");
+         throw new IllegalArgumentException("Не найден образ для выбранного языка. Выполните в терминале:\ndocker pull " + image);
+      }
+      Path source = Files.createTempDirectory("zerde-code-");
+      String filename = switch (language) { case "Python" -> "main.py"; case "C++" -> "main.cpp"; default -> "Main.java"; };
+      try {
+         Files.writeString(source.resolve(filename), code, StandardCharsets.UTF_8);
+         try {
+            Files.setPosixFilePermissions(source, PosixFilePermissions.fromString("rwxr-xr-x"));
+            Files.setPosixFilePermissions(source.resolve(filename), PosixFilePermissions.fromString("rw-r--r--"));
+         } catch (UnsupportedOperationException ignored) { }
+         String name = "zerde-run-" + UUID.randomUUID();
+         ArrayList<String> command = new ArrayList<>(List.of(
+            "docker", "run", "--pull=never", "--rm", "-i", "--name", name,
+            "--network=none", "--memory=256m", "--cpus=1", "--pids-limit=64", "--cap-drop=ALL",
+            "--security-opt=no-new-privileges", "--read-only", "--user=65534:65534",
+            "--tmpfs", "/work:rw,exec,size=32m,mode=1777", "--tmpfs", "/tmp:rw,size=32m,mode=1777",
+            "--mount", "type=bind,src=" + source.toAbsolutePath() + ",dst=/source,readonly", image));
+         if (language.equals("Python")) command.addAll(List.of("python", "-B", "/source/main.py"));
+         else if (language.equals("C++")) command.addAll(List.of("sh", "-c", "g++ -std=c++17 -O0 /source/main.cpp -o /work/main && exec /work/main"));
+         else command.addAll(List.of("java", "-Xmx96m", "/source/Main.java"));
+         Proc result;
+         ACTIVE_CONTAINERS.add(name);
+         try { result = process(command, input, 15); }
+         finally { stopContainer(name); }
+         return m("language", language, "exitCode", result.exit, "output", result.out,
+            "error", result.err, "timedOut", result.exit == -1);
+      } finally {
+         try (Stream<Path> paths = Files.walk(source)) {
+            for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) Files.deleteIfExists(path);
+         }
+      }
+   }
+
    static Map<String, Object> run(Map<String, Object> var0, String var1) throws Exception {
       check(!var1.isBlank() && var1.length() <= 30000, "Введите код (до 30000 символов)");
       String var2 = s(var0, "language");
@@ -27,7 +105,9 @@ class Runner extends Util {
       };
       Runner.Proc var4 = process(List.of("docker", "image", "inspect", var3), "", 10);
       if (var4.exit != 0) {
-         throw new IllegalArgumentException("Запустите Docker Desktop и установите образ:\ndocker pull " + var3);
+         Runner.Proc server = process(List.of("docker", "info", "--format", "{{.ServerVersion}}"), "", 6);
+         if (server.exit != 0) throw new IllegalArgumentException("Docker установлен, но движок не запущен. Запустите Docker Desktop в режиме Linux containers и повторите запуск.");
+         throw new IllegalArgumentException("Не найден образ для выбранного языка. Выполните в терминале:\ndocker pull " + var3);
       } else {
          Path var44 = Files.createTempDirectory("edutest-code-");
          ArrayList var6 = new ArrayList();
@@ -88,13 +168,11 @@ class Runner extends Util {
                }
 
                Runner.Proc var14;
+               ACTIVE_CONTAINERS.add(var12);
                try {
                   var14 = process(var13, s(var11, "input"), 15);
                } finally {
-                  try {
-                     process(List.of("docker", "rm", "-f", var12), "", 5);
-                  } catch (Exception var39) {
-                  }
+                  stopContainer(var12);
                }
 
                boolean var15 = var14.exit == 0 && normalizeOutput(var14.out).equals(normalizeOutput(s(var11, "expected")));
@@ -148,7 +226,9 @@ class Runner extends Util {
       try {
          var3 = new ProcessBuilder(var0).start();
       } catch (IOException var19) {
-         throw new IllegalArgumentException("Не удалось запустить " + (String)var0.get(0) + ". Установите и запустите Docker Desktop с Linux containers.");
+         if (!var0.isEmpty() && var0.get(0).equalsIgnoreCase("docker"))
+            throw new IllegalArgumentException("Docker CLI не найден. Установите Docker Desktop, запустите его с Linux containers и перезапустите Zerde AI.");
+         throw new IllegalArgumentException("Не удалось запустить команду компилятора: " + var19.getMessage());
       }
 
       ByteArrayOutputStream var4 = new ByteArrayOutputStream();

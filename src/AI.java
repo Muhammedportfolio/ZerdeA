@@ -16,6 +16,7 @@ import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.PosixFilePermissions;
 import java.security.SecureRandom;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -119,6 +120,19 @@ class AI extends Util {
          return var0 >= 500
             ? "Сервис ИИ временно недоступен. Повторите позже."
             : "ИИ: запрос отклонён (HTTP " + var0 + "). Проверьте модель и совместимость запроса.";
+      }
+   }
+
+   static String providerErrorDetail(String body) {
+      try {
+         Map error = obj(obj(Json.parse(body)).get("error"));
+         String message = s(error, "message").replaceAll("[\\r\\n\\t]+", " ").replaceAll("\\s{2,}", " ").strip();
+         message = message.replaceAll("AIza[0-9A-Za-z_-]{20,}", "[ключ скрыт]")
+            .replaceAll("(?i)Bearer\\s+[^\\s,;]+", "Bearer [скрыт]");
+         if (message.length() > 280) message = message.substring(0, 277) + "…";
+         return message;
+      } catch (RuntimeException ignored) {
+         return "";
       }
    }
 
@@ -313,5 +327,34 @@ class AI extends Util {
       }
 
       return obj(Json.parse(var21));
+   }
+
+   String liveTranslateToken(String teacherId, String targetLanguage) throws Exception {
+      Map cfg=copy(this.config(teacherId));
+      check(s(cfg,"provider").equals("gemini")&&!s(cfg,"key").isBlank(),"Для перевода звонка нужен Gemini API.");
+      check(List.of("ru","kk","en").contains(targetLanguage),"Недопустимый язык перевода.");
+      // Keep the token unconstrained so the initial WebSocket setup is the single
+      // source of the model and translation configuration. A constrained token
+      // locks the full setup and can conflict with a second client setup frame.
+      // The token remains one-use, short-lived, and the permanent API key stays here.
+      Instant now=Instant.now();
+      Map body=m("uses",1,"newSessionExpireTime",now.plusSeconds(120).toString(),
+         "expireTime",now.plusSeconds(900).toString());
+      HttpRequest request=HttpRequest.newBuilder()
+         .uri(URI.create("https://generativelanguage.googleapis.com/v1beta/auth_tokens"))
+         .timeout(Duration.ofSeconds(20))
+         .header("Content-Type","application/json")
+         .header("x-goog-api-key",s(cfg,"key"))
+         .POST(BodyPublishers.ofString(Json.write(body))).build();
+      HttpResponse<String> response=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build().send(request,BodyHandlers.ofString());
+      if(response.statusCode()!=200){
+         String message=error(response.statusCode(),response.body());
+         String detail=providerErrorDetail(response.body());
+         if(response.statusCode()==400&&!detail.isBlank())message+=" Причина Gemini: "+detail;
+         throw new IllegalArgumentException(message);
+      }
+      String token=s(obj(Json.parse(response.body())),"name");
+      check(!token.isBlank(),"Провайдер не вернул временный токен для звонка.");
+      return token;
    }
 }

@@ -120,6 +120,7 @@ class Util {
       Map var1 = copy(var0);
       var1.remove("salt");
       var1.remove("hash");
+      var1.remove("translationSettings");
       return var1;
    }
 
