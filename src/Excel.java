@@ -7,6 +7,13 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 class Excel extends Util {
+   static String scaled(Map row, String key) {
+      Object points = row.get(key);
+      int total = n(row.get("total"));
+      if (!(points instanceof Number) || total <= 0 || !"submitted".equals(s(row,"status"))) return "";
+      return Long.toString(Math.round(100.0 * ((Number)points).doubleValue() / total));
+   }
+
    static String xml(String var0) {
       return var0.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
    }
@@ -51,9 +58,9 @@ class Excel extends Util {
                   s(var6, "student"),
                   s(var6, "title"),
                   String.valueOf(var6.get("version")),
-                  String.valueOf(var6.get("score")),
-                  String.valueOf(var6.get("total")),
-                  String.valueOf(var6.get("originalScore")),
+                  scaled(var6,"score"),
+                  "100",
+                  scaled(var6,"originalScore"),
                   s(var6, "comment")
                )
             );

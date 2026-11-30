@@ -22,11 +22,11 @@ function Test-AppRunning {
   }
   return $false
 }
-function Set-Shortcut([string]$path,[string]$target,[string]$args,[string]$icon) {
+function Set-Shortcut([string]$path,[string]$target,[string]$shortcutArguments,[string]$icon) {
   $shell = New-Object -ComObject WScript.Shell
   $shortcut = $shell.CreateShortcut($path)
   $shortcut.TargetPath = $target
-  $shortcut.Arguments = $args
+  $shortcut.Arguments = $shortcutArguments
   $shortcut.WorkingDirectory = $script:installDir
   if ($icon) { $shortcut.IconLocation = $icon }
   $shortcut.Save()
@@ -45,7 +45,7 @@ function Install-App {
     New-Item -ItemType Directory -Path $script:installDir -Force | Out-Null
     Copy-Item -Path (Join-Path $source '*') -Destination $script:installDir -Recurse -Force
     New-Item -ItemType Directory -Path $menuDir -Force | Out-Null
-    $desktop = [Environment]::GetFolderPath('Desktop')
+    $desktop = [Environment]::GetFolderPath('DesktopDirectory', 'Create')
     $launcher = Join-Path $script:installDir 'Launch_ZerdeAI.vbs'
     Set-Shortcut (Join-Path $menuDir 'Zerde AI.lnk') 'wscript.exe' ('"' + $launcher + '"') (Join-Path $script:installDir 'assets\icon.ico')
     Set-Shortcut (Join-Path $desktop 'Zerde AI.lnk') 'wscript.exe' ('"' + $launcher + '"') (Join-Path $script:installDir 'assets\icon.ico')
@@ -101,7 +101,7 @@ $remove.Enabled = Test-Installed;$form.Controls.Add($remove)
 $close = New-Object Windows.Forms.Button
 $close.Text = 'Закрыть';$close.Location = New-Object Drawing.Point(410,205);$close.Size = New-Object Drawing.Size(105,38)
 $form.Controls.Add($close)
-$install.Add_Click({ try { $script:installDir = $pathBox.Text.Trim(); if ([string]::IsNullOrWhiteSpace($script:installDir)) { throw 'Укажите папку установки.' }; Install-App; [Windows.Forms.MessageBox]::Show('Установка завершена.','Zerde AI') | Out-Null; $launch.Enabled=$true;$remove.Enabled=$true;$install.Text='Обновить' } catch { [Windows.Forms.MessageBox]::Show($_.Exception.Message,'Zerde AI') | Out-Null } })
+$install.Add_Click({ try { $script:installDir = $pathBox.Text.Trim(); if ([string]::IsNullOrWhiteSpace($script:installDir)) { throw 'Укажите папку установки.' }; Install-App; [Windows.Forms.MessageBox]::Show('Установка завершена. Ярлык «Zerde AI» создан на рабочем столе.','Zerde AI') | Out-Null; $launch.Enabled=$true;$remove.Enabled=$true;$install.Text='Обновить' } catch { [Windows.Forms.MessageBox]::Show($_.Exception.Message,'Zerde AI') | Out-Null } })
 $launch.Add_Click({ $launcher = Join-Path $script:installDir 'Launch_ZerdeAI.vbs'; if (Test-Path -LiteralPath $launcher) { Start-Process -FilePath 'wscript.exe' -ArgumentList ('"' + $launcher + '"') -WorkingDirectory $script:installDir } else { [Windows.Forms.MessageBox]::Show('Файл запуска не найден. Выполните обновление программы.','Zerde AI') | Out-Null } })
 $remove.Add_Click({ Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -File "' + (Join-Path $script:installDir 'scripts\uninstall.ps1') + '"') -WorkingDirectory $script:installDir; $form.Close() })
 $close.Add_Click({ $form.Close() })

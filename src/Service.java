@@ -1162,8 +1162,18 @@ class Service extends Util {
       teacher(var1);
       Map var3 = this.getAttempt(var1, req(var2, "id", 60));
       check(s(var3, "status").equals("submitted"), "Попытка ещё не завершена");
-      int var4 = n(var2.get("score"));
-      check(var4 >= 0 && var4 <= n(var3.get("total")), "Баллы вне диапазона");
+      int total = n(var3.get("total"));
+      Number var4;
+      if (var2.containsKey("grade100")) {
+         Object input = var2.get("grade100");
+         check(input instanceof Number, "Введите оценку от 0 до 100");
+         double value = ((Number)input).doubleValue();
+         check(value == Math.rint(value) && value >= 0 && value <= 100 && total > 0, "Введите целое число от 0 до 100");
+         var4 = value * total / 100.0;
+      } else {
+         var4 = n(var2.get("score"));
+         check(var4.intValue() >= 0 && var4.intValue() <= total, "Баллы вне диапазона");
+      }
       String var5 = req(var2, "reason", 3000);
       this.audit(var1, "grade-change", s(var3, "id"), var3.get("score"), var4, var5);
       var3.put("score", var4);
