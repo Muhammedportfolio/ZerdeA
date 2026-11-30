@@ -1,7 +1,22 @@
 <p align="center"><img src="assets/icon.png" width="72" alt="Логотип Zerde AI"></p>
 <h1 align="center">Zerde AI</h1>
 <p align="center">Учебная платформа для преподавателей и студентов<br>Курсы, задачи на программирование и история результатов в одном приложении.</p>
-<p align="center"><a href="https://github.com/Muhammedportfolio/ZerdeA/releases">Скачать для Windows</a> · <a href="README_RU.md">Инструкция</a> · <a href="CHANGELOG_RU.md">Что нового</a></p>
+<p align="center"><a href="https://github.com/Muhammedportfolio/ZerdeA/releases/latest/download/ZerdeAI_Setup.exe">Скачать для Windows (.exe)</a> · <a href="README_RU.md">Инструкция</a> · <a href="CHANGELOG_RU.md">Что нового</a></p>
+
+## Как выглядит Zerde AI
+
+![Главная страница преподавателя в тёмной теме](docs/screenshots/home.png)
+
+С главной страницы преподаватель создаёт задание и видит, сколько попыток уже завершили студенты.
+
+<details>
+<summary><strong>Посмотреть библиотеку материалов в светлой теме</strong></summary>
+
+![Карточки материалов по Java и C++ в библиотеке](docs/screenshots/materials.png)
+
+Из карточки можно скачать исходный документ или использовать его для создания задания.
+
+</details>
 
 ## Практика в приложении
 
@@ -30,7 +45,7 @@
 
 ## Как запустить
 
-1. Для установки Windows-версии откройте [опубликованные релизы](https://github.com/Muhammedportfolio/ZerdeA/releases) и выберите установщик нужной версии.
+1. Скачайте [установщик для Windows](https://github.com/Muhammedportfolio/ZerdeA/releases/latest/download/ZerdeAI_Setup.exe), запустите его и откройте Zerde AI с рабочего стола.
 2. Для работы с текущей версией исходников клонируйте репозиторий. В корне проекта запустите **START_WINDOWS.bat**.
 3. Для самостоятельной сборки установите полный **JDK 17** и выполните **BUILD_PROJECT.cmd**. Штатные проверки запускаются через **TEST_PROJECT.cmd**.
 
