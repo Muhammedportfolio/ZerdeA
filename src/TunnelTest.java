@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Регрессионные тесты. Проверки состояний процесса туннеля и обработки адресов. Тестовый main запускается сценариями scripts/test.ps1 и scripts/test.py.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;

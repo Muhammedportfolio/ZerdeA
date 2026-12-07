@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Регрессионные тесты. Проверки логики Google-подключения без утверждения о реальной авторизации пользователя. Тестовый main запускается сценариями scripts/test.ps1 и scripts/test.py.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;

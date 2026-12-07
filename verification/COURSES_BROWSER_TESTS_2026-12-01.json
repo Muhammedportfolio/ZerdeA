@@ -1,0 +1,36 @@
+{
+  "checks": [
+    "teacher sees three persisted fixture courses including draft",
+    "separate course learning metrics are rendered from real state",
+    "course builder exposes real assessment and automated-test fields",
+    "invalid test JSON produces a readable validation error without corrupting the lesson list",
+    "teacher edit saves versioned course through backend",
+    "constructor navigation opens the current working form",
+    "course workspace English interface",
+    "course workspace Kazakh interface",
+    "student sees only assigned published courses",
+    "programming lesson has highlighted editor and real console",
+    "typing code updates syntax highlighting",
+    "missing Docker produces explicit backend error instead of pretend execution",
+    "incorrect course answer records and displays a real zero",
+    "correct course answer verifies current revision through backend",
+    "lesson history preserves earlier attempts and latest browser submissions",
+    "project remains locked until prior programming assessment passes",
+    "code draft survives lesson navigation",
+    "course dark theme applies its dedicated palette",
+    "390px course layout has no page-level horizontal overflow",
+    "programming lesson action is translated to English",
+    "programming lesson action is translated to Kazakh",
+    "no uncaught browser JavaScript errors in tested course flows"
+  ],
+  "passed": 22,
+  "pageErrors": [],
+  "browser": "Chromium 158 Linux headless",
+  "testDate": "2026-12-01",
+  "database": "isolated temporary H2 fixture; no user data",
+  "limitations": [
+    "Docker execution intentionally unavailable",
+    "AI provider not invoked",
+    "Windows JavaFX not tested"
+  ]
+}

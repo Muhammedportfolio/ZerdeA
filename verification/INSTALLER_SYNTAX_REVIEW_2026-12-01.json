@@ -1,0 +1,28 @@
+{
+  "parser": "tree-sitter 0.27.0 / tree-sitter-powershell 0.26.4",
+  "method": "Third-party grammar parse only; not Windows PowerShell execution or Microsoft parser validation.",
+  "powershell_executed": false,
+  "windows_executed": false,
+  "files": [
+    {
+      "file": "scripts/build-installer.ps1",
+      "syntax_errors": [],
+      "parsed": true
+    },
+    {
+      "file": "Install-ZerdeAI.ps1",
+      "syntax_errors": [],
+      "parsed": true
+    },
+    {
+      "file": "scripts/uninstall.ps1",
+      "syntax_errors": [],
+      "parsed": true
+    },
+    {
+      "file": "scripts/build.ps1",
+      "syntax_errors": [],
+      "parsed": true
+    }
+  ]
+}

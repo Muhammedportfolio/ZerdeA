@@ -1,0 +1,28 @@
+{
+  "checks": [
+    "Server journal rows rendered",
+    "Zero score retained",
+    "Assignment matrix toggle",
+    "Local search filtering",
+    "Export uses server filters",
+    "Cleared grade form distinguishes null",
+    "Grade revision and zero submitted",
+    "Accessible chart tooltip",
+    "Chart drilldown opens evidence",
+    "Knowledge map evidence details",
+    "14-day plan request and render",
+    "Teacher assigns real plan task",
+    "Provider failure displayed without fake report",
+    "AI chat evidence references",
+    "Group heatmap zero and members",
+    "Mobile page fits viewport",
+    "English profile",
+    "Kazakh profile",
+    "Student hides teacher-only controls"
+  ],
+  "pageErrors": [],
+  "scope": "Isolated Playwright UI fixture; not a live backend or AI provider test",
+  "date": "2026-12-01",
+  "browser": "Chromium 158.0.0 (@sparticuz/chromium)",
+  "playwright": "1.62.0"
+}

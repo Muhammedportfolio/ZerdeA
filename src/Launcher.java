@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Совместимая точка запуска JavaFX. В режиме --connect спрашивает адрес общего сервера и передаёт его DesktopWindow.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import java.net.URI;
 import java.util.List;
 import javafx.application.Application;

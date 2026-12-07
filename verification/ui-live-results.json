@@ -1,0 +1,33 @@
+{
+  "passed": 19,
+  "checks": [
+    "Teacher login against real Java API",
+    "Six authorized students in real gradebook",
+    "Create zero grade through real form",
+    "Clear grade preserves zero in history",
+    "Real XLSX export is valid Office ZIP",
+    "Real PDF export has PDF header",
+    "Personal metrics render real attempts and course checks",
+    "Real chart point opens exact work details",
+    "Knowledge map cites real evidence",
+    "Seven-day plan generated from real persisted records",
+    "Plan assignment creates persisted individual task",
+    "Thirty-day plan has thirty persisted steps",
+    "Unconfigured AI reports provider error explicitly",
+    "Group heatmap drills into six authorized profiles",
+    "Dark mobile group layout fits 390px viewport",
+    "English analytics interface",
+    "Kazakh analytics interface",
+    "Student personal view hides teacher controls",
+    "Student group endpoint denied by real server"
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  ],
+  "scope": "Real Java HTTP server and temporary H2 database; synthetic QA fixtures; real browser. No external AI or Docker execution.",
+  "date": "2026-12-01",
+  "browser": "Chromium 158.0.0 (@sparticuz/chromium)",
+  "playwright": "1.62.0"
+}

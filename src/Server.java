@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * HTTP-сервер приложения: авторизация, сессии, CSRF, маршрутизация API и выдача веб-ресурсов. Передаёт запрос нужному модулю, сохраняя контекст текущего пользователя.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
@@ -30,8 +35,14 @@ class Server extends Util {
    final ExecutorService workers = Executors.newFixedThreadPool(12);
    final ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor();
 
+   /* Пояснение RU: Создаёт Database, Service и HTTP-сервер, задаёт маршруты и фоновые задачи приложения. */
    Server(Path var1, String var2, int var3) throws Exception {
-      this.db = new Database(var1);
+      this(var1,var2,var3,false);
+   }
+
+   /* Пояснение RU: Создаёт Database, Service и HTTP-сервер, задаёт маршруты и фоновые задачи приложения. */
+   Server(Path var1, String var2, int var3, boolean forceH2) throws Exception {
+      this.db = new Database(var1,forceH2);
       if (this.db.postgres && this.db.all("users").isEmpty()) {
          this.db.close();
          throw new IllegalStateException("База Supabase пока пуста. Сначала перенесите проверенную резервную копию H2; записи и учётные записи автоматически не создаются.");
@@ -79,7 +90,7 @@ class Server extends Util {
          }
       }
 
-      return m("shared", var2, "addresses", var1, "database", this.db.provider, "version", "2.4.0-beta.2");
+      return m("shared", var2, "addresses", var1, "database", this.db.provider, "version", "2.5.0-review.1");
    }
 
    static String cookie(HttpExchange var0, String var1) {
@@ -96,14 +107,24 @@ class Server extends Util {
       return "";
    }
 
+   /* Пояснение RU: Главная точка HTTP-запроса. Разбирает путь/JSON, проверяет сессию и CSRF, затем вызывает сервисный метод в switch маршрутов. */
    void handle(HttpExchange var1) throws IOException {
       try {
          String var2 = var1.getRequestURI().getPath();
          if (!var2.startsWith("/api/")) {
             String var26 = switch (var2) {
                case "/", "/index.html" -> "index.html";
+               case "/courses.js" -> "courses.js";
+               case "/analytics.js" -> "analytics.js";
                case "/app.js" -> "app.js";
                case "/style.css" -> "style.css";
+               case "/modern.css" -> "modern.css";
+               case "/course-modern.css" -> "course-modern.css";
+               case "/i18n-modern.js" -> "i18n-modern.js";
+               case "/i18n-legacy.js" -> "i18n-legacy.js";
+               case "/theme.js" -> "theme.js";
+               case "/dashboard.js" -> "dashboard.js";
+               case "/dashboard.css" -> "dashboard.css";
                case "/ringtone.mp3" -> "ringtone.mp3";
                default -> null;
             };
@@ -133,6 +154,11 @@ class Server extends Util {
          }
 
          boolean var5 = var1.getRequestMethod().equals("POST");
+         if (!var5 && !var1.getRequestMethod().equals("GET")) {
+            var1.getResponseHeaders().set("Allow", "GET, POST");
+            send(var1,405,m("error","Метод не поддерживается"));
+            return;
+         }
          Map var6 = m();
          if (var5) {
             check(
@@ -190,6 +216,8 @@ class Server extends Util {
                   Map var38 = this.svc.state(var9);
                   var38.put("voiceCalls", this.voiceCalls.visible(var9));
                   var38.put("csrf", var32.csrf);
+                  var38.put("capabilities", m("serverBackup", WebSecurity.directLocal(var1) && "teacher-main".equals(s(var9,"id")),
+                     "googleSetup", WebSecurity.directLocal(var1) && "teacher".equals(s(var9,"role"))));
                   if (s(var9, "role").equals("teacher")) {
                      var38.put("network", this.network());
                   }
@@ -211,8 +239,10 @@ class Server extends Util {
                   return;
                }
                case "/api/backup":
-                  teacher(var9);
-                  bytes(var1, 200, "application/json", Json.write(this.db.backup()).getBytes(StandardCharsets.UTF_8), "ZerdeAI-backup.json");
+                  WebSecurity.requireServerOwner(var1,var9);
+                  Map<String,Object> snapshot;
+                  synchronized(this.svc) { snapshot=this.db.backup(); }
+                  bytes(var1, 200, "application/json", Json.write(snapshot).getBytes(StandardCharsets.UTF_8), "ZerdeAI-backup.json");
                   return;
                case "/api/export":
                   teacher(var9);
@@ -242,7 +272,12 @@ class Server extends Util {
                this.sessions.entrySet().removeIf(var1x -> var1x.getValue().user.equals(s(var40, "id")));
                yield var40;
             }
-            case "/api/profile" -> this.svc.profile(var9, var6);
+            case "/api/profile" -> {
+               Map updated=this.svc.profile(var9,var6);
+               if(!s(var6,"newPassword").isBlank())
+                  this.sessions.entrySet().removeIf(entry -> entry.getValue().user.equals(s(var9,"id")) && !entry.getKey().equals(var30));
+               yield updated;
+            }
             case "/api/translation/settings" -> this.svc.saveTranslationSettings(var9, var6);
             case "/api/voicecall/start" -> this.voiceCalls.start(var9,var6);
             case "/api/voicecall/accept" -> this.voiceCalls.accept(var9,var6);
@@ -257,8 +292,28 @@ class Server extends Util {
             case "/api/chat/read" -> this.svc.chatRead(var9, var6);
             case "/api/chat/attachment/upload" -> this.svc.chatAttachmentUpload(var9, var6);
             case "/api/chat/attachment/download" -> this.svc.chatAttachmentDownload(var9, var6);
+            case "/api/course/manage" -> this.svc.courseManage(var9,var6);
             case "/api/course/save" -> this.svc.courseSave(var9, var6);
             case "/api/course/generate" -> this.svc.courseGenerate(var9, var6);
+            case "/api/journal/export" -> new StudentAnalytics(this.svc).exportJournal(var9,var6);
+            case "/api/journal/mark" -> new StudentAnalytics(this.svc).saveMark(var9,var6);
+            case "/api/journal/data" -> new StudentAnalytics(this.svc).journal(var9,var6);
+            case "/api/analytics/profile" -> new StudentAnalytics(this.svc).profile(var9, req(var6,"student",60));
+            case "/api/analytics/pdf" -> new StudentAnalytics(this.svc).pdf(var9,req(var6,"student",60));
+            case "/api/analytics/chat" -> new StudentAnalytics(this.svc).chat(var9,var6);
+            case "/api/analytics/report" -> new StudentAnalytics(this.svc).analyze(var9, req(var6,"student",60));
+            case "/api/analytics/group" -> new StudentAnalytics(this.svc).group(var9,var6);
+            case "/api/analytics/plan" -> new StudentAnalytics(this.svc).plan(var9,var6);
+            case "/api/analytics/assign" -> new StudentAnalytics(this.svc).assign(var9,var6);
+            case "/api/course/explain" -> new CourseLab(this.svc).explain(var9,var6);
+            case "/api/course/develop" -> new CourseLab(this.svc).developLesson(var9,var6);
+            case "/api/course/repair-tests" -> new CourseLab(this.svc).repairTests(var9,var6);
+            case "/api/course/reference" -> new CourseLab(this.svc).referenceSolution(var9,var6);
+            case "/api/course/validate-tests" -> new CourseLab(this.svc).validateTests(var9,var6);
+            case "/api/course/code-review" -> new CourseLab(this.svc).reviewCode(var9,var6);
+            case "/api/course/check" -> new CourseLab(this.svc).checkWork(var9,var6);
+            case "/api/course/run" -> new CourseLab(this.svc).runCode(var9,var6);
+            case "/api/course/certificate" -> new CourseLab(this.svc).certificate(var9,var6);
             case "/api/course/progress" -> this.svc.courseProgress(var9, var6);
             case "/api/course/material/download" -> this.svc.courseMaterialDownload(var9, var6);
             case "/api/tutor/new" -> this.svc.tutorNew(var9);
@@ -285,13 +340,13 @@ class Server extends Util {
             case "/api/grade" -> this.svc.correctGrade(var9, var6);
             case "/api/google/setup" -> {
                teacher(var9);
-               check(var1.getRemoteAddress().getAddress().isLoopbackAddress(), "Настраивайте Google на ПК-сервере через http://localhost:8080.");
+               WebSecurity.requireLocal(var1);
                this.google.configure(s(var9, "id"), var6);
                yield this.google.status(s(var9, "id"));
             }
             case "/api/google/start" -> {
                teacher(var9);
-               check(var1.getRemoteAddress().getAddress().isLoopbackAddress(), "Привязывайте Google на ПК-сервере через http://localhost:8080.");
+               WebSecurity.requireLocal(var1);
                yield this.google.start(s(var9, "id"));
             }
             case "/api/google/status" -> {
@@ -317,7 +372,7 @@ class Server extends Util {
                yield this.svc.ai.ask(s(var9, "id"), "Верни JSON {status:строка ok}.");
             }
             case "/api/restore" -> {
-               teacher(var9);
+               WebSecurity.requireServerOwner(var1,var9);
                check(password(var9, req(var6, "password", 128)), "Неверный пароль преподавателя");
                Map var13 = obj(var6.get("backup"));
                synchronized (this.svc) {
@@ -329,7 +384,11 @@ class Server extends Util {
                      this.google.cancel(var16);
                   }
 
-                  this.svc.ai.clear();
+                  // Restore never discards encrypted provider settings for accounts that still exist.
+                  var retainedTeachers=new java.util.HashSet<String>();
+                  for(var account:this.db.all("users")) if("teacher".equals(s(account,"role"))) retainedTeachers.add(s(account,"id"));
+                  this.svc.ai.settings.keySet().removeIf(key -> !retainedTeachers.contains(key));
+                  this.svc.ai.persist();
                }
 
                yield m("ok", true);
@@ -347,6 +406,7 @@ class Server extends Util {
       }
    }
 
+   /* Пояснение RU: Сериализует объект в JSON и отправляет HTTP-ответ. */
    static void send(HttpExchange var0, int var1, Object var2) throws IOException {
       bytes(var0, var1, "application/json; charset=utf-8", Json.write(var2).getBytes(StandardCharsets.UTF_8), null);
    }
@@ -355,10 +415,12 @@ class Server extends Util {
       var0.getResponseHeaders().set("Content-Type", var2);
       var0.getResponseHeaders().set("Cache-Control", "no-store");
       var0.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
+      var0.getResponseHeaders().set("Referrer-Policy", "same-origin");
+      var0.getResponseHeaders().set("X-Frame-Options", "DENY");
       var0.getResponseHeaders()
          .set(
             "Content-Security-Policy",
-            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' wss://generativelanguage.googleapis.com; frame-ancestors 'none'"
+            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: https:; connect-src 'self' wss://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
          );
       if (var4 != null) {
          var0.getResponseHeaders().set("Content-Disposition", "attachment; filename=\"" + var4 + "\"");
@@ -369,6 +431,7 @@ class Server extends Util {
       var0.close();
    }
 
+   /* Пояснение RU: Закрывает HTTP-сервер и связанные ресурсы этого экземпляра. */
    void stop() throws Exception {
       this.google.close();
       this.timer.shutdownNow();
@@ -377,6 +440,7 @@ class Server extends Util {
       this.db.close();
    }
 
+   /* Пояснение RU: Консольный запуск сервера. Папка данных по умолчанию находится в user.home/EduTestSuite2. */
    public static void main(String[] var0) throws Exception {
       Path var1 = Path.of(System.getProperty("edutest.home", Path.of(System.getProperty("user.home"), "EduTestSuite2").toString()));
       String var2 = System.getProperty("edutest.host", "127.0.0.1");

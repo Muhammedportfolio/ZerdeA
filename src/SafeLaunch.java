@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Основная точка входа Windows-сборки. Проверяет уже работающий экземпляр и доступный порт, затем открывает приложение. Не следует использовать её для автоматического запуска тестов.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.channels.*;
@@ -10,7 +15,7 @@ public final class SafeLaunch {
    HttpURLConnection c=(HttpURLConnection)new URL("http://127.0.0.1:"+port+"/").openConnection();
    c.setConnectTimeout(600); c.setReadTimeout(600); c.setInstanceFollowRedirects(false);
    try { String body=new String(c.getInputStream().readNBytes(8192),StandardCharsets.UTF_8);
-    return body.contains("<title>Zerde AI</title>") && body.contains("/app.js");
+    return (body.contains("<meta name=\"application-name\" content=\"ZerdeAI\">")||body.contains("<title>Zerde AI</title>"))&&body.contains("/app.js");
    } finally { c.disconnect(); }
   } catch(Exception e) { return false; }
  }

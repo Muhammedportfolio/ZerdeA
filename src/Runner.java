@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Исполняет учебные программы Java, Python и C++ в отдельных контейнерах Docker. Ограничивает сеть, ресурсы и время. Автотесты сравнивают фактический вывод одной задачи с её ожидаемыми результатами.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -18,6 +23,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Stream;
 
 class Runner extends Util {
+   private static final java.util.concurrent.Semaphore EXECUTION_SLOTS=new java.util.concurrent.Semaphore(2,true);
    private static final Set<String> ACTIVE_CONTAINERS = ConcurrentHashMap.newKeySet();
    private static final Map<String, String> IMAGES = Map.of(
       "Java", "eclipse-temurin:17-jdk", "Python", "python:3.12-slim", "C++", "gcc:14");
@@ -28,11 +34,13 @@ class Runner extends Util {
       }, "zerde-compiler-stop"));
    }
 
+   /* Пояснение RU: Останавливает контейнер, имя которого зарегистрировало приложение. Не завершает произвольные процессы Java. */
    private static void stopContainer(String name) {
       ACTIVE_CONTAINERS.remove(name);
       try { process(List.of("docker", "rm", "-f", name), "", 5); } catch (Exception ignored) { }
    }
 
+   /* Пояснение RU: Проверяет наличие Docker CLI, доступность движка и языковых образов. Не запускает решение студента. */
    static Map<String, Object> status() throws Exception {
       Proc version;
       try { version = process(List.of("docker", "--version"), "", 5); }
@@ -48,7 +56,14 @@ class Runner extends Util {
       return m("ready", true, "reason", missing.isEmpty() ? "ready" : "images", "message", missing.isEmpty() ? "Docker готов к безопасному запуску кода." : "Docker работает. Для выбранных языков нужно загрузить образы: " + String.join(", ", missing), "missingImages", missing, "serverVersion", server.out.strip());
    }
 
+   /* Пояснение RU: Ограничивает параллельность пробных запусков и передаёт код в изолированный контейнер. */
    static Map<String, Object> runSnippet(String language, String code, String input) throws Exception {
+      check(EXECUTION_SLOTS.tryAcquire(),"Компилятор занят. Дождитесь завершения текущих запусков.");
+      try { return runSnippetIsolated(language,code,input); }
+      finally { EXECUTION_SLOTS.release(); }
+   }
+
+   private static Map<String,Object> runSnippetIsolated(String language,String code,String input) throws Exception {
       check(List.of("Java", "Python", "C++").contains(language), "Выберите язык Java, Python или C++");
       check(code != null && !code.isBlank() && code.length() <= 30000, "Введите код (до 30000 символов)");
       check(input != null && input.length() <= 10000, "Ввод слишком длинный (максимум 10000 символов)");
@@ -94,7 +109,20 @@ class Runner extends Util {
       }
    }
 
+   /* Пояснение RU: Ограничивает параллельность официальных запусков и запускает тесты конкретной задачи. */
    static Map<String, Object> run(Map<String, Object> var0, String var1) throws Exception {
+      check(EXECUTION_SLOTS.tryAcquire(),"Компилятор занят. Дождитесь завершения текущих запусков.");
+      try { return runAssessedIsolated(var0,var1); }
+      finally { EXECUTION_SLOTS.release(); }
+   }
+
+   /* Пояснение RU: Проверяет язык, размер программы и набор тестов, выполняет каждый вход и сохраняет фактический вывод/ошибку. */
+   private static Map<String,Object> runAssessedIsolated(Map<String,Object> var0,String var1) throws Exception {
+      check(List.of("Java","Python","C++").contains(s(var0,"language")),"Неподдерживаемый язык программирования");
+      check(!list(var0,"tests").isEmpty() && list(var0,"tests").size()<=20,"Нужно от 1 до 20 автотестов");
+      for(Object test:list(var0,"tests")) {
+         check(s(obj(test),"input").length()<=10000 && s(obj(test),"expected").length()<=10000,"Контрольный пример слишком большой");
+      }
       check(!var1.isBlank() && var1.length() <= 30000, "Введите код (до 30000 символов)");
       String var2 = s(var0, "language");
 
@@ -217,10 +245,12 @@ class Runner extends Util {
       }
    }
 
+   /* Пояснение RU: Нормализует вывод перед точным сравнением. Логически похожие тексты ошибок не становятся автоматически одинаковыми. */
    static String normalizeOutput(String var0) {
       return var0.replace("\r\n", "\n").strip();
    }
 
+   /* Пояснение RU: Управляет внешним процессом, вводом, выводом и временем ожидания. Используется для команд Docker. */
    static Runner.Proc process(List<String> var0, String var1, int var2) throws Exception {
       Process var3;
       try {

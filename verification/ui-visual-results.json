@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-01",
+  "screenshots": 9,
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 820,
+      "height": 1180
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "horizontalOverflow": false,
+  "pageErrors": [],
+  "courseAttemptToLesson": "passed",
+  "scope": "Final stable screenshot capture; temporary H2 QA records only; animations disabled for capture",
+  "scrollPositionBeforeCapture": {
+    "x": 0,
+    "y": 0
+  },
+  "finalI18nIntegrationSmokePassed": 8
+}

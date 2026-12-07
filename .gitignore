@@ -15,3 +15,7 @@ ai-settings*
 /tools/temurin17-jdk.zip
 /tools/browser-check-classes/
 /tools/browser-check-data*/
+/private-ai/
+*.enc
+FIRST_LOGIN.txt
+~$*

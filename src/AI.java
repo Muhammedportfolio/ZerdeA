@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Единый адаптер языковых моделей. Загружает конфигурацию преподавателя, шифрует её AES-GCM и обращается к OpenAI, Gemini, Claude либо локальной Ollama. Учебные модули передают сюда контекст и системную инструкцию, а получают разобранный JSON.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import java.net.URI;
 import java.net.URLEncoder;
 import java.net.http.HttpClient;
@@ -30,15 +35,22 @@ import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
 class AI extends Util {
+   private static final HttpClient CLIENT=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).build();
+   private static final java.util.concurrent.Semaphore GLOBAL_REQUESTS=new java.util.concurrent.Semaphore(4,true);
+   private final ConcurrentHashMap<String,java.util.concurrent.Semaphore> ownerRequests=new ConcurrentHashMap<>();
+   private final ConcurrentHashMap<String,ModelList> modelCache=new ConcurrentHashMap<>();
+   private record ModelList(long expires,List<String> values) { }
    final Path file;
    final SecretKey secret;
    final ConcurrentHashMap<String, Map<String, Object>> settings = new ConcurrentHashMap<>();
 
+   /* Пояснение RU: Конструктор загружает локальные настройки. Вариант с Path создаёт private-ai и читает settings.enc, используя отдельный local.key. */
    AI() {
       this.file = null;
       this.secret = null;
    }
 
+   /* Пояснение RU: Конструктор загружает локальные настройки. Вариант с Path создаёт private-ai и читает settings.enc, используя отдельный local.key. */
    AI(Path var1) throws Exception {
       Path var2 = var1.resolve("private-ai");
       Files.createDirectories(var2);
@@ -71,6 +83,7 @@ class AI extends Util {
       }
    }
 
+   /* Пояснение RU: Шифрует JSON настроек AES-GCM с новым nonce и заменяет файл через временную запись. Ключи доступа сюда поступают из настроек преподавателя. */
    synchronized void persist() {
       if (this.file != null) {
          try {
@@ -101,9 +114,11 @@ class AI extends Util {
 
    synchronized void clear() {
       this.settings.clear();
+      this.modelCache.clear();
       this.persist();
    }
 
+   /* Пояснение RU: Переводит статус API в понятное сообщение. Например, лимит квоты отличается от ошибки ключа или недоступной модели. */
    static String error(int var0, String var1) {
       String var2 = var1.toLowerCase(Locale.ROOT);
       if (var0 == 401) {
@@ -136,7 +151,10 @@ class AI extends Util {
       }
    }
 
+   /* Пояснение RU: Запрашивает доступные модели у выбранного провайдера и временно кэширует список. Это отдельный запрос, не генерация учебного ответа. */
    List<String> models(String var1) throws Exception {
+      ModelList cached=modelCache.get(var1);
+      if(cached!=null && cached.expires()>now()) return new ArrayList<>(cached.values());
       Map var2 = copy(this.config(var1));
       String var3 = s(var2, "provider");
       String var4 = s(var2, "key");
@@ -170,10 +188,7 @@ class AI extends Util {
 
          HttpResponse var10;
          try {
-            var10 = HttpClient.newBuilder()
-               .connectTimeout(Duration.ofSeconds(10L))
-               .build()
-               .send(var8.uri(URI.create(var9)).GET().build(), BodyHandlers.ofString());
+            var10 = CLIENT.send(var8.uri(URI.create(var9)).GET().build(), BodyHandlers.ofString());
          } catch (Exception var16) {
             throw new IllegalArgumentException("Не удалось получить модели. Проверьте соединение или запуск Ollama на сервере.");
          }
@@ -198,13 +213,17 @@ class AI extends Util {
          var5 = var18;
       }
 
-      return new ArrayList<>(var6);
+      List<String> result=new ArrayList<>(var6);
+      modelCache.put(var1,new ModelList(now()+300_000,List.copyOf(result)));
+      return result;
    }
 
+   /* Пояснение RU: Получает конфигурацию конкретного преподавателя. Ollama/qwen3.5:4b является значением по умолчанию, а фактическую модель определяют сохранённые настройки. */
    Map<String, Object> config(String var1) {
       return this.settings.computeIfAbsent(var1, var0 -> m("provider", "ollama", "model", "qwen3.5:4b", "key", ""));
    }
 
+   /* Пояснение RU: Создаёт безопасную копию настроек для интерфейса: убирает key и оставляет только признак hasKey. */
    Map<String, Object> publicConfig(String var1) {
       Map var2 = copy(this.config(var1));
       var2.put("hasKey", !s(var2, "key").isBlank());
@@ -212,6 +231,7 @@ class AI extends Util {
       return var2;
    }
 
+   /* Пояснение RU: Проверяет provider/model и сохраняет настройки преподавателя. При ошибке записи возвращает прежнее состояние в памяти. */
    synchronized void configure(String var1, Map<String, Object> var2) {
       String var3 = req(var2, "provider", 20);
       String var4 = req(var2, "model", 120);
@@ -221,6 +241,7 @@ class AI extends Util {
       String var6 = var2.containsKey("key") ? s(var2, "key") : (s(var5, "provider").equals(var3) ? s(var5, "key") : "");
       Map var7 = m("provider", var3, "model", var4, "key", var6);
       this.settings.put(var1, var7);
+      this.modelCache.remove(var1);
 
       try {
          this.persist();
@@ -230,11 +251,50 @@ class AI extends Util {
       }
    }
 
+   /* Пояснение RU: Общий вход ИИ-запросов. Ограничивает размер контекста и параллельность, выполняет ограниченный повтор при определённых ошибках формата или временной недоступности. */
    Map<String, Object> ask(String var1, String var2) throws Exception {
       return this.ask(var1,var2,null);
    }
 
+   /* Пояснение RU: Общий вход ИИ-запросов. Ограничивает размер контекста и параллельность, выполняет ограниченный повтор при определённых ошибках формата или временной недоступности. */
    Map<String, Object> ask(String var1, String var2, String systemPrompt) throws Exception {
+      check(var2!=null && var2.length()<=200_000, "Слишком большой контекст для одного запроса ИИ");
+      var ownerGate=ownerRequests.computeIfAbsent(var1,key -> new java.util.concurrent.Semaphore(2,true));
+      check(ownerGate.tryAcquire(), "ИИ уже обрабатывает запросы этой группы. Повторите после завершения.");
+      boolean acquired=false;
+      try {
+         acquired=GLOBAL_REQUESTS.tryAcquire();
+         check(acquired,"ИИ занят. Повторите после завершения текущих запросов.");
+         try{return performAsk(var1,var2,systemPrompt);}
+         catch(FormatFailure failure){
+            String instructions=(systemPrompt==null?"":systemPrompt)+" Верни один законченный JSON-объект. Экранируй кавычки, обратные слеши и переносы внутри строк с кодом. Не добавляй markdown. Сделай ответ компактным, сохранив требуемую структуру.";
+            return performAsk(var1,var2,instructions);
+         }catch(TemporaryFailure failure){Thread.sleep(1200);return performAsk(var1,var2,systemPrompt);}
+      } finally {
+         if(acquired) GLOBAL_REQUESTS.release();
+         ownerGate.release();
+      }
+   }
+
+   static class FormatFailure extends IllegalArgumentException {
+      FormatFailure(){super("ИИ вернул неполный или некорректный ответ. Готовые уроки остаются в редакторе. Повторите запрос для недостающих уроков.");}
+   }
+   static class TemporaryFailure extends IllegalArgumentException {
+      TemporaryFailure(int status){super("Сервис ИИ временно недоступен (HTTP "+status+"). Повторите запрос позже или выберите другую модель.");}
+   }
+   /* Пояснение RU: Разбирает ответ в JSON-объект. Неполный или некорректный формат вызывает ошибку, а не произвольный учебный результат. */
+   static Map<String,Object> parseAnswer(String value){
+      String text=value==null?"":value.strip();
+      if(text.startsWith("﻿"))text=text.substring(1).strip();
+      if(text.startsWith("```")){
+         int line=text.indexOf(10),last=text.lastIndexOf("```");
+         if(line>=0&&last>line)text=text.substring(line+1,last).strip();
+      }
+      try{Object result=Json.parse(text);if(!(result instanceof Map))throw new FormatFailure();return obj(result);}
+      catch(RuntimeException failure){throw new FormatFailure();}
+   }
+   /* Пояснение RU: Формирует JSON и HTTP-заголовки выбранного провайдера, отправляет запрос HttpClient и извлекает JSON-ответ. Ветви switch являются фактической привязкой к API моделей. */
+   Map<String,Object> performAsk(String var1,String var2,String systemPrompt) throws Exception {
       Map var3 = copy(this.config(var1));
       String var4 = s(var3, "provider");
       String var5 = s(var3, "model");
@@ -287,10 +347,7 @@ class AI extends Util {
 
       HttpResponse var11;
       try {
-         var11 = HttpClient.newBuilder()
-            .connectTimeout(Duration.ofSeconds(15L))
-            .build()
-            .send(var10.uri(URI.create(var8)).POST(BodyPublishers.ofString(Json.write(var9))).build(), BodyHandlers.ofString());
+         var11 = CLIENT.send(var10.uri(URI.create(var8)).POST(BodyPublishers.ofString(Json.write(var9))).build(), BodyHandlers.ofString());
       } catch (Exception var19) {
          throw new IllegalArgumentException(
             var4.equals("ollama")
@@ -299,12 +356,22 @@ class AI extends Util {
          );
       }
 
+      if(var11.statusCode()>=500)throw new TemporaryFailure(var11.statusCode());
       check(var11.statusCode() == 200, error(var11.statusCode(), (String)var11.body()));
-      Map var20 = obj(Json.parse((String)var11.body()));
+      check(((String)var11.body()).length()<=2_000_000,"Ответ ИИ превышает допустимый размер");
+      Map var20 = parseAnswer((String)var11.body());
+      if(s(obj(list(var20,"candidates").stream().findFirst().orElse(m())),"finishReason").equals("MAX_TOKENS")||s(var20,"stop_reason").equals("max_tokens")||s(obj(list(var20,"choices").stream().findFirst().orElse(m())),"finish_reason").equals("length"))throw new FormatFailure();
 
-      String var21 = (switch (var4) {
+      String var21;
+      try{var21 = (switch (var4) {
          case "openai" -> s(obj(obj(arr(var20.get("choices")).get(0)).get("message")), "content");
-         case "gemini" -> s(obj(arr(obj(obj(arr(var20.get("candidates")).get(0)).get("content")).get("parts")).get(0)), "text");
+         case "gemini" -> {
+            StringBuilder text=new StringBuilder();
+            for(Object part:list(obj(obj(arr(var20.get("candidates")).get(0)).get("content")),"parts")){
+               var block=obj(part);if(!yes(block,"thought"))text.append(s(block,"text"));
+            }
+            yield text.toString();
+         }
          case "claude" -> {
             StringBuilder var16 = new StringBuilder();
 
@@ -317,18 +384,11 @@ class AI extends Util {
             yield var16.toString();
          }
          default -> s(obj(var20.get("message")), "content");
-      }).strip();
-      if (var21.startsWith("```")) {
-         int var14 = var21.indexOf(10);
-         int var22 = var21.lastIndexOf("```");
-         if (var14 >= 0 && var22 > var14) {
-            var21 = var21.substring(var14 + 1, var22).strip();
-         }
-      }
-
-      return obj(Json.parse(var21));
+      }).strip();}catch(RuntimeException invalid){throw new FormatFailure();}
+      return parseAnswer(var21);
    }
 
+   /* Пояснение RU: Запрашивает короткоживущий одноразовый токен Gemini для звонка. Постоянный API-ключ остаётся в серверной конфигурации. */
    String liveTranslateToken(String teacherId, String targetLanguage) throws Exception {
       Map cfg=copy(this.config(teacherId));
       check(s(cfg,"provider").equals("gemini")&&!s(cfg,"key").isBlank(),"Для перевода звонка нужен Gemini API.");
@@ -346,7 +406,7 @@ class AI extends Util {
          .header("Content-Type","application/json")
          .header("x-goog-api-key",s(cfg,"key"))
          .POST(BodyPublishers.ofString(Json.write(body))).build();
-      HttpResponse<String> response=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build().send(request,BodyHandlers.ofString());
+      HttpResponse<String> response=CLIENT.send(request,BodyHandlers.ofString());
       if(response.statusCode()!=200){
          String message=error(response.statusCode(),response.body());
          String detail=providerErrorDetail(response.body());

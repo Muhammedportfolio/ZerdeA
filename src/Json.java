@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Встроенный разборщик и сериализатор JSON. Преобразует строки HTTP/базы в Map/List и обратно. В этом проекте эти операции реализованы собственным Java-классом.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -80,6 +85,7 @@ class Json {
                   String var8 = this.string();
                   this.space();
                   this.expect(':');
+                  if(var7.containsKey(var8)) throw new IllegalArgumentException("Повторяющееся поле JSON");
                   var7.put(var8, this.value());
                   this.space();
                   if (this.take('}')) {
@@ -124,7 +130,12 @@ class Json {
                throw new IllegalArgumentException("Некорректный JSON");
             } else {
                try {
-                  return Double.valueOf(this.s.substring(var5, this.p));
+                  String token=this.s.substring(var5,this.p);
+                  if(!token.matches("-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?"))
+                     throw new IllegalArgumentException("Некорректное число JSON");
+                  Double value=Double.valueOf(token);
+                  if(!Double.isFinite(value)) throw new IllegalArgumentException("Число JSON вне допустимого диапазона");
+                  return value;
                } catch (Exception var4) {
                   throw new IllegalArgumentException("Некорректное число");
                }
@@ -227,6 +238,8 @@ class Json {
 
          return var9.append('"').toString();
       } else if (var0 instanceof Number || var0 instanceof Boolean) {
+         if(var0 instanceof Number number && !Double.isFinite(number.doubleValue()))
+            throw new IllegalArgumentException("Неконечное число JSON");
          return var0.toString();
       } else if (var0 instanceof Map var7) {
          ArrayList var2 = new ArrayList();

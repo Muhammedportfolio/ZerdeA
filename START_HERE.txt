@@ -1,0 +1,17 @@
+ZerdeAI 2.5.0-review.1 — 01.12.2026
+
+1. Extract the entire archive into a separate directory.
+2. Existing installation: read INSTALL_AND_UPDATE_RU.md and back up ALL user data first.
+3. Windows app: START_WINDOWS.bat. Browser server: START_SERVER.bat.
+   The existing desktop automatically attempts a public tunnel; see the guide for local-only launch.
+4. Fresh database only: FIRST_LOGIN.txt in the EduTestSuite2 data directory.
+   Existing accounts/passwords are preserved. Change a new temporary password after login.
+5. Code execution requires Docker; generative features require a configured AI provider.
+6. Source build requires a full JDK 17. Included Windows runtime is for launching.
+
+Implementation/tests/limitations: docs/MODERNIZATION_REPORT_RU.md
+Data compatibility: migrations/003_learning_records.md
+Changed files: CHANGED_FILES_RU.md
+
+Never run old and new versions against the same data directory simultaneously.
+No real user database or API credentials are included.

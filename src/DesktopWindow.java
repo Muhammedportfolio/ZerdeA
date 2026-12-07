@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Нативное окно JavaFX с WebView. Запускает локальный Server либо подключается к заданному адресу. Bridge связывает доверенную веб-страницу с возможностями Windows, включая файлы и звук.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import java.awt.Desktop;
 import java.io.File;
 import java.net.URI;
@@ -34,7 +39,12 @@ public class DesktopWindow extends Application {
    Server local;
    Tunnel tunnel;
    WebView webView;
+   private String trustedUrl;
 
+   /* Пояснение RU: Перед доступом к нативным возможностям сравнивает текущую страницу с доверенным origin. */
+   boolean isTrusted(){return this.webView!=null&&TrustedOrigin.same(this.trustedUrl,this.webView.getEngine().getLocation());}
+
+   /* Пояснение RU: Создаёт локальный сервер или использует edutest.url и открывает доверенную страницу в JavaFX WebView. */
    public void start(Stage var1) {
       String var2 = System.getProperty("edutest.url", "");
       if (var2.isBlank()) {
@@ -59,6 +69,12 @@ public class DesktopWindow extends Application {
          }
       }
 
+      if(!TrustedOrigin.allowed(var2)){
+         new Alert(AlertType.ERROR,"Адрес сервера должен быть HTTP/HTTPS без встроенных учётных данных.",new ButtonType[0]).showAndWait();
+         try{if(this.local!=null)this.local.stop();}catch(Exception ignored){}
+         Platform.exit();return;
+      }
+      this.trustedUrl=var2;
       var1.getIcons().add(new Image(DesktopWindow.class.getResourceAsStream("/assets/icon.png")));
       WebView var8 = new WebView();
       this.webView = var8;
@@ -100,10 +116,20 @@ public class DesktopWindow extends Application {
       var1.show();
       this.bridge = new DesktopWindow.Bridge(var1, this);
       var8.getEngine().getLoadWorker().stateProperty().addListener((var2x, var3x, var4x) -> {
-         if (var4x == State.SUCCEEDED) {
-            ((JSObject)var8.getEngine().executeScript("window")).setMember("nativeBridge", this.bridge);
-            var8.getEngine().executeScript("if(window.nativeOnlineReady)window.nativeOnlineReady()");
+         if(var4x==State.SCHEDULED||var4x==State.RUNNING){
+            this.bridge.stopMicrophone();this.bridge.stopAudio();
+            try{((JSObject)var8.getEngine().executeScript("window")).removeMember("nativeBridge");}catch(Exception ignored){}
          }
+         if(var4x==State.SUCCEEDED){
+            JSObject window=(JSObject)var8.getEngine().executeScript("window");
+            if(this.isTrusted()){
+               window.setMember("nativeBridge",this.bridge);
+               var8.getEngine().executeScript("if(window.nativeOnlineReady)window.nativeOnlineReady()");
+            }else window.removeMember("nativeBridge");
+         }
+      });
+      var8.getEngine().locationProperty().addListener((observable,oldLocation,newLocation)->{
+         if(!TrustedOrigin.same(this.trustedUrl,newLocation)){this.bridge.stopMicrophone();this.bridge.stopAudio();}
       });
       var8.getEngine().load(var2);
    }
@@ -147,11 +173,14 @@ public class DesktopWindow extends Application {
          this.owner = var2;
       }
 
+      private boolean trusted(){return this.owner!=null&&this.owner.isTrusted();}
+
       public boolean hasOnlineSite() {
-         return this.owner.local != null;
+         return this.trusted()&&this.owner.local != null;
       }
 
       public boolean startDockerDesktop() throws Exception {
+         if(!this.trusted())throw new IllegalStateException("Недоверенный источник страницы.");
          String local = System.getenv("LOCALAPPDATA");
          String programFiles = System.getenv("ProgramFiles");
          Path executable = local == null ? Path.of(System.getProperty("user.home"), "AppData", "Local", "Programs", "DockerDesktop", "Docker Desktop.exe") : Path.of(local, "Programs", "DockerDesktop", "Docker Desktop.exe");
@@ -162,24 +191,29 @@ public class DesktopWindow extends Application {
       }
 
       public String onlineState() {
+         if(!this.trusted())return "ERROR";
          return this.owner.tunnel == null ? "ERROR" : this.owner.tunnel.snapshot().state().name();
       }
 
       public String onlineUrl() {
+         if(!this.trusted())return "";
          return this.owner.tunnel == null ? "" : this.owner.tunnel.snapshot().url();
       }
 
       public String onlineMessage() {
+         if(!this.trusted())return "";
          return this.owner.tunnel == null ? "Не удалось подготовить туннель." : this.owner.tunnel.snapshot().message();
       }
 
       public void retryOnline() {
+         if(!this.trusted())return;
          if (this.owner.tunnel != null) {
             this.owner.tunnel.start();
          }
       }
 
       public void copyOnline() {
+         if(!this.trusted())return;
          if (this.owner.tunnel != null) {
             Tunnel.View var1 = this.owner.tunnel.snapshot();
             if (var1.state() == Tunnel.State.READY) {
@@ -191,6 +225,7 @@ public class DesktopWindow extends Application {
       }
 
       public void openOnline() {
+         if(!this.trusted())return;
          if (this.owner.tunnel == null) return;
          String url = this.owner.tunnel.snapshot().url();
          if (!Tunnel.ADDRESS.matcher(url).matches()) return;
@@ -202,6 +237,7 @@ public class DesktopWindow extends Application {
       }
 
       public String microphoneDevices() {
+         if(!this.trusted())return "[]";
          java.util.ArrayList<java.util.Map<String,Object>> devices = new java.util.ArrayList<>();
          devices.add(Util.m("id", "default", "label", "Устройство по умолчанию"));
          Mixer.Info[] mixers = AudioSystem.getMixerInfo();
@@ -216,6 +252,7 @@ public class DesktopWindow extends Application {
       }
 
       public synchronized boolean startMicrophone(String deviceId) {
+         if(!this.trusted())return false;
          if (this.microphone != null && this.microphone.isOpen()) return true;
          try {
             AudioFormat format = new AudioFormat(16000.0f, 16, 1, true, false);
@@ -255,7 +292,7 @@ public class DesktopWindow extends Application {
                if (length <= 0) continue;
                String audio = Base64.getEncoder().encodeToString(java.util.Arrays.copyOf(buffer, length));
                Platform.runLater(() -> {
-                  if (this.owner.webView != null) {
+                  if (this.owner.isTrusted()&&this.microphone==line) {
                      this.owner.webView.getEngine().executeScript("if(window.nativeMicChunk)window.nativeMicChunk('" + audio + "')");
                   }
                });
@@ -263,7 +300,7 @@ public class DesktopWindow extends Application {
          } catch (Exception error) {
             if (this.microphone == line) {
                Platform.runLater(() -> {
-                  if (this.owner.webView != null) this.owner.webView.getEngine().executeScript("if(window.nativeMicError)window.nativeMicError()");
+                  if (this.owner.isTrusted()) this.owner.webView.getEngine().executeScript("if(window.nativeMicError)window.nativeMicError()");
                });
             }
          }
@@ -279,6 +316,7 @@ public class DesktopWindow extends Application {
       }
 
       public synchronized boolean playAudio(String encoded, double volumePercent) {
+         if(!this.trusted()||encoded==null||encoded.length()>512000||!Double.isFinite(volumePercent))return false;
          try {
             if (encoded == null || encoded.isBlank()) return true;
             SourceDataLine line = this.speaker;
@@ -349,6 +387,7 @@ public class DesktopWindow extends Application {
       }
 
       public void openExternal(String var1) {
+         if(!this.trusted())return;
          try {
             URI var2 = URI.create(var1);
             if (!"https".equals(var2.getScheme())
@@ -373,7 +412,9 @@ public class DesktopWindow extends Application {
       }
 
       public void save(String var1, String var2) {
+         if(!this.trusted()||var1==null||var2==null)return;
          Platform.runLater(() -> {
+            if(!this.trusted())return;
             try {
                if (var2.length() > 150000000) {
                   throw new IllegalArgumentException("Файл слишком большой");

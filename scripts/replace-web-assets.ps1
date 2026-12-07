@@ -1,3 +1,6 @@
+# Учебное описание ZerdeAI (RU).
+# Заменяет выбранные веб-ресурсы внутри копии JAR с последующей подменой файла.
+# Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $jar = Join-Path $root 'EduTestSuite.jar'

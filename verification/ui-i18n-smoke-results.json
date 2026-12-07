@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-01",
+  "checks": [
+    "Legacy translation asset served by real Java server",
+    "Russian teacher home and journal remain functional",
+    "EN language selector saves account preference",
+    "EN home and navigation translated",
+    "EN journal renders six authorized rows without overflow",
+    "KK language selector saves account preference",
+    "KK home and navigation translated",
+    "KK journal renders six authorized rows without overflow"
+  ],
+  "passed": 8,
+  "pageErrors": [],
+  "scope": "Final legacy i18n integration smoke; real Java API, temporary synthetic H2 fixture; visible settings selector saves account language. No external AI."
+}

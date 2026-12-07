@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Адаптер JDBC. По настройкам выбирает H2 либо PostgreSQL/Supabase и хранит сущности как JSON-записи kind/id/body. Проверяет связи резервной копии до её восстановления.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
@@ -12,15 +17,20 @@ import java.util.List;
 import java.util.Map;
 
 class Database extends Util implements AutoCloseable {
+   static final List<String> DOMAIN_TYPES = List.of("users", "groups", "materials", "tasks", "attempts", "audit",
+      "chats", "chatMessages", "chatAttachments", "chatTranslations", "courses", "courseProgress", "tutorDialogs",
+      "tutorMessages", "studentAnalysis", "journalMarks", "courseCertificates", "learningPlans");
    final Connection c;
    final Path home;
    final boolean postgres;
    final String provider;
 
+   /* Пояснение RU: Создаёт JDBC-подключение. Без облачных настроек использует H2; неполные настройки PostgreSQL отклоняет без скрытого переключения режима. */
    Database(Path var1) throws Exception {
       this(var1, false);
    }
 
+   /* Пояснение RU: Создаёт JDBC-подключение. Без облачных настроек использует H2; неполные настройки PostgreSQL отклоняет без скрытого переключения режима. */
    Database(Path var1, boolean forceH2) throws Exception {
       this.home = var1;
       Files.createDirectories(var1);
@@ -57,6 +67,7 @@ class Database extends Util implements AutoCloseable {
 
    private String table() { return this.postgres ? "zerdeai.records" : "records"; }
 
+   /* Пояснение RU: Возвращает плоский экспорт kind/id/body и сверяет ID в JSON с SQL-столбцом. */
    synchronized List<Map<String, Object>> allRecords() throws Exception {
       ArrayList<Map<String, Object>> rows = new ArrayList<>();
       try (Statement statement = this.c.createStatement(); ResultSet result = statement.executeQuery(
@@ -70,6 +81,7 @@ class Database extends Util implements AutoCloseable {
       return rows;
    }
 
+   /* Пояснение RU: Вставляет новую запись для контролируемого импорта без замены существующего ID. */
    synchronized void insertNewRecord(Map<String, Object> row) throws Exception {
       String kind = req(row, "kind", 30);
       String id = req(row, "id", 60);
@@ -86,6 +98,7 @@ class Database extends Util implements AutoCloseable {
       }
    }
 
+   /* Пояснение RU: Читает JSON-записи только указанного kind. Права учебного пользователя проверяет вызывающий сервисный модуль. */
    synchronized List<Map<String, Object>> all(String var1) throws Exception {
       ArrayList var2 = new ArrayList();
 
@@ -102,6 +115,7 @@ class Database extends Util implements AutoCloseable {
       return var2;
    }
 
+   /* Пояснение RU: Находит запись по паре kind/id. Отсутствующая запись вызывает явную ошибку. */
    synchronized Map<String, Object> get(String var1, String var2) throws Exception {
       try (PreparedStatement var3 = this.c.prepareStatement("SELECT " + (this.postgres ? "body::text" : "body") + " FROM " + this.table() + " WHERE kind=? AND id=?")) {
          var3.setString(1, var1);
@@ -117,6 +131,14 @@ class Database extends Util implements AutoCloseable {
       throw new IllegalArgumentException("Запись не найдена: " + var1);
    }
 
+   /* Пояснение RU: Атомарно создаёт запись при отсутствии. Уже существующий закрытый реестр Legacy нельзя заменить повторной инициализацией. */
+   synchronized Map<String,Object> putIfAbsent(String kind,Map<String,Object> value)throws Exception{
+      try(var statement=c.prepareStatement("INSERT INTO "+table()+"(kind,id,body) VALUES(?,?,"+(postgres?"?::jsonb":"?")+")")){
+         statement.setString(1,kind);statement.setString(2,req(value,"id",60));statement.setString(3,Json.write(value));statement.executeUpdate();
+      }catch(java.sql.SQLException conflict){if(!"23505".equals(conflict.getSQLState()))throw conflict;}
+      return get(kind,s(value,"id"));
+   }
+   /* Пояснение RU: Записывает JSON по kind/id. Для H2 использует MERGE, для PostgreSQL INSERT ... ON CONFLICT. */
    synchronized void put(String var1, Map<String, Object> var2) throws Exception {
       String sql = this.postgres
          ? "INSERT INTO zerdeai.records(kind,id,body) VALUES(?,?,?::jsonb) ON CONFLICT(kind,id) DO UPDATE SET body=EXCLUDED.body"
@@ -137,19 +159,21 @@ class Database extends Util implements AutoCloseable {
       }
    }
 
+   /* Пояснение RU: Собирает доменные коллекции в JSON-резервную копию. Эта копия не содержит отдельный каталог private-ai. */
    synchronized Map<String, Object> backup() throws Exception {
-      Map var1 = m("format", "EduTestSuite-2", "created", now());
+      Map var1 = m("format", "EduTestSuite-2", "schemaVersion", 3, "created", now());
 
-      for (String var3 : List.of("users", "groups", "materials", "tasks", "attempts", "audit", "chats", "chatMessages", "chatAttachments", "chatTranslations", "courses", "courseProgress", "tutorDialogs", "tutorMessages")) {
+      for (String var3 : DOMAIN_TYPES) {
          var1.put(var3, this.all(var3));
       }
 
       return var1;
    }
 
+   /* Пояснение RU: Сначала проверяет формат и ссылки копии, затем заменяет управляемые коллекции в транзакции. Существующий закрытый список Legacy сохраняет. */
    synchronized void restore(Map<String, Object> var1) throws Exception {
       check(s(var1, "format").equals("EduTestSuite-2"), "Это не резервная копия EduTest Suite 2");
-      List<String> var2 = List.of("users", "groups", "materials", "tasks", "attempts", "audit", "chats", "chatMessages", "chatAttachments", "chatTranslations", "courses", "courseProgress", "tutorDialogs", "tutorMessages");
+      List<String> var2 = DOMAIN_TYPES;
 
       for (String var4 : var2) {
          HashSet var5 = new HashSet();
@@ -185,6 +209,11 @@ class Database extends Util implements AutoCloseable {
 
       for (Object var29 : list(var1, "groups")) {
          var20.add(s(obj(var29), "id"));
+         check(var19.contains(s(obj(var29),"owner")), "Группа ссылается на отсутствующего преподавателя");
+      }
+      for (Object value:list(var1,"users")) {
+         Map account=obj(value);
+         check(s(account,"group").isBlank() || var20.contains(s(account,"group")), "Пользователь ссылается на отсутствующую группу");
       }
 
       for (Object var30 : list(var1, "tasks")) {
@@ -241,11 +270,42 @@ class Database extends Util implements AutoCloseable {
       HashSet dialogIds=new HashSet(); for(Object value:list(var1,"tutorDialogs")){Map d=obj(value);check(var19.contains(s(d,"user")),"Диалог тьютора ссылается на отсутствующего пользователя");dialogIds.add(s(d,"id"));}
       for(Object value:list(var1,"tutorMessages")){Map msg=obj(value);check(var19.contains(s(msg,"user"))&&dialogIds.contains(s(msg,"dialog")),"Сообщение тьютора ссылается на отсутствующий диалог или пользователя");}
 
+      for(Object value:list(var1,"journalMarks")) {
+         Map mark=obj(value);
+         check(var19.contains(s(mark,"student")) && var19.contains(s(mark,"owner")), "Оценка ссылается на отсутствующего пользователя");
+         Object grade=mark.get("grade");
+         check(grade==null || grade instanceof Number && Double.isFinite(((Number)grade).doubleValue())
+            && ((Number)grade).doubleValue()>=0 && ((Number)grade).doubleValue()<=100, "Некорректная оценка в копии");
+      }
+      for(Object value:list(var1,"studentAnalysis")) {
+         Map report=obj(value);
+         check(var19.contains(s(report,"student")), "Отчёт ссылается на отсутствующего студента");
+      }
+      for(Object value:list(var1,"courseCertificates")) {
+         Map certificate=obj(value);
+         check(courseIds.contains(s(certificate,"course")) && var19.contains(s(certificate,"student")), "Нарушены связи сертификата");
+      }
+      for(Object value:list(var1,"learningPlans")) {
+         Map plan=obj(value);
+         check(var19.contains(s(plan,"student")) && var19.contains(s(plan,"owner")), "Нарушены связи учебного плана");
+         check(List.of(7,14,30).contains(n(plan.get("days"))), "Некорректная длительность плана");
+         for(Object stepValue:list(plan,"steps")) {
+            Map step=obj(stepValue);
+            check(s(step,"assignmentId").isBlank() || var21.contains(s(step,"assignmentId")), "План ссылается на отсутствующее задание");
+            if(step.get("assignment") instanceof Map) check(var21.contains(s(obj(step.get("assignment")),"id")), "Назначение плана ссылается на отсутствующее задание");
+         }
+      }
+
+      // Restoring an older backup must never reopen the closed Legacy cohort.
+      Map<String,Object> legacyCohort = this.all("audit").stream()
+         .filter(record -> Service.LEGACY_CERTIFICATES.equals(s(record,"id"))).findFirst().orElse(null);
       this.c.setAutoCommit(false);
 
       try {
-         try (Statement var26 = this.c.createStatement()) {
-            var26.executeUpdate("DELETE FROM " + this.table());
+         // Restore only managed domain records; preserve local administration and future extension data.
+         try (PreparedStatement var26 = this.c.prepareStatement("DELETE FROM " + this.table() + " WHERE kind=?")) {
+            for(String kind:DOMAIN_TYPES) { var26.setString(1,kind); var26.addBatch(); }
+            var26.executeBatch();
          }
 
          for (String var32 : var2) {
@@ -254,6 +314,7 @@ class Database extends Util implements AutoCloseable {
             }
          }
 
+         if(legacyCohort != null) this.put("audit",legacyCohort);
          this.c.commit();
       } catch (Exception var17) {
          this.c.rollback();

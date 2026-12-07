@@ -1,4 +1,7 @@
-﻿$ErrorActionPreference = 'Stop'
+﻿# Учебное описание ZerdeAI (RU).
+# Установка и обновление ZerdeAI на Windows: подготовка каталога приложения, launcher и ярлыков. Рабочие данные размещаются отдельно от программных файлов.
+# Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+$ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 
@@ -15,12 +18,85 @@ function Test-Installed {
   return (Test-Path -LiteralPath $registryPath) -and (Test-Path -LiteralPath (Join-Path $script:installDir 'EduTestSuite.jar'))
 }
 function Test-AppRunning {
-  if (-not (Test-Path -LiteralPath $script:installDir)) { return $false }
   $prefix = [IO.Path]::GetFullPath($script:installDir).TrimEnd('\') + '\'
-  foreach ($proc in Get-Process javaw -ErrorAction SilentlyContinue) {
-    try { if ($proc.Path -and $proc.Path.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase)) { return $true } } catch {}
+  try {
+    $processes = @(Get-CimInstance Win32_Process -Filter "Name = 'java.exe' OR Name = 'javaw.exe'" -ErrorAction Stop)
+  } catch {
+    throw 'Не удалось проверить запущенные Java-приложения. Закройте ZerdeAI и повторите установку под тем же пользователем Windows.'
+  }
+  foreach ($proc in $processes) {
+    if ($proc.ExecutablePath -and $proc.ExecutablePath.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase)) { return $true }
+    if ([string]::IsNullOrWhiteSpace($proc.CommandLine)) {
+      throw ('Не удалось проверить Java-процесс PID ' + $proc.ProcessId + '. Установщик не завершает процессы. Проверьте и закройте ZerdeAI вручную.')
+    }
+    if ($proc.CommandLine -match '(?i)EduTestSuite(?:\.next)?\.jar|(?:^|\s)(?:SafeLaunch|ZerdeDesktop25|ZerdeMain|DesktopWindow)(?:\s|$)') { return $true }
   }
   return $false
+}
+function Assert-NoLinkedChildren([string]$path) {
+  if (-not (Test-Path -LiteralPath $path)) { return }
+  $pending = New-Object 'System.Collections.Generic.Queue[string]'
+  $pending.Enqueue($path)
+  while ($pending.Count -gt 0) {
+    $current = Get-Item -LiteralPath ($pending.Dequeue()) -Force
+    if (($current.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Папка содержит ссылку или junction. Изменение файлов остановлено.' }
+    if ($current.PSIsContainer) {
+      foreach ($child in @(Get-ChildItem -LiteralPath $current.FullName -Force)) {
+        if (($child.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Папка содержит ссылку или junction. Изменение файлов остановлено.' }
+        if ($child.PSIsContainer) { $pending.Enqueue($child.FullName) }
+      }
+    }
+  }
+}
+function Get-SafeInstallDirectory([string]$value) {
+  if ([string]::IsNullOrWhiteSpace($value) -or $value -notmatch '^[A-Za-z]:\\') {
+    throw 'Выберите отдельную папку программы на локальном диске, например C:\Users\ВашеИмя\AppData\Local\Programs\ZerdeAI.'
+  }
+  $target = [IO.Path]::GetFullPath($value).TrimEnd('\')
+  $driveRoot = [IO.Path]::GetPathRoot($target).TrimEnd('\')
+  if ($target.Equals($driveRoot,[StringComparison]::OrdinalIgnoreCase) -or $target.Length -le 3) { throw 'Создайте отдельную папку ZerdeAI; корень диска использовать нельзя.' }
+  $drive = New-Object IO.DriveInfo ([IO.Path]::GetPathRoot($target))
+  if ($drive.DriveType -eq [IO.DriveType]::Network) { throw 'Выберите папку на локальном диске, а не сетевое подключение.' }
+  $data = [IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'EduTestSuite2')).TrimEnd('\')
+  $blocked = @($driveRoot, $env:USERPROFILE, $env:LOCALAPPDATA, $env:APPDATA, $env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:ProgramData,
+    [Environment]::GetFolderPath('DesktopDirectory'), [Environment]::GetFolderPath('MyDocuments'), (Join-Path $env:LOCALAPPDATA 'Programs'))
+  foreach ($item in $blocked) {
+    if ($item -and $target.Equals([IO.Path]::GetFullPath($item).TrimEnd('\'),[StringComparison]::OrdinalIgnoreCase)) {
+      throw 'Нельзя устанавливать ZerdeAI в корень диска или общую системную/личную папку. Создайте отдельную папку ZerdeAI.'
+    }
+  }
+  foreach ($protected in @($data, $env:WINDIR, $PSScriptRoot)) {
+    $protectedPath = [IO.Path]::GetFullPath($protected).TrimEnd('\')
+    if ($target.Equals($protectedPath,[StringComparison]::OrdinalIgnoreCase) -or
+        $target.StartsWith($protectedPath + '\',[StringComparison]::OrdinalIgnoreCase) -or
+        $protectedPath.StartsWith($target + '\',[StringComparison]::OrdinalIgnoreCase)) {
+      throw 'Папка программы не должна пересекаться с пользовательскими данными, Windows или временной папкой установщика.'
+    }
+  }
+  $ancestor = $target
+  while ($ancestor) {
+    if (Test-Path -LiteralPath $ancestor) {
+      $entry = Get-Item -LiteralPath $ancestor -Force
+      if (($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+        throw 'Выберите обычную папку без символических ссылок и junction.'
+      }
+    }
+    $parent = [IO.Directory]::GetParent($ancestor)
+    $ancestor = if ($null -eq $parent) { $null } else { $parent.FullName }
+  }
+  if (Test-Path -LiteralPath $target) {
+    if (-not (Test-Path -LiteralPath $target -PathType Container)) { throw 'Путь установки занят файлом.' }
+    $children = @(Get-ChildItem -LiteralPath $target -Force)
+    if ($children.Count -gt 0) {
+      foreach ($marker in @('EduTestSuite.jar','Launch_ZerdeAI.vbs','START_WINDOWS.bat')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $target $marker) -PathType Leaf)) {
+          throw 'Выбранная папка уже содержит посторонние файлы. Выберите пустую папку или прежний каталог программы ZerdeAI.'
+        }
+      }
+    }
+  }
+  Assert-NoLinkedChildren $target
+  return $target
 }
 function Set-Shortcut([string]$path,[string]$target,[string]$shortcutArguments,[string]$icon) {
   $shell = New-Object -ComObject WScript.Shell
@@ -33,6 +109,7 @@ function Set-Shortcut([string]$path,[string]$target,[string]$shortcutArguments,[
 }
 function Install-App {
   if (-not (Test-Path -LiteralPath $payload)) { throw 'Не найден payload.zip рядом с установщиком.' }
+  $script:installDir = Get-SafeInstallDirectory $script:installDir
   if (Test-AppRunning) { throw 'Сначала закройте ZerdeAI, затем повторите установку или обновление.' }
   $parent = Split-Path -Parent $script:installDir
   New-Item -ItemType Directory -Path $parent -Force | Out-Null
@@ -47,14 +124,15 @@ function Install-App {
     New-Item -ItemType Directory -Path $menuDir -Force | Out-Null
     $desktop = [Environment]::GetFolderPath('DesktopDirectory', 'Create')
     $launcher = Join-Path $script:installDir 'Launch_ZerdeAI.vbs'
-    Set-Shortcut (Join-Path $menuDir 'Zerde AI.lnk') 'wscript.exe' ('"' + $launcher + '"') (Join-Path $script:installDir 'assets\icon.ico')
-    Set-Shortcut (Join-Path $desktop 'Zerde AI.lnk') 'wscript.exe' ('"' + $launcher + '"') (Join-Path $script:installDir 'assets\icon.ico')
+    $wscript = Join-Path $env:WINDIR 'System32\wscript.exe'
+    Set-Shortcut (Join-Path $menuDir 'Zerde AI.lnk') $wscript ('"' + $launcher + '"') (Join-Path $script:installDir 'assets\icon.ico')
+    Set-Shortcut (Join-Path $desktop 'Zerde AI.lnk') $wscript ('"' + $launcher + '"') (Join-Path $script:installDir 'assets\icon.ico')
     $uninstaller = Join-Path $script:installDir 'scripts\uninstall.ps1'
     $powershell = Join-Path $PSHOME 'powershell.exe'
     $quoted = '"' + $uninstaller + '"'
     New-Item -Path $registryPath -Force | Out-Null
     Set-ItemProperty $registryPath DisplayName 'Zerde AI'
-    Set-ItemProperty $registryPath DisplayVersion '2.4.0'
+    Set-ItemProperty $registryPath DisplayVersion '2.5.0-review.1'
     Set-ItemProperty $registryPath Publisher 'ZerdeAI'
     Set-ItemProperty $registryPath InstallLocation $script:installDir
     Set-ItemProperty $registryPath UninstallString ('"' + $powershell + '" -NoProfile -ExecutionPolicy Bypass -File ' + $quoted)

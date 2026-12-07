@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Извлечение текста и проверка загружаемых файлов. PDF читает PDFBox, DOCX разбирает через ZIP и XML. Ограничивает размер и распаковку; наличие текста в PDF не заменяет OCR.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
@@ -23,6 +28,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.NodeList;
 
 class Documents extends Util {
+   /* Пояснение RU: Проверяет ограничение файла и извлекает текст PDF/DOCX/TXT, сохраняя ссылки на страницы/фрагменты. */
    static List<Object> extract(String var0, byte[] var1) throws Exception {
       check(var1.length <= 12000000, "Максимальный размер документа — 12 МБ");
       String var2 = var0.toLowerCase(Locale.ROOT);
@@ -66,11 +72,17 @@ class Documents extends Util {
 
          ZipEntry var22;
          try (ZipInputStream var19 = new ZipInputStream(new ByteArrayInputStream(var1))) {
+            byte[] buffer=new byte[8192];long inflated=0;int entries=0;
             while ((var22 = var19.getNextEntry()) != null) {
-               if (var22.getName().equals("word/document.xml")) {
-                  var17 = var19.readNBytes(4000001);
-                  break;
+               check(++entries<=2048,"Слишком много записей в DOCX");
+               boolean document=var22.getName().equals("word/document.xml");
+               ByteArrayOutputStream text=document?new ByteArrayOutputStream():null;
+               int count;
+               while((count=var19.read(buffer))!=-1){
+                  inflated+=count;check(inflated<=32L*1024*1024,"Превышен лимит распаковки DOCX — 32 МБ");
+                  if(document){check(text.size()+count<=4000000,"Текстовый XML DOCX превышает 4 МБ");text.write(buffer,0,count);}
                }
+               if(document){var17=text.toByteArray();break;}
             }
          }
 
@@ -108,7 +120,7 @@ class Documents extends Util {
          String var18 = new String(var1, StandardCharsets.UTF_8);
          check(var18.length() <= 600000, "Слишком много текста");
 
-         for (short var21 = 0; var21 < var18.length(); var21 += 5000) {
+         for (int var21 = 0; var21 < var18.length(); var21 += 5000) {
             var3.add(
                m(
                   "ref",

@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-07",
+  "version": "2.5.0-review.1",
+  "purpose": "Publish the latest local source and Windows distribution",
+  "environment": "Windows; JDK 17.0.21 for compilation, bundled Java 17 for tests",
+  "java_build": "passed",
+  "java_test_programs": [
+    {
+      "name": "SuiteTest",
+      "passed": true,
+      "checks_or_scenarios": 89
+    },
+    {
+      "name": "HttpTest",
+      "passed": true,
+      "checks_or_scenarios": 8
+    },
+    {
+      "name": "PersistenceTest",
+      "passed": true,
+      "checks_or_scenarios": 39
+    },
+    {
+      "name": "GoogleLinkTest",
+      "passed": true,
+      "checks_or_scenarios": 16
+    },
+    {
+      "name": "TunnelTest",
+      "passed": true,
+      "checks_or_scenarios": 11
+    },
+    {
+      "name": "LaunchTest",
+      "passed": true,
+      "checks_or_scenarios": 5
+    },
+    {
+      "name": "SupabaseMigrationTest",
+      "passed": true,
+      "checks_or_scenarios": 4
+    },
+    {
+      "name": "SecurityTest",
+      "passed": true,
+      "checks_or_scenarios": 42
+    },
+    {
+      "name": "AnalyticsTest",
+      "passed": true,
+      "checks_or_scenarios": 60
+    },
+    {
+      "name": "LearningTest",
+      "passed": true,
+      "checks_or_scenarios": 83
+    },
+    {
+      "name": "OriginAndDocumentTest",
+      "passed": true,
+      "checks_or_scenarios": 23
+    }
+  ],
+  "java_test_programs_passed": 11,
+  "checks_or_scenarios_total": 380,
+  "user_database_used": false,
+  "java_web_implementation_changed_for_publication": false,
+  "source_annotation_snapshot": "2026-12-06; 218 comment blocks in 65 files; separate annotation manifest retained",
+  "limitations": [
+    "No live AI provider request",
+    "No Docker execution",
+    "No live PostgreSQL migration",
+    "No two-device call",
+    "No installation or upgrade over the user installation",
+    "No new GUI/browser test in this publication run"
+  ],
+  "javascript_syntax_files_passed": 7,
+  "translation_dictionary_keys_per_language": 880,
+  "missing_kk_en_translation_keys": 0,
+  "windows_installer_build": "passed",
+  "installer_payload_crc": "passed",
+  "installer_payload_forward_slash_paths": "passed",
+  "installer_source_web_jar_match": "passed",
+  "jar_bytecode_major": 61,
+  "compiled_class_files_matched": 62,
+  "jar_resources_matched": 19,
+  "credential_pattern_scan": "no matches in publishable text files",
+  "installer_sha256": "67c36ed38dbb8c633adccbd73cbd22b44fda36d5b9cc74aaffe2e053172a0547",
+  "packaging_fix": "Explicit forward-slash ZIP entry paths in Windows PowerShell 5.1."
+}

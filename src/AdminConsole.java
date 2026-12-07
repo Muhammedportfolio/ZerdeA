@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Локальная административная HTTP-панель. Использует общую базу приложения, но собственные административные сессии и проверки доступа. Это отдельный уровень управления, а не журнал преподавателя.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import com.sun.net.httpserver.Headers;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -20,15 +25,24 @@ import java.util.concurrent.Executors;
 
 public final class AdminConsole {
    private final Database db;
-   private final int adminPort = Integer.getInteger("zerde.admin.port", 8082);
+   private final int adminPort;
+   private final int mainPort;
    private final HttpServer http;
    private final Map<String, Long> sessions = new ConcurrentHashMap<>();
    private final SecureRandom random = new SecureRandom();
    private final ExecutorService pool = Executors.newFixedThreadPool(4);
+   private int loginFailures;
+   private long loginWindow;
 
    AdminConsole(Database var1) throws Exception {
+      this(var1,Integer.getInteger("edutest.port",8080));
+   }
+
+   AdminConsole(Database var1, int mainPort) throws Exception {
       this.db = var1;
-      this.http = HttpServer.create(new InetSocketAddress("127.0.0.1", this.adminPort), 0);
+      this.mainPort = mainPort;
+      this.http = HttpServer.create(new InetSocketAddress("127.0.0.1", Integer.getInteger("zerde.admin.port",8082)), 0);
+      this.adminPort = this.http.getAddress().getPort();
       this.http.createContext("/", this::handle);
       this.http.setExecutor(this.pool);
       this.http.start();
@@ -37,6 +51,14 @@ public final class AdminConsole {
    void stop() {
       this.http.stop(0);
       this.pool.shutdownNow();
+   }
+
+   int port() { return adminPort; }
+
+   private synchronized void loginAttempt() {
+      long now=System.currentTimeMillis();
+      if(now>loginWindow) { loginWindow=now+60_000; loginFailures=0; }
+      if(++loginFailures>8) throw new SecurityException("Слишком много попыток. Повторите через минуту.");
    }
 
    private String token() {
@@ -57,7 +79,7 @@ public final class AdminConsole {
    private static Map<String, Object> map(Object... var0) {
       LinkedHashMap var1 = new LinkedHashMap();
 
-      for (byte var2 = 0; var2 < var0.length; var2 += 2) {
+      for (int var2 = 0; var2 < var0.length; var2 += 2) {
          var1.put(String.valueOf(var0[var2]), var0[var2 + 1]);
       }
 
@@ -151,7 +173,7 @@ public final class AdminConsole {
    }
 
    private String nav(String var1) {
-      return "<!doctype html><html lang='ru'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Zerde AI — администратор</title><style>body{font-family:system-ui;background:#f3f6fb;color:#17243c;margin:0}header{background:#152c55;color:white;padding:22px max(20px,calc((100vw - 1050px)/2))}main{max-width:1050px;margin:auto;padding:24px}section{background:white;border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 2px 14px #20305013}input,select,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #bcc9d9;max-width:100%;box-sizing:border-box}button{background:#195bcb;color:white;cursor:pointer;border:0}label{display:block;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:15px}.tile{background:#eef4ff;padding:16px;border-radius:12px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #e0e5eb;padding:10px;text-align:left}small{color:#61728e}a{color:#1455bb}.error{color:#ac2730}.scroll{overflow:auto}</style><header><h1>Zerde AI — администратор</h1><div>Управление преподавателями и мониторинг обучения · <a style='color:white' href='http://localhost:8080/'>Открыть Zerde AI</a></div></header><main>"
+      return "<!doctype html><html lang='ru'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Zerde AI — администратор</title><style>body{font-family:system-ui;background:#f3f6fb;color:#17243c;margin:0}header{background:#152c55;color:white;padding:22px max(20px,calc((100vw - 1050px)/2))}main{max-width:1050px;margin:auto;padding:24px}section{background:white;border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 2px 14px #20305013}input,select,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #bcc9d9;max-width:100%;box-sizing:border-box}button{background:#195bcb;color:white;cursor:pointer;border:0}label{display:block;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:15px}.tile{background:#eef4ff;padding:16px;border-radius:12px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #e0e5eb;padding:10px;text-align:left}small{color:#61728e}a{color:#1455bb}.error{color:#ac2730}.scroll{overflow:auto}</style><header><h1>Zerde AI — администратор</h1><div>Управление преподавателями и мониторинг обучения · <a style='color:white' href='http://localhost:" + this.mainPort + "/'>Открыть Zerde AI</a></div></header><main>"
          + var1
          + "</main></html>";
    }
@@ -311,6 +333,11 @@ public final class AdminConsole {
 
    private void handle(HttpExchange var1) throws IOException {
       try {
+         WebSecurity.requireLocal(var1);
+         String origin=var1.getRequestHeaders().getFirst("Origin");
+         if(origin!=null && !origin.equals("http://localhost:"+adminPort) && !origin.equals("http://127.0.0.1:"+adminPort))
+            throw new SecurityException("Недопустимый источник запроса");
+         sessions.entrySet().removeIf(entry -> entry.getValue()<System.currentTimeMillis());
          String var2 = var1.getRequestHeaders().getFirst("Host");
          if (var2 == null || !var2.equals("localhost:" + this.adminPort) && !var2.equals("127.0.0.1:" + this.adminPort)) {
             this.respond(var1, 403, "Недопустимый Host", "text/plain");
@@ -322,6 +349,7 @@ public final class AdminConsole {
          boolean var5 = this.list("zerde-admin").isEmpty();
          if (var5) {
             if (var3.equals("/setup") && var4) {
+               loginAttempt();
                Map var20 = this.form(var1);
                String var23 = val(var20, "login");
                String var26 = val(var20, "password");
@@ -347,6 +375,7 @@ public final class AdminConsole {
          }
 
          if (var3.equals("/login") && var4) {
+            loginAttempt();
             Map var19 = this.form(var1);
             String var22 = val(var19, "login");
             String var25 = val(var19, "password");
@@ -367,6 +396,7 @@ public final class AdminConsole {
             }
 
             String var31 = this.token();
+            synchronized(this) { loginFailures=0; }
             this.sessions.put(var31, System.currentTimeMillis() + 3600000L);
             var1.getResponseHeaders().add("Set-Cookie", "za_session=" + var31 + "; HttpOnly; SameSite=Strict; Path=/");
             this.go(var1, "/");

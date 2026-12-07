@@ -1,0 +1,3727 @@
+{
+  "date": "2026-12-06",
+  "source_root": "C:\\Users\\TechHub\\Documents\\Codex\\2026-11-09\\zerdeai-readme-ru-md-project-map\\work\\received_zerdeai_250\\ZerdeAI_Project",
+  "copied_files": 531,
+  "comment_blocks": 218,
+  "modified_source_files": 65,
+  "all_original_code_restored_by_removing_only_inserted_comments": true,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "original_sha256": "f4a02c23b7daba4fd225d0ca9a9bb9b45c52713cb8bd1f9fcc9488df3af7a8b3",
+      "annotated_sha256": "f4a02c23b7daba4fd225d0ca9a9bb9b45c52713cb8bd1f9fcc9488df3af7a8b3",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "assets/fonts/DejaVuSans.ttf",
+      "original_sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+      "annotated_sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "assets/icon.ico",
+      "original_sha256": "a7f15a9b2ee153cfae10ac474ca967b2b7c01c5fb677e74e135e03fdd4d21312",
+      "annotated_sha256": "a7f15a9b2ee153cfae10ac474ca967b2b7c01c5fb677e74e135e03fdd4d21312",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "assets/icon.png",
+      "original_sha256": "b792151897ccdffac7f2f1be106a912466a02ea6825ab496cfcaffb3e9ca3a43",
+      "annotated_sha256": "b792151897ccdffac7f2f1be106a912466a02ea6825ab496cfcaffb3e9ca3a43",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "assets/setup-art.png",
+      "original_sha256": "bfe047240e29177786434015cca98e1c51d7537121cfcc76348746295cd7d171",
+      "annotated_sha256": "bfe047240e29177786434015cca98e1c51d7537121cfcc76348746295cd7d171",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "assets/setup-header.bmp",
+      "original_sha256": "cc84f036b14ee2f0e5b5f1ae64b9682b1e589dbd2a3beaa4e2c4c1ba4b9d1473",
+      "annotated_sha256": "cc84f036b14ee2f0e5b5f1ae64b9682b1e589dbd2a3beaa4e2c4c1ba4b9d1473",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "assets/setup-sidebar.bmp",
+      "original_sha256": "ac499791a15bb09381b50d16733db96a66daefd737925def335692176a365bcd",
+      "annotated_sha256": "ac499791a15bb09381b50d16733db96a66daefd737925def335692176a365bcd",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "baseline/EduTestSuite.original.jar",
+      "original_sha256": "202d090be8db0532e74e701f5a3dec60667deef2eeb35c3abdf7ec3a2ab5cd3d",
+      "annotated_sha256": "202d090be8db0532e74e701f5a3dec60667deef2eeb35c3abdf7ec3a2ab5cd3d",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "baseline/Install-ZerdeAI.original.ps1",
+      "original_sha256": "08240c0e0a7c0d3932ab42410f293ef7ab59d7d66dcee522cbadf69df6e70979",
+      "annotated_sha256": "08240c0e0a7c0d3932ab42410f293ef7ab59d7d66dcee522cbadf69df6e70979",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "BUILD_INSTALLER.cmd",
+      "original_sha256": "0bbb3a584c4cd608cbe3147b07c4ca2b2e3cafcc460920b5fbb4353f99876a53",
+      "annotated_sha256": "0bbb3a584c4cd608cbe3147b07c4ca2b2e3cafcc460920b5fbb4353f99876a53",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "BUILD_PROJECT.cmd",
+      "original_sha256": "76b1143d7955e7f634056e21ab42e98827dda90d6b38216d9ff4762a6e193be2",
+      "annotated_sha256": "76b1143d7955e7f634056e21ab42e98827dda90d6b38216d9ff4762a6e193be2",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "CHANGED_FILES_RU.md",
+      "original_sha256": "56f85bf3d4897c398938e949866ca35806f7923a3032a0fea7cd579bd1b18af5",
+      "annotated_sha256": "56f85bf3d4897c398938e949866ca35806f7923a3032a0fea7cd579bd1b18af5",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "CHANGELOG_RU.md",
+      "original_sha256": "42a0640d3cff0c7a2dd378e9644aaa104037943ae5113326e74fce1651222cfe",
+      "annotated_sha256": "42a0640d3cff0c7a2dd378e9644aaa104037943ae5113326e74fce1651222cfe",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "CODEX_BUILD_INSTALLER_PROMPT_RU.md",
+      "original_sha256": "699ffe640a61f534c2f8e6fa8854b8e9c22721622dc066ea70a9ad50e0cefa75",
+      "annotated_sha256": "699ffe640a61f534c2f8e6fa8854b8e9c22721622dc066ea70a9ad50e0cefa75",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "CONNECT.bat",
+      "original_sha256": "9d37aa6448ec58d67974301b998e9b06d09b631093543140a3019bcd2a537339",
+      "annotated_sha256": "9d37aa6448ec58d67974301b998e9b06d09b631093543140a3019bcd2a537339",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/ANALYTICS_IMPLEMENTATION_RU.md",
+      "original_sha256": "8d581d3e675106a2f1fe1aff6cf549358debcca96fd785147c8af0dba6cf8fce",
+      "annotated_sha256": "8d581d3e675106a2f1fe1aff6cf549358debcca96fd785147c8af0dba6cf8fce",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/history/before_2_5_README.md",
+      "original_sha256": "ab45200b42c631f973a383b7cdde93f52f5ddbd8351ae9f4998b9ea26b8b8ce6",
+      "annotated_sha256": "ab45200b42c631f973a383b7cdde93f52f5ddbd8351ae9f4998b9ea26b8b8ce6",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/history/before_2_5_README_RU.md",
+      "original_sha256": "3a87d31916da7c29602b28f97481a3f7750686e4c7452cd3dbca90df63c1bb41",
+      "annotated_sha256": "3a87d31916da7c29602b28f97481a3f7750686e4c7452cd3dbca90df63c1bb41",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/I18N_IMPLEMENTATION_RU.md",
+      "original_sha256": "eddaddd806b20c4a7b47d18f16337b2e48fb69941f7c766edbbf70172430808c",
+      "annotated_sha256": "eddaddd806b20c4a7b47d18f16337b2e48fb69941f7c766edbbf70172430808c",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/LEARNING_IMPLEMENTATION_RU.md",
+      "original_sha256": "e1157e11f3a6b68ff402bd4f061dba1d590a9e1c2f3f4ee6a35f692ec964f22d",
+      "annotated_sha256": "e1157e11f3a6b68ff402bd4f061dba1d590a9e1c2f3f4ee6a35f692ec964f22d",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/materials/Cpp_lesson.docx",
+      "original_sha256": "f4ff86fb7f5c52f8658cc8d52bac41c67ce0f6bf9a789c67728548de51efa4bf",
+      "annotated_sha256": "f4ff86fb7f5c52f8658cc8d52bac41c67ce0f6bf9a789c67728548de51efa4bf",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/materials/Cpp_practice.docx",
+      "original_sha256": "1d264718f14cbc45d6c258929b6a887ee29da2780530f995841b47c70a35fa5f",
+      "annotated_sha256": "1d264718f14cbc45d6c258929b6a887ee29da2780530f995841b47c70a35fa5f",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/materials/Java_lesson.docx",
+      "original_sha256": "073cdf3538b3922cbd031c9977d1ddb8c02fc6cccde1c9fbbea98398348f93b6",
+      "annotated_sha256": "073cdf3538b3922cbd031c9977d1ddb8c02fc6cccde1c9fbbea98398348f93b6",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/materials/Java_practice.docx",
+      "original_sha256": "67c59c5fe23339f11d126a77166a079fb785e7aa6140e91607e699ef3bdd85e5",
+      "annotated_sha256": "67c59c5fe23339f11d126a77166a079fb785e7aa6140e91607e699ef3bdd85e5",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/materials/Python_lesson.docx",
+      "original_sha256": "1196bd08e382a07ab9218be90cda9050b2375f7f5edc7c8fee216480393ae382",
+      "annotated_sha256": "1196bd08e382a07ab9218be90cda9050b2375f7f5edc7c8fee216480393ae382",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/materials/Python_practice.docx",
+      "original_sha256": "adae26b8f8564638340a8e0512667b076ea0523ad4effdcde0168795393e177e",
+      "annotated_sha256": "adae26b8f8564638340a8e0512667b076ea0523ad4effdcde0168795393e177e",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/MODERNIZATION_REPORT_RU.md",
+      "original_sha256": "965eeb276996c9040097bb2dab0cc385c2a095b68d376b1416544ac0dd80a33c",
+      "annotated_sha256": "965eeb276996c9040097bb2dab0cc385c2a095b68d376b1416544ac0dd80a33c",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/screenshots/compiler.png",
+      "original_sha256": "30ed621ab3d26633ddd373f03f696c78a3ede32a342204a09459a22b6d686024",
+      "annotated_sha256": "30ed621ab3d26633ddd373f03f696c78a3ede32a342204a09459a22b6d686024",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/screenshots/home.png",
+      "original_sha256": "c72918361ecb48a887389b6ad449d27ce658df93f3916edb160aca28148b53fd",
+      "annotated_sha256": "c72918361ecb48a887389b6ad449d27ce658df93f3916edb160aca28148b53fd",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/screenshots/materials.png",
+      "original_sha256": "a0b2c06acd2f2805d869f30e6e7f4a5799818b3f8e47f4f92b44f1a664f06b7f",
+      "annotated_sha256": "a0b2c06acd2f2805d869f30e6e7f4a5799818b3f8e47f4f92b44f1a664f06b7f",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/screenshots/modern/group-dark-desktop.png",
+      "original_sha256": "6fda3eac4bbe25145f35b81b3e37038114ca1e1ef37fbd92bab71837a52da9b6",
+      "annotated_sha256": "6fda3eac4bbe25145f35b81b3e37038114ca1e1ef37fbd92bab71837a52da9b6",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/screenshots/modern/group-dark-mobile.png",
+      "original_sha256": "e4f19388c038c99d43524a0db4b69c62803326bdccf532badc5578af9ecfad78",
+      "annotated_sha256": "e4f19388c038c99d43524a0db4b69c62803326bdccf532badc5578af9ecfad78",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/screenshots/modern/group-dark-tablet.png",
+      "original_sha256": "22bf1e72b48385c4ffe9f62a83ee013e709eb72bf894ae64d5c108a345833fa6",
+      "annotated_sha256": "22bf1e72b48385c4ffe9f62a83ee013e709eb72bf894ae64d5c108a345833fa6",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/screenshots/modern/group-light-desktop.png",
+      "original_sha256": "d597ef3bd6cbad1f5fe695ee896a72b2e65944ad41cce46dd66a5dcafa3194f2",
+      "annotated_sha256": "d597ef3bd6cbad1f5fe695ee896a72b2e65944ad41cce46dd66a5dcafa3194f2",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/screenshots/modern/journal-light-desktop.png",
+      "original_sha256": "dd7c6af90d085f76a7214c89bfc390a8a00adb4fd03f0073d85808dafff3c1d8",
+      "annotated_sha256": "dd7c6af90d085f76a7214c89bfc390a8a00adb4fd03f0073d85808dafff3c1d8",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/screenshots/modern/knowledge-light-desktop.png",
+      "original_sha256": "6a7d3d0437d2d00132e706194873f0fd764a7e119912f95d56901c74f8088d8c",
+      "annotated_sha256": "6a7d3d0437d2d00132e706194873f0fd764a7e119912f95d56901c74f8088d8c",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/screenshots/modern/profile-dark-mobile.png",
+      "original_sha256": "b41f43f2a69bcc53c7878aaf9458170f2a81fff40298c06579b63e96c06cd4f1",
+      "annotated_sha256": "b41f43f2a69bcc53c7878aaf9458170f2a81fff40298c06579b63e96c06cd4f1",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/screenshots/modern/profile-light-desktop.png",
+      "original_sha256": "ceff5c17b70fb2119df49ed5d4616acb52ebb9a220123b02838ad46c24ca85c1",
+      "annotated_sha256": "ceff5c17b70fb2119df49ed5d4616acb52ebb9a220123b02838ad46c24ca85c1",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/screenshots/modern/teacher-home-light.png",
+      "original_sha256": "574e7e4ecdd11de5eb23a3a441d84a25da921d8c7a47bc14fcb7f067731192d0",
+      "annotated_sha256": "574e7e4ecdd11de5eb23a3a441d84a25da921d8c7a47bc14fcb7f067731192d0",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/screenshots/practice.png",
+      "original_sha256": "743b704682571791146e042c1dc5f90cd24b5572168abd73185f1aee76022df5",
+      "annotated_sha256": "743b704682571791146e042c1dc5f90cd24b5572168abd73185f1aee76022df5",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/SECONDARY_SECURITY_REVIEW_RU.md",
+      "original_sha256": "4f055d3e922d808b9dd554f1b12b977deb734a9a351e590554105ff443a60cf8",
+      "annotated_sha256": "4f055d3e922d808b9dd554f1b12b977deb734a9a351e590554105ff443a60cf8",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "docs/UI_IMPLEMENTATION_RU.md",
+      "original_sha256": "e10b1ad8fae22709600634d5649e835388e7e5e4b484a6e2a948f6f32c792a00",
+      "annotated_sha256": "e10b1ad8fae22709600634d5649e835388e7e5e4b484a6e2a948f6f32c792a00",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "EduTestSuite.jar",
+      "original_sha256": "9acac6f5d2bd71f8af7863f235dedb64b56d472d942562558076eee637370835",
+      "annotated_sha256": "9acac6f5d2bd71f8af7863f235dedb64b56d472d942562558076eee637370835",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "Install-ZerdeAI.ps1",
+      "original_sha256": "02caebb603aa4008a726f8043cfb32a8d488e78b5894b8999eb4c61cdbcd00a4",
+      "annotated_sha256": "5d1ba9d77d69edfe72998e9f5af1ccd3b1f96605df0d49b3c3b928af71146c06",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "INSTALL_AND_UPDATE_RU.md",
+      "original_sha256": "f955de3be4e3e490d870f0ecbb75a995598e7b046fd0e363e5ebc9c248086a24",
+      "annotated_sha256": "f955de3be4e3e490d870f0ecbb75a995598e7b046fd0e363e5ebc9c248086a24",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "INSTALLER_BUILD_RU.md",
+      "original_sha256": "48067ac375be537d699d3fe3b7659b399c4e4df126a4bd465dfa608eae0f0426",
+      "annotated_sha256": "48067ac375be537d699d3fe3b7659b399c4e4df126a4bd465dfa608eae0f0426",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "Launch_ZerdeAI.vbs",
+      "original_sha256": "73a841f0f713c4655599cc83abd4d18dd5395fc7eca21d8feeecc1b72293b059",
+      "annotated_sha256": "73a841f0f713c4655599cc83abd4d18dd5395fc7eca21d8feeecc1b72293b059",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "lib/h2-2.3.232.jar",
+      "original_sha256": "8dae62d22db8982c3dcb3826edb9c727c5d302063a67eef7d63d82de401f07d3",
+      "annotated_sha256": "8dae62d22db8982c3dcb3826edb9c727c5d302063a67eef7d63d82de401f07d3",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "lib/pdfbox-app-3.0.4.jar",
+      "original_sha256": "fba2f689270a75ce730c080ee9070ea6b0a4d16b544bf436f06ccceab5522143",
+      "annotated_sha256": "fba2f689270a75ce730c080ee9070ea6b0a4d16b544bf436f06ccceab5522143",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "lib/postgresql-42.7.14.jar",
+      "original_sha256": "73914527305a40cce504b0d3d90b23caf565136912d607ae8ae7c5895512332c",
+      "annotated_sha256": "73914527305a40cce504b0d3d90b23caf565136912d607ae8ae7c5895512332c",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/cloudflared-LICENSE.txt",
+      "original_sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "annotated_sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/DejaVu-fonts-LICENSE.txt",
+      "original_sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+      "annotated_sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/H2-LICENSE.txt",
+      "original_sha256": "827b84bb8f84dbd60d1a8955cefab142d65cc17d267e32996db400138a1e0fcf",
+      "annotated_sha256": "827b84bb8f84dbd60d1a8955cefab142d65cc17d267e32996db400138a1e0fcf",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-ADDITIONAL_LICENSE_INFO.txt",
+      "original_sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916",
+      "annotated_sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-ASSEMBLY_EXCEPTION.txt",
+      "original_sha256": "a44eb7b5caf5534c6ef536b21edb40b4d6babf91bf97d9d45596868618b2c6fb",
+      "annotated_sha256": "a44eb7b5caf5534c6ef536b21edb40b4d6babf91bf97d9d45596868618b2c6fb",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-LICENSE.txt",
+      "original_sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726",
+      "annotated_sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-third-party/apps_samples_Ensemble8_legal_lucene.md",
+      "original_sha256": "995edb79f293318057b0228ae1296cc64bbd5a13ea52314357a6baa7294e3b40",
+      "annotated_sha256": "995edb79f293318057b0228ae1296cc64bbd5a13ea52314357a6baa7294e3b40",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-third-party/apps_samples_Ensemble8_legal_syntaxhighlighter.md",
+      "original_sha256": "30b6bd8c308e1f4badb4b346d8297ce8762676e5e424b6b686b2984a2e753f87",
+      "annotated_sha256": "30b6bd8c308e1f4badb4b346d8297ce8762676e5e424b6b686b2984a2e753f87",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-third-party/gradle_legal_gradle.md",
+      "original_sha256": "5325d1f41ce261e330116578b2f30be89a81c7275f06cc225790684b781a9ae5",
+      "annotated_sha256": "5325d1f41ce261e330116578b2f30be89a81c7275f06cc225790684b781a9ae5",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-third-party/modules_javafx.graphics_src_main_legal_jpeg_fx.md",
+      "original_sha256": "4d8164326adbb7c6a3dbb65b1979962915e4b6f67eb5885409c80a3f350b322a",
+      "annotated_sha256": "4d8164326adbb7c6a3dbb65b1979962915e4b6f67eb5885409c80a3f350b322a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-third-party/modules_javafx.graphics_src_main_legal_mesa3d.md",
+      "original_sha256": "63f4e6f75caebbccb95d903fb43e46ac7111b3624d0a34f146b276d7d9e7b152",
+      "annotated_sha256": "63f4e6f75caebbccb95d903fb43e46ac7111b3624d0a34f146b276d7d9e7b152",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-third-party/modules_javafx.media_src_main_legal_directshow.md",
+      "original_sha256": "d847da5757a30d093db3f90a0bac9b1699a52965daa3ec5dedf3ebf14c81c698",
+      "annotated_sha256": "d847da5757a30d093db3f90a0bac9b1699a52965daa3ec5dedf3ebf14c81c698",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-third-party/modules_javafx.media_src_main_legal_glib.md",
+      "original_sha256": "69882471620c3ee7f947f8c2348039cb88448762d363663a0a0d472cc04b7912",
+      "annotated_sha256": "69882471620c3ee7f947f8c2348039cb88448762d363663a0a0d472cc04b7912",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-third-party/modules_javafx.media_src_main_legal_gstreamer.md",
+      "original_sha256": "80e6074416857e660fdba10495326e2803082f70f692ee9b08a54d0f532e563c",
+      "annotated_sha256": "80e6074416857e660fdba10495326e2803082f70f692ee9b08a54d0f532e563c",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-third-party/modules_javafx.media_src_main_legal_libffi.md",
+      "original_sha256": "d08fc59b499cb1af49dc5f8274bde07fd87d39d218a634128566c862ac5ba00d",
+      "annotated_sha256": "d08fc59b499cb1af49dc5f8274bde07fd87d39d218a634128566c862ac5ba00d",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-third-party/modules_javafx.web_src_main_legal_icu_web.md",
+      "original_sha256": "6cb104c459520a29c1cbea9893190dd8880c0b5b918f07a93946c593d648d73e",
+      "annotated_sha256": "6cb104c459520a29c1cbea9893190dd8880c0b5b918f07a93946c593d648d73e",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-third-party/modules_javafx.web_src_main_legal_libxml2.md",
+      "original_sha256": "547d32e6df34c94cb50e3131fe3956853cc379fa628fd65b540af97ad29917dd",
+      "annotated_sha256": "547d32e6df34c94cb50e3131fe3956853cc379fa628fd65b540af97ad29917dd",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-third-party/modules_javafx.web_src_main_legal_libxslt.md",
+      "original_sha256": "fd710f05d5f47725de1a8779be2bd2e28165c5585a7c1971081e5e374649b4c6",
+      "annotated_sha256": "fd710f05d5f47725de1a8779be2bd2e28165c5585a7c1971081e5e374649b4c6",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/OpenJFX-third-party/modules_javafx.web_src_main_legal_webkit.md",
+      "original_sha256": "c80c4d0837943976abe5a9057d57a6a3693b0133a4a4d1c42ea634cd76725485",
+      "annotated_sha256": "c80c4d0837943976abe5a9057d57a6a3693b0133a4a4d1c42ea634cd76725485",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/PDFBox-META-INF_LICENSE",
+      "original_sha256": "8c7f7dc33e65c9cb37752f6f0137f4ce9730eca4c8be4b412ea7d964998af065",
+      "annotated_sha256": "8c7f7dc33e65c9cb37752f6f0137f4ce9730eca4c8be4b412ea7d964998af065",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/PDFBox-META-INF_NOTICE",
+      "original_sha256": "d99b20e28a7b0242a80bd613ef7d0b041f69b0d36bcddde3bb99db3e612288f9",
+      "annotated_sha256": "d99b20e28a7b0242a80bd613ef7d0b041f69b0d36bcddde3bb99db3e612288f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "licenses/postgresql-LICENSE.txt",
+      "original_sha256": "5be1f67a4d62692cc2fc8b81a71088943fc4c1462bd76fd2f04bc0e965ca6d53",
+      "annotated_sha256": "5be1f67a4d62692cc2fc8b81a71088943fc4c1462bd76fd2f04bc0e965ca6d53",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "migrations/003_learning_records.md",
+      "original_sha256": "4032ac5b95df0df6d7d7fd70bce41388bea37e0e9c9978b495c1d7dc266a5263",
+      "annotated_sha256": "4032ac5b95df0df6d7d7fd70bce41388bea37e0e9c9978b495c1d7dc266a5263",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "migrations/verify_postgres_v3.sql",
+      "original_sha256": "9bb269dc11acc1258803942c44fbfec142996b553f305c0e6630b9b553f4cf31",
+      "annotated_sha256": "9bb269dc11acc1258803942c44fbfec142996b553f305c0e6630b9b553f4cf31",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "PORTFOLIO_RU.md",
+      "original_sha256": "1918ce9f8775573547aed3cee1f590d8baa07fe3f664a85c8db94f0271b34a35",
+      "annotated_sha256": "1918ce9f8775573547aed3cee1f590d8baa07fe3f664a85c8db94f0271b34a35",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "PROJECT_MAP_RU.md",
+      "original_sha256": "c6576ff6c28221b4b90ff7f7c04eca429117ceae8cd9e8d2b4eb6b8e5f0f2a46",
+      "annotated_sha256": "c6576ff6c28221b4b90ff7f7c04eca429117ceae8cd9e8d2b4eb6b8e5f0f2a46",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "README.md",
+      "original_sha256": "b9d4d05de92db7f629b29355c268f44268bbdffc2ed5187c6b6e9b333334474f",
+      "annotated_sha256": "b9d4d05de92db7f629b29355c268f44268bbdffc2ed5187c6b6e9b333334474f",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "README_RU.md",
+      "original_sha256": "7222f8af4f04d5858fee160deb8465078ba2cfa6c6495901813d58392f2d64ea",
+      "annotated_sha256": "7222f8af4f04d5858fee160deb8465078ba2cfa6c6495901813d58392f2d64ea",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-console-l1-1-0.dll",
+      "original_sha256": "88ace577a9c51061cb7d1a36babbbefa48212fadc838ffde98fdfff60de18386",
+      "annotated_sha256": "88ace577a9c51061cb7d1a36babbbefa48212fadc838ffde98fdfff60de18386",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-console-l1-2-0.dll",
+      "original_sha256": "c062477ad3bfdc57b0cc402179637a214dab5045c8d644592c7decca7d18aa50",
+      "annotated_sha256": "c062477ad3bfdc57b0cc402179637a214dab5045c8d644592c7decca7d18aa50",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-datetime-l1-1-0.dll",
+      "original_sha256": "1bd81dfd19204b44662510d9054852fb77c9f25c1088d647881c9b976cc16818",
+      "annotated_sha256": "1bd81dfd19204b44662510d9054852fb77c9f25c1088d647881c9b976cc16818",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-debug-l1-1-0.dll",
+      "original_sha256": "591358eb4d1531e9563ee0813e4301c552ce364c912ce684d16576eabf195dc3",
+      "annotated_sha256": "591358eb4d1531e9563ee0813e4301c552ce364c912ce684d16576eabf195dc3",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-errorhandling-l1-1-0.dll",
+      "original_sha256": "d56ce7b1cd76108ad6c137326ec694a14c99d48c3d7b0ace8c3ff4d9bcee3ce8",
+      "annotated_sha256": "d56ce7b1cd76108ad6c137326ec694a14c99d48c3d7b0ace8c3ff4d9bcee3ce8",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-fibers-l1-1-0.dll",
+      "original_sha256": "91d249d7bc0e38ef6bcb17158b1fdc6dd8888dc086615c9b8b750b87e52a5fb3",
+      "annotated_sha256": "91d249d7bc0e38ef6bcb17158b1fdc6dd8888dc086615c9b8b750b87e52a5fb3",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-fibers-l1-1-1.dll",
+      "original_sha256": "fc9d86cec621383eab636ebc87ddd3f5c19a3cb2a33d97be112c051d0b275429",
+      "annotated_sha256": "fc9d86cec621383eab636ebc87ddd3f5c19a3cb2a33d97be112c051d0b275429",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-file-l1-1-0.dll",
+      "original_sha256": "1ca895aba4e7435563a6b43e85eba67a0f8c74aa6a6a94d0fc48fa35535e2585",
+      "annotated_sha256": "1ca895aba4e7435563a6b43e85eba67a0f8c74aa6a6a94d0fc48fa35535e2585",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-file-l1-2-0.dll",
+      "original_sha256": "4cadbc0c39da7c6722206fdcebd670abe5b8d261e7b041dd94f9397a89d1990d",
+      "annotated_sha256": "4cadbc0c39da7c6722206fdcebd670abe5b8d261e7b041dd94f9397a89d1990d",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-file-l2-1-0.dll",
+      "original_sha256": "93c624b366ba16c643fc8933070a26f03b073ad0cf7f80173266d67536c61989",
+      "annotated_sha256": "93c624b366ba16c643fc8933070a26f03b073ad0cf7f80173266d67536c61989",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-handle-l1-1-0.dll",
+      "original_sha256": "39095f59c41d76ec81bb2723d646fde4c148e7cc3402f4980d2ade95cb9c84f9",
+      "annotated_sha256": "39095f59c41d76ec81bb2723d646fde4c148e7cc3402f4980d2ade95cb9c84f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-heap-l1-1-0.dll",
+      "original_sha256": "8f105771b236dbcb859de271f0a6822ce1cb79c36988dd42c9e3f6f55c5f7eb9",
+      "annotated_sha256": "8f105771b236dbcb859de271f0a6822ce1cb79c36988dd42c9e3f6f55c5f7eb9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-interlocked-l1-1-0.dll",
+      "original_sha256": "53b25e753ca785bf8b695d89dde5818a318890211dc992a89146f16658f0b606",
+      "annotated_sha256": "53b25e753ca785bf8b695d89dde5818a318890211dc992a89146f16658f0b606",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+      "original_sha256": "a9b13a1cd1b8c19b0c6b4afcd5bb0dd29c0e2288231ac9e6db8510094ce68ba6",
+      "annotated_sha256": "a9b13a1cd1b8c19b0c6b4afcd5bb0dd29c0e2288231ac9e6db8510094ce68ba6",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-libraryloader-l1-1-0.dll",
+      "original_sha256": "7f39ba298b41e4963047341288cab36b6a241835ee11ba4ad70f44dacd40906c",
+      "annotated_sha256": "7f39ba298b41e4963047341288cab36b6a241835ee11ba4ad70f44dacd40906c",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-localization-l1-2-0.dll",
+      "original_sha256": "6ee44dd0d8510dc024c9f7c79b1b9fa88c987b26b6beb6653ddd11751c34e5dc",
+      "annotated_sha256": "6ee44dd0d8510dc024c9f7c79b1b9fa88c987b26b6beb6653ddd11751c34e5dc",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-memory-l1-1-0.dll",
+      "original_sha256": "0512a35316ec9180437f86696a84c5c06a7e4e82e050055a656e5bf9fca206f9",
+      "annotated_sha256": "0512a35316ec9180437f86696a84c5c06a7e4e82e050055a656e5bf9fca206f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-namedpipe-l1-1-0.dll",
+      "original_sha256": "c05f1fffe3b5a2738ea54ce9485cca026fb9635f982626fba1e1dcc531897273",
+      "annotated_sha256": "c05f1fffe3b5a2738ea54ce9485cca026fb9635f982626fba1e1dcc531897273",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-processenvironment-l1-1-0.dll",
+      "original_sha256": "c4eca98c3c67b6395d5b005b00ac1eb0318b86b23aa71035a44c2b1602befba9",
+      "annotated_sha256": "c4eca98c3c67b6395d5b005b00ac1eb0318b86b23aa71035a44c2b1602befba9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-processthreads-l1-1-0.dll",
+      "original_sha256": "5ccb89e93d67bc3288d4e84649c5346e66e15e3d7cd65d989daf3f4cb584be9a",
+      "annotated_sha256": "5ccb89e93d67bc3288d4e84649c5346e66e15e3d7cd65d989daf3f4cb584be9a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-processthreads-l1-1-1.dll",
+      "original_sha256": "4ad565a8ba3ef0ea8ab87221ad11f83ee0bc844ce236607958406663b407333e",
+      "annotated_sha256": "4ad565a8ba3ef0ea8ab87221ad11f83ee0bc844ce236607958406663b407333e",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-profile-l1-1-0.dll",
+      "original_sha256": "7809160932f44e59b021699f5bc68799eb7293ee1fa926d6fcca3c3445302e61",
+      "annotated_sha256": "7809160932f44e59b021699f5bc68799eb7293ee1fa926d6fcca3c3445302e61",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "original_sha256": "9dc1e91e71c7c054854bd1487cb4e6946d82c9f463430f1c4e8d1471005172b1",
+      "annotated_sha256": "9dc1e91e71c7c054854bd1487cb4e6946d82c9f463430f1c4e8d1471005172b1",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-string-l1-1-0.dll",
+      "original_sha256": "60fc31d2a0c634412f529dba76af3b9bf991352877c6dae528186d3935704cfd",
+      "annotated_sha256": "60fc31d2a0c634412f529dba76af3b9bf991352877c6dae528186d3935704cfd",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-synch-l1-1-0.dll",
+      "original_sha256": "3a72b4f29f39a265d32ad12f0ce15dbf60129c840e10d84d427829ede45e78ad",
+      "annotated_sha256": "3a72b4f29f39a265d32ad12f0ce15dbf60129c840e10d84d427829ede45e78ad",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-synch-l1-2-0.dll",
+      "original_sha256": "efc1e4460984a73cf47a3def033af1c8f3b1dbc1a56cd27781d3aacf3e3330cb",
+      "annotated_sha256": "efc1e4460984a73cf47a3def033af1c8f3b1dbc1a56cd27781d3aacf3e3330cb",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-sysinfo-l1-1-0.dll",
+      "original_sha256": "b203d862ddef1dd62bf623fc866c7f7a9c317c1c2ae30d1f52cb41f955b5698e",
+      "annotated_sha256": "b203d862ddef1dd62bf623fc866c7f7a9c317c1c2ae30d1f52cb41f955b5698e",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-sysinfo-l1-2-0.dll",
+      "original_sha256": "2703635d835396afd0f138d7c73751afe7e33a24f4225d08c1690b0a371932c0",
+      "annotated_sha256": "2703635d835396afd0f138d7c73751afe7e33a24f4225d08c1690b0a371932c0",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-timezone-l1-1-0.dll",
+      "original_sha256": "33f4fddc181066fce06b2227bded813f95e94ed1f3d785e982c6b6b56c510c57",
+      "annotated_sha256": "33f4fddc181066fce06b2227bded813f95e94ed1f3d785e982c6b6b56c510c57",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-core-util-l1-1-0.dll",
+      "original_sha256": "6eda016742a6171205a387a14b3c0b331841567740376f56768f8c151724207d",
+      "annotated_sha256": "6eda016742a6171205a387a14b3c0b331841567740376f56768f8c151724207d",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-crt-conio-l1-1-0.dll",
+      "original_sha256": "b762061b688aae679afe788904d2c9970f74a7dac98f3b42463d08f25e483d3f",
+      "annotated_sha256": "b762061b688aae679afe788904d2c9970f74a7dac98f3b42463d08f25e483d3f",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-crt-convert-l1-1-0.dll",
+      "original_sha256": "ebb2ae5535a64f65daeab8235585114fc9dd2cf1a49f5852d446250b998b6ae4",
+      "annotated_sha256": "ebb2ae5535a64f65daeab8235585114fc9dd2cf1a49f5852d446250b998b6ae4",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-crt-environment-l1-1-0.dll",
+      "original_sha256": "17d63275d00bdd8670422b95bd264c532998e0a1b041079e54fce4b6b7a55819",
+      "annotated_sha256": "17d63275d00bdd8670422b95bd264c532998e0a1b041079e54fce4b6b7a55819",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-crt-filesystem-l1-1-0.dll",
+      "original_sha256": "9a9e2a65a281644e368d0f272b95ba5f6b445d1c35910d06056c5ebeb77402db",
+      "annotated_sha256": "9a9e2a65a281644e368d0f272b95ba5f6b445d1c35910d06056c5ebeb77402db",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-crt-heap-l1-1-0.dll",
+      "original_sha256": "bab9ac3ec83e380ae51e4295ef3bf2c738627812d3a49d1e713661abbc8dc57a",
+      "annotated_sha256": "bab9ac3ec83e380ae51e4295ef3bf2c738627812d3a49d1e713661abbc8dc57a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-crt-locale-l1-1-0.dll",
+      "original_sha256": "bd14c67ea28e21d6257ad780a37122c9b5773f69e693f5db6bffaee4d839526e",
+      "annotated_sha256": "bd14c67ea28e21d6257ad780a37122c9b5773f69e693f5db6bffaee4d839526e",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-crt-math-l1-1-0.dll",
+      "original_sha256": "606d66d82db562ea7979179d06486a0f94d079941d26b80a1e2c49d29959df6f",
+      "annotated_sha256": "606d66d82db562ea7979179d06486a0f94d079941d26b80a1e2c49d29959df6f",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-crt-multibyte-l1-1-0.dll",
+      "original_sha256": "95f49efbe8107786733fa7c474025cf3fee0ac632f240367b296c736d06572aa",
+      "annotated_sha256": "95f49efbe8107786733fa7c474025cf3fee0ac632f240367b296c736d06572aa",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-crt-private-l1-1-0.dll",
+      "original_sha256": "1bc82bed6143d2bf1b6b08a7809f4a5e29317d6fddd338a7da3c0223522e4bbf",
+      "annotated_sha256": "1bc82bed6143d2bf1b6b08a7809f4a5e29317d6fddd338a7da3c0223522e4bbf",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-crt-process-l1-1-0.dll",
+      "original_sha256": "f6156b1020380ec4f0e48577ebedaaef5fb1ab1f337d8b4e72e6a33a7567a9cc",
+      "annotated_sha256": "f6156b1020380ec4f0e48577ebedaaef5fb1ab1f337d8b4e72e6a33a7567a9cc",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-crt-runtime-l1-1-0.dll",
+      "original_sha256": "c5902934d026d7e15fbe9917d474f3322846a41a25e66f4b2b1f758801879f4b",
+      "annotated_sha256": "c5902934d026d7e15fbe9917d474f3322846a41a25e66f4b2b1f758801879f4b",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-crt-stdio-l1-1-0.dll",
+      "original_sha256": "a9c5a153d8c0286f9b41a2b1c65854ad9e6471b8755b7de87bae4470e60bcab6",
+      "annotated_sha256": "a9c5a153d8c0286f9b41a2b1c65854ad9e6471b8755b7de87bae4470e60bcab6",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-crt-string-l1-1-0.dll",
+      "original_sha256": "25b8f83a7767211b11132775a0e27a45aa4ec8ab4e6572599f9c172ae3606b40",
+      "annotated_sha256": "25b8f83a7767211b11132775a0e27a45aa4ec8ab4e6572599f9c172ae3606b40",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-crt-time-l1-1-0.dll",
+      "original_sha256": "7c7f6393f06de11750adb09cc5698ae55cd9fb27b2e51e207286feb1b5b2b156",
+      "annotated_sha256": "7c7f6393f06de11750adb09cc5698ae55cd9fb27b2e51e207286feb1b5b2b156",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/api-ms-win-crt-utility-l1-1-0.dll",
+      "original_sha256": "d8ba5f17b9ffcbf3aeaf3fa1da226832d2fa90f81acce0cd669464e76ce434ac",
+      "annotated_sha256": "d8ba5f17b9ffcbf3aeaf3fa1da226832d2fa90f81acce0cd669464e76ce434ac",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/awt.dll",
+      "original_sha256": "358e7d8b59bf2f544a6a2b495d070abe34c6aeacc91667fdd46572bb19b73cc5",
+      "annotated_sha256": "358e7d8b59bf2f544a6a2b495d070abe34c6aeacc91667fdd46572bb19b73cc5",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/dt_socket.dll",
+      "original_sha256": "3678022ec5c6bb5d3acf6fbf047f204b617aca57cb01ce3698d23e80da0667d5",
+      "annotated_sha256": "3678022ec5c6bb5d3acf6fbf047f204b617aca57cb01ce3698d23e80da0667d5",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/extnet.dll",
+      "original_sha256": "12b6d1760f218c75ea70885cc22f1cf22d6f1f87dc7b75c583729e478bea4bd7",
+      "annotated_sha256": "12b6d1760f218c75ea70885cc22f1cf22d6f1f87dc7b75c583729e478bea4bd7",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/fontmanager.dll",
+      "original_sha256": "b08bad15f0497ae383e9db02cc548a323692cc77dccdf9166392f7f528231f64",
+      "annotated_sha256": "b08bad15f0497ae383e9db02cc548a323692cc77dccdf9166392f7f528231f64",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/freetype.dll",
+      "original_sha256": "1fca733dd0035e6f0030baec539e9d9790e04497e715c4fdb58d39e9da5208cb",
+      "annotated_sha256": "1fca733dd0035e6f0030baec539e9d9790e04497e715c4fdb58d39e9da5208cb",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/instrument.dll",
+      "original_sha256": "58a7f2472125697c608b7bc6f3647d574d1574ecff49339845e28b0f15743aa9",
+      "annotated_sha256": "58a7f2472125697c608b7bc6f3647d574d1574ecff49339845e28b0f15743aa9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/j2gss.dll",
+      "original_sha256": "8138fff7985f7b0c301d571350e49598567533dabaa9b1b9b711d1d5e9a4c01d",
+      "annotated_sha256": "8138fff7985f7b0c301d571350e49598567533dabaa9b1b9b711d1d5e9a4c01d",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/j2pcsc.dll",
+      "original_sha256": "b2dccd537940d16cea49fda42df5ac7bbc72f24bc8fc4b55e7c2cb8ea5091cda",
+      "annotated_sha256": "b2dccd537940d16cea49fda42df5ac7bbc72f24bc8fc4b55e7c2cb8ea5091cda",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/j2pkcs11.dll",
+      "original_sha256": "a022757d606ac072090122429d80d9a52534901003d048579f65727669e498bd",
+      "annotated_sha256": "a022757d606ac072090122429d80d9a52534901003d048579f65727669e498bd",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/jaas.dll",
+      "original_sha256": "06a942b0231fbea64bcd784ead65d5ed70698551a64ce4907d424062191c6b9b",
+      "annotated_sha256": "06a942b0231fbea64bcd784ead65d5ed70698551a64ce4907d424062191c6b9b",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/jabswitch.exe",
+      "original_sha256": "e316cf5faaa6d542f2a2f30d2c4a5d051f61811cb1e7440867ef1f80edfa61c8",
+      "annotated_sha256": "e316cf5faaa6d542f2a2f30d2c4a5d051f61811cb1e7440867ef1f80edfa61c8",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/jaccessinspector.exe",
+      "original_sha256": "b6384de220119f7e9c649fc08ca2bd15f4ad06af06b813c798e44c12fc521d98",
+      "annotated_sha256": "b6384de220119f7e9c649fc08ca2bd15f4ad06af06b813c798e44c12fc521d98",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/jaccesswalker.exe",
+      "original_sha256": "398d912243dc42ad032d19c0a83ebf67bba65ea27d457e73a0ae636c10d6c180",
+      "annotated_sha256": "398d912243dc42ad032d19c0a83ebf67bba65ea27d457e73a0ae636c10d6c180",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/java.dll",
+      "original_sha256": "e4cbd1c144a8347463240ce4d567b31c4a4994f031f082d7b60d55738f9d36aa",
+      "annotated_sha256": "e4cbd1c144a8347463240ce4d567b31c4a4994f031f082d7b60d55738f9d36aa",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/java.exe",
+      "original_sha256": "1977f302375adbb920d41dac65c7e22eb9c2ed8e1e8d6258964154ff16f14406",
+      "annotated_sha256": "1977f302375adbb920d41dac65c7e22eb9c2ed8e1e8d6258964154ff16f14406",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/javaaccessbridge.dll",
+      "original_sha256": "3c2e48a555d95085e2647d545acf6f29df402c24f12c558b190e511b0ec691b5",
+      "annotated_sha256": "3c2e48a555d95085e2647d545acf6f29df402c24f12c558b190e511b0ec691b5",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/javajpeg.dll",
+      "original_sha256": "f3ceecee8d9035e1712d9a36487dc2af563db897a277c824245f2b27580da544",
+      "annotated_sha256": "f3ceecee8d9035e1712d9a36487dc2af563db897a277c824245f2b27580da544",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/javaw.exe",
+      "original_sha256": "326c477cf91039f50f4ffb507801972882ea09546bd9e2c9f36e9d32a5aa7a97",
+      "annotated_sha256": "326c477cf91039f50f4ffb507801972882ea09546bd9e2c9f36e9d32a5aa7a97",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/jawt.dll",
+      "original_sha256": "7a3414204ebd9980ca8e9e20c3866d9f3768a485e00deeeeb2499e2d28c8b521",
+      "annotated_sha256": "7a3414204ebd9980ca8e9e20c3866d9f3768a485e00deeeeb2499e2d28c8b521",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/jdwp.dll",
+      "original_sha256": "7c99c9ee8c2888b810d61956990811d65eb1bc2646e08ce42fd85329fb363ac9",
+      "annotated_sha256": "7c99c9ee8c2888b810d61956990811d65eb1bc2646e08ce42fd85329fb363ac9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/jfr.exe",
+      "original_sha256": "d870dbd21cbee75546738700f6ecc587d59538d26d63f47cac8d6b4eef9b8e7b",
+      "annotated_sha256": "d870dbd21cbee75546738700f6ecc587d59538d26d63f47cac8d6b4eef9b8e7b",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/jimage.dll",
+      "original_sha256": "ccbd2249f4437395977cdca262cdce4a27e077a14ac9dec63095b0db0c88a23c",
+      "annotated_sha256": "ccbd2249f4437395977cdca262cdce4a27e077a14ac9dec63095b0db0c88a23c",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/jli.dll",
+      "original_sha256": "6c15f990b5d849859d090becbf92365d08dd249971d4fa2236a7e653e7b7630f",
+      "annotated_sha256": "6c15f990b5d849859d090becbf92365d08dd249971d4fa2236a7e653e7b7630f",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/jrunscript.exe",
+      "original_sha256": "3f7410356090a9d09c7001a0ca8383362f6e6a7be076ce1814303551a27ca3db",
+      "annotated_sha256": "3f7410356090a9d09c7001a0ca8383362f6e6a7be076ce1814303551a27ca3db",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/jsound.dll",
+      "original_sha256": "7aeb27db70236f5d324be556286b51fd2155272308657c80e7cbf56753e562b3",
+      "annotated_sha256": "7aeb27db70236f5d324be556286b51fd2155272308657c80e7cbf56753e562b3",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/jsvml.dll",
+      "original_sha256": "9545eba8addf14c7f46b8bd1c08ec2ce85bf9a08e641dd927ad25fc810aaa2b3",
+      "annotated_sha256": "9545eba8addf14c7f46b8bd1c08ec2ce85bf9a08e641dd927ad25fc810aaa2b3",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/keytool.exe",
+      "original_sha256": "38767197bb826db7bcdfbd0eae3c7578dc4d05d6d7db8368e677aad7505f6678",
+      "annotated_sha256": "38767197bb826db7bcdfbd0eae3c7578dc4d05d6d7db8368e677aad7505f6678",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/kinit.exe",
+      "original_sha256": "11674d20f9f793a382c78ba29a6d916cab85e867fd23fc44fabca5d2429ce51c",
+      "annotated_sha256": "11674d20f9f793a382c78ba29a6d916cab85e867fd23fc44fabca5d2429ce51c",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/klist.exe",
+      "original_sha256": "adb5a4b2ec292fd9536fe8ba56b5405a7d10c77fbdcf7ddc41b2dba2e657366a",
+      "annotated_sha256": "adb5a4b2ec292fd9536fe8ba56b5405a7d10c77fbdcf7ddc41b2dba2e657366a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/ktab.exe",
+      "original_sha256": "0e7f6a7349a2a6618cb27387200ac55d91fbf887eceb3978c739cf067fe00353",
+      "annotated_sha256": "0e7f6a7349a2a6618cb27387200ac55d91fbf887eceb3978c739cf067fe00353",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/lcms.dll",
+      "original_sha256": "5d081163a10593e581051a804d463f02c2e0e506b7a0577c4642c56ce7803dff",
+      "annotated_sha256": "5d081163a10593e581051a804d463f02c2e0e506b7a0577c4642c56ce7803dff",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/management.dll",
+      "original_sha256": "a6796610847846548e10c35ba237c05fe74a05002968d2c4388ac1c5a22d1a58",
+      "annotated_sha256": "a6796610847846548e10c35ba237c05fe74a05002968d2c4388ac1c5a22d1a58",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/management_agent.dll",
+      "original_sha256": "3db84603fb0aa3d7274e161acdfd4dac52449c6ad12253f55e6827aea92bfc0c",
+      "annotated_sha256": "3db84603fb0aa3d7274e161acdfd4dac52449c6ad12253f55e6827aea92bfc0c",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/management_ext.dll",
+      "original_sha256": "0b870da11960755b3ca9b94a13b11b85edf9249299b3865fdb1c03c364b0f46e",
+      "annotated_sha256": "0b870da11960755b3ca9b94a13b11b85edf9249299b3865fdb1c03c364b0f46e",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/mlib_image.dll",
+      "original_sha256": "3161b6a9fad7d3a929be2d578c63add47648c4be336ecbacd413689844762ca1",
+      "annotated_sha256": "3161b6a9fad7d3a929be2d578c63add47648c4be336ecbacd413689844762ca1",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/msvcp140.dll",
+      "original_sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+      "annotated_sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/net.dll",
+      "original_sha256": "363b5784dc8a64eb82f10eae337ab0e600a9e10aa88fabca15cb1fe9950be653",
+      "annotated_sha256": "363b5784dc8a64eb82f10eae337ab0e600a9e10aa88fabca15cb1fe9950be653",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/nio.dll",
+      "original_sha256": "4571b9e62b49e18561b29aa13ce9257c3f3529967657d8386e39e26e37b4922f",
+      "annotated_sha256": "4571b9e62b49e18561b29aa13ce9257c3f3529967657d8386e39e26e37b4922f",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/prefs.dll",
+      "original_sha256": "cd2a65c7e10f5e1352103fa1f3bc79a0297865f403dbbff8485d72f5b2fc004a",
+      "annotated_sha256": "cd2a65c7e10f5e1352103fa1f3bc79a0297865f403dbbff8485d72f5b2fc004a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/rmi.dll",
+      "original_sha256": "4b5da9c92ca0d20ee1910b74f9e6286ca3a25f94bc3eb75806f55d90b03daef6",
+      "annotated_sha256": "4b5da9c92ca0d20ee1910b74f9e6286ca3a25f94bc3eb75806f55d90b03daef6",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/rmiregistry.exe",
+      "original_sha256": "22a3d2924fc06fade7ad2c9e146133ac7ffd3d2dbc16af5723d68820b2b548d8",
+      "annotated_sha256": "22a3d2924fc06fade7ad2c9e146133ac7ffd3d2dbc16af5723d68820b2b548d8",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/server/classes.jsa",
+      "original_sha256": "d647693e0b1a645fa8b23b8ff783818c58c017d635d8ed538e115365d21f9aa1",
+      "annotated_sha256": "d647693e0b1a645fa8b23b8ff783818c58c017d635d8ed538e115365d21f9aa1",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/server/classes_nocoops.jsa",
+      "original_sha256": "87efdf477f33643fda8faf1aaff5cf6127b1329792dc6e341c64cc43507281ac",
+      "annotated_sha256": "87efdf477f33643fda8faf1aaff5cf6127b1329792dc6e341c64cc43507281ac",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/server/jvm.dll",
+      "original_sha256": "6b9a2354b41134986d61d1f8ff0f9614e3a6b7e235469b7e9260fe7a1d9bb84a",
+      "annotated_sha256": "6b9a2354b41134986d61d1f8ff0f9614e3a6b7e235469b7e9260fe7a1d9bb84a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/splashscreen.dll",
+      "original_sha256": "9b35352de5ed51a4f109c03f41e075163a076dcd80b12f9dc5391311f4e8ab30",
+      "annotated_sha256": "9b35352de5ed51a4f109c03f41e075163a076dcd80b12f9dc5391311f4e8ab30",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/sspi_bridge.dll",
+      "original_sha256": "29d8884b5acf67eac9ade73c07d879c0fc911ead1c8293f670bc11006a30a7ce",
+      "annotated_sha256": "29d8884b5acf67eac9ade73c07d879c0fc911ead1c8293f670bc11006a30a7ce",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/sunmscapi.dll",
+      "original_sha256": "8043cb27ba90a68185441d59aacceeb241fa603aa90d70ba453c0e78c789e205",
+      "annotated_sha256": "8043cb27ba90a68185441d59aacceeb241fa603aa90d70ba453c0e78c789e205",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/ucrtbase.dll",
+      "original_sha256": "2e5fb14b7bf8540278f3614a12f0226e56a7cc9e64b81cbd976c6fcf2f71cbfb",
+      "annotated_sha256": "2e5fb14b7bf8540278f3614a12f0226e56a7cc9e64b81cbd976c6fcf2f71cbfb",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/vcruntime140.dll",
+      "original_sha256": "02c6aa0e6e624411a9f19b0360a7865ab15908e26024510e5c38a9c08362c35a",
+      "annotated_sha256": "02c6aa0e6e624411a9f19b0360a7865ab15908e26024510e5c38a9c08362c35a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/vcruntime140_1.dll",
+      "original_sha256": "7dd9aa02e271c68ca6d5f18d651d23a15d7259715af43326578f7dde27f37637",
+      "annotated_sha256": "7dd9aa02e271c68ca6d5f18d651d23a15d7259715af43326578f7dde27f37637",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/verify.dll",
+      "original_sha256": "5337b2ead28600e047c974b0121ade3a62006ec2b74461be0a0538eef2293c90",
+      "annotated_sha256": "5337b2ead28600e047c974b0121ade3a62006ec2b74461be0a0538eef2293c90",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/w2k_lsa_auth.dll",
+      "original_sha256": "9cf25a59b2ff5714f5bccd53f149eef503917f7128da4e630c78ab980e951ba6",
+      "annotated_sha256": "9cf25a59b2ff5714f5bccd53f149eef503917f7128da4e630c78ab980e951ba6",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/windowsaccessbridge-64.dll",
+      "original_sha256": "93a24f4948a90e71332a4e379e0259c7e41e72934fd2f5d4f6033833f7dbe961",
+      "annotated_sha256": "93a24f4948a90e71332a4e379e0259c7e41e72934fd2f5d4f6033833f7dbe961",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/WinFallbackLookup.dll",
+      "original_sha256": "e60e70b34a67bd9d28abb5f0c5ce2d8b8a9bf05625bdc73a19b7aba312bf06fd",
+      "annotated_sha256": "e60e70b34a67bd9d28abb5f0c5ce2d8b8a9bf05625bdc73a19b7aba312bf06fd",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/bin/zip.dll",
+      "original_sha256": "a96a5cd67013edf93fac2044c0797cd35759dd2237f1940968bcc1952ed294cd",
+      "annotated_sha256": "a96a5cd67013edf93fac2044c0797cd35759dd2237f1940968bcc1952ed294cd",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/conf/logging.properties",
+      "original_sha256": "b62d2733ab99556b108a1951d894c5a8d76b1ac7a00c02c388f9eb9be046c56f",
+      "annotated_sha256": "b62d2733ab99556b108a1951d894c5a8d76b1ac7a00c02c388f9eb9be046c56f",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/conf/management/jmxremote.access",
+      "original_sha256": "0c25d26ee212ca1e8c33f67c3c460d43fe849c3a1d23dbe341148517602b280c",
+      "annotated_sha256": "0c25d26ee212ca1e8c33f67c3c460d43fe849c3a1d23dbe341148517602b280c",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/conf/management/management.properties",
+      "original_sha256": "f80096ec028dcb71625c398ec16d12023cafc6a1c055aceaed07d02e8d56f637",
+      "annotated_sha256": "f80096ec028dcb71625c398ec16d12023cafc6a1c055aceaed07d02e8d56f637",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/conf/net.properties",
+      "original_sha256": "56dd1f6095c189c1052f6baa32e457efc09de4832e19cdb82bb236dc8abfee9f",
+      "annotated_sha256": "56dd1f6095c189c1052f6baa32e457efc09de4832e19cdb82bb236dc8abfee9f",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/conf/security/java.policy",
+      "original_sha256": "1224c11b69032c80e1493416641c82a37e558913a41f959f83ab2f96f097d6c0",
+      "annotated_sha256": "1224c11b69032c80e1493416641c82a37e558913a41f959f83ab2f96f097d6c0",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/conf/security/java.security",
+      "original_sha256": "5cd497073edfd7fc26c68e92caee264a739db43d6781f8d8e8b74efbd107cfe7",
+      "annotated_sha256": "5cd497073edfd7fc26c68e92caee264a739db43d6781f8d8e8b74efbd107cfe7",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/conf/security/policy/limited/default_local.policy",
+      "original_sha256": "2b2627548e61316150d47ffc3e6cad465ca05b3cccd4785eb7d21aa7baa0f441",
+      "annotated_sha256": "2b2627548e61316150d47ffc3e6cad465ca05b3cccd4785eb7d21aa7baa0f441",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/conf/security/policy/limited/default_US_export.policy",
+      "original_sha256": "758b930a526fc670ab7537f8c26321527050a31f5f42149a2dda623c56a0a1a9",
+      "annotated_sha256": "758b930a526fc670ab7537f8c26321527050a31f5f42149a2dda623c56a0a1a9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/conf/security/policy/limited/exempt_local.policy",
+      "original_sha256": "8c3d7648abcd95a272ce12db870082937f4d7f6878d730d83cb7fbb31eb8b2c9",
+      "annotated_sha256": "8c3d7648abcd95a272ce12db870082937f4d7f6878d730d83cb7fbb31eb8b2c9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/conf/security/policy/README.txt",
+      "original_sha256": "6da0747334b0fea7592fd92614b2bbc8b126535e129b1fee483774d914e98eb5",
+      "annotated_sha256": "6da0747334b0fea7592fd92614b2bbc8b126535e129b1fee483774d914e98eb5",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/conf/security/policy/unlimited/default_local.policy",
+      "original_sha256": "8d8a318e6d90dfd7e26612d2b6385aa704f686ca6134c551f8928418d92b851a",
+      "annotated_sha256": "8d8a318e6d90dfd7e26612d2b6385aa704f686ca6134c551f8928418d92b851a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/conf/security/policy/unlimited/default_US_export.policy",
+      "original_sha256": "758b930a526fc670ab7537f8c26321527050a31f5f42149a2dda623c56a0a1a9",
+      "annotated_sha256": "758b930a526fc670ab7537f8c26321527050a31f5f42149a2dda623c56a0a1a9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/conf/sound.properties",
+      "original_sha256": "299c2360b6155eb28990ec49cd21753f97e43442fe8fab03e04f3e213df43a66",
+      "annotated_sha256": "299c2360b6155eb28990ec49cd21753f97e43442fe8fab03e04f3e213df43a66",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.base/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916",
+      "annotated_sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.base/aes.md",
+      "original_sha256": "45c6d4da48325edfbff3dcf71c704e504c057904435ed23c6d57046d551eb69d",
+      "annotated_sha256": "45c6d4da48325edfbff3dcf71c704e504c057904435ed23c6d57046d551eb69d",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.base/asm.md",
+      "original_sha256": "1ff912740e84e024711def5fa482ffbb46eff64559760c467352dfa7c39a3307",
+      "annotated_sha256": "1ff912740e84e024711def5fa482ffbb46eff64559760c467352dfa7c39a3307",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.base/ASSEMBLY_EXCEPTION",
+      "original_sha256": "a44eb7b5caf5534c6ef536b21edb40b4d6babf91bf97d9d45596868618b2c6fb",
+      "annotated_sha256": "a44eb7b5caf5534c6ef536b21edb40b4d6babf91bf97d9d45596868618b2c6fb",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.base/c-libutl.md",
+      "original_sha256": "bef40679922d6fdfb7e4ddb223ad6722300f6054ba737bbf6188d60fcec517f9",
+      "annotated_sha256": "bef40679922d6fdfb7e4ddb223ad6722300f6054ba737bbf6188d60fcec517f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.base/cldr.md",
+      "original_sha256": "f2bd33ded550a05d59e8f659416ef382490504548d846e6388b1dffd273aa077",
+      "annotated_sha256": "f2bd33ded550a05d59e8f659416ef382490504548d846e6388b1dffd273aa077",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.base/icu.md",
+      "original_sha256": "af0057e8553906083f69c2fb9fe9ed4ae8bc2340a0b1e376a424702f00300b29",
+      "annotated_sha256": "af0057e8553906083f69c2fb9fe9ed4ae8bc2340a0b1e376a424702f00300b29",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.base/LICENSE",
+      "original_sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726",
+      "annotated_sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.base/public_suffix.md",
+      "original_sha256": "e7705b408e894e91c93968640773b1532cd9927f8a7f178020aa3c3f38c8b363",
+      "annotated_sha256": "e7705b408e894e91c93968640773b1532cd9927f8a7f178020aa3c3f38c8b363",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.base/siphash.md",
+      "original_sha256": "5a792b5a74ad2a5f3d6a7ad8b7a841116e58a772c18bc6e392320a365b222c76",
+      "annotated_sha256": "5a792b5a74ad2a5f3d6a7ad8b7a841116e58a772c18bc6e392320a365b222c76",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.base/unicode.md",
+      "original_sha256": "5e4e6623a21a63f9bc16ea54af4133b8038e490c0d499a74676f9e5a61b9c5b2",
+      "annotated_sha256": "5e4e6623a21a63f9bc16ea54af4133b8038e490c0d499a74676f9e5a61b9c5b2",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.base/wepoll.md",
+      "original_sha256": "3ac2992770080453b98c42afa807ba4b2c1738ef756b92a55c645f55e7df48f0",
+      "annotated_sha256": "3ac2992770080453b98c42afa807ba4b2c1738ef756b92a55c645f55e7df48f0",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.base/zlib.md",
+      "original_sha256": "c9c70c36a1f0325e8788771906202d42ba6ab4205caca44ec0f665707e83226b",
+      "annotated_sha256": "c9c70c36a1f0325e8788771906202d42ba6ab4205caca44ec0f665707e83226b",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.compiler/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.compiler/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.compiler/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.datatransfer/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.datatransfer/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.datatransfer/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.desktop/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.desktop/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.desktop/colorimaging.md",
+      "original_sha256": "04d61e3e8e71dd452ebe52008af5378d9f6640d14578aeb515dc5375973b0189",
+      "annotated_sha256": "04d61e3e8e71dd452ebe52008af5378d9f6640d14578aeb515dc5375973b0189",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.desktop/freetype.md",
+      "original_sha256": "553e804baecb7de7129d77c7259a6b70037d1893f1c600b41b35201695fb7758",
+      "annotated_sha256": "553e804baecb7de7129d77c7259a6b70037d1893f1c600b41b35201695fb7758",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.desktop/giflib.md",
+      "original_sha256": "206aab89ec75968e48a6a1ed6df7d8b9bfb7aea12cbe4c9345d93e5d97460a25",
+      "annotated_sha256": "206aab89ec75968e48a6a1ed6df7d8b9bfb7aea12cbe4c9345d93e5d97460a25",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.desktop/harfbuzz.md",
+      "original_sha256": "5ec7cba7f8e7fc3a089213140aab6fa1b3bd5bf8a91bf8bddb3b8d315fc5f7d0",
+      "annotated_sha256": "5ec7cba7f8e7fc3a089213140aab6fa1b3bd5bf8a91bf8bddb3b8d315fc5f7d0",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.desktop/jpeg.md",
+      "original_sha256": "580be596216ee11e2554b24ce944973acaede2ebf5ffba34a6bd8cc441c05043",
+      "annotated_sha256": "580be596216ee11e2554b24ce944973acaede2ebf5ffba34a6bd8cc441c05043",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.desktop/lcms.md",
+      "original_sha256": "843f9f6fa9c3f8109fcf4d5fe74caf7f2ae8e9bcd92238e4aff2d428c932b24b",
+      "annotated_sha256": "843f9f6fa9c3f8109fcf4d5fe74caf7f2ae8e9bcd92238e4aff2d428c932b24b",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.desktop/libpng.md",
+      "original_sha256": "f73afb394792f3aeecd959e89487603677a430e56b44eba596d8b572accfd540",
+      "annotated_sha256": "f73afb394792f3aeecd959e89487603677a430e56b44eba596d8b572accfd540",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.desktop/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.desktop/mesa3d.md",
+      "original_sha256": "63f4e6f75caebbccb95d903fb43e46ac7111b3624d0a34f146b276d7d9e7b152",
+      "annotated_sha256": "63f4e6f75caebbccb95d903fb43e46ac7111b3624d0a34f146b276d7d9e7b152",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.instrument/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.instrument/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.instrument/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.logging/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.logging/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.logging/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.management/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.management/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.management/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.management.rmi/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.management.rmi/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.management.rmi/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.naming/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.naming/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.naming/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.net.http/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.net.http/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.net.http/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.prefs/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.prefs/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.prefs/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.rmi/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.rmi/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.rmi/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.scripting/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.scripting/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.scripting/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.se/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.se/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.se/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.security.jgss/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.security.jgss/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.security.jgss/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.security.sasl/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.security.sasl/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.security.sasl/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.smartcardio/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.smartcardio/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.smartcardio/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.sql/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.sql/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.sql/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.sql.rowset/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.sql.rowset/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.sql.rowset/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.transaction.xa/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.transaction.xa/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.transaction.xa/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.xml/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.xml/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.xml/bcel.md",
+      "original_sha256": "cd578186ad93de46cca29ec8ace2b11f9da751987f3f140e6095c528596cc8c1",
+      "annotated_sha256": "cd578186ad93de46cca29ec8ace2b11f9da751987f3f140e6095c528596cc8c1",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.xml/dom.md",
+      "original_sha256": "6686e8877667584a3a7c07344baadca1a03e29f677162d87c3c0811e990d1148",
+      "annotated_sha256": "6686e8877667584a3a7c07344baadca1a03e29f677162d87c3c0811e990d1148",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.xml/jcup.md",
+      "original_sha256": "8d5dcfdf50455a3c34c753a98f21e953248af200415a9084e3f102cb6c43b8bf",
+      "annotated_sha256": "8d5dcfdf50455a3c34c753a98f21e953248af200415a9084e3f102cb6c43b8bf",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.xml/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.xml/xalan.md",
+      "original_sha256": "ea67226be5cfe19c7e79725c2c24a16676323264d69f9747c528de0b44541b03",
+      "annotated_sha256": "ea67226be5cfe19c7e79725c2c24a16676323264d69f9747c528de0b44541b03",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.xml/xerces.md",
+      "original_sha256": "472224f99de833f4f4c19f2f8a0317f22114e1c641f5d77ffa3a4280a1b80176",
+      "annotated_sha256": "472224f99de833f4f4c19f2f8a0317f22114e1c641f5d77ffa3a4280a1b80176",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.xml.crypto/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.xml.crypto/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.xml.crypto/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/java.xml.crypto/santuario.md",
+      "original_sha256": "d08690d25f660f145c73365d260ed522cd0aace8a0e1396706551b7a1ae8c9a3",
+      "annotated_sha256": "d08690d25f660f145c73365d260ed522cd0aace8a0e1396706551b7a1ae8c9a3",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.accessibility/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.accessibility/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.accessibility/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.charsets/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.charsets/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.charsets/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.crypto.cryptoki/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.crypto.cryptoki/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.crypto.cryptoki/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.crypto.cryptoki/pkcs11cryptotoken.md",
+      "original_sha256": "1f36ff1342a581142c858f90064e20633d43529ac82adb85345bd902a14e18b2",
+      "annotated_sha256": "1f36ff1342a581142c858f90064e20633d43529ac82adb85345bd902a14e18b2",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.crypto.cryptoki/pkcs11wrapper.md",
+      "original_sha256": "371974b1fca3744a3892c7ee1fcc593b8b4281fc218f4cafd2f709e9df5fd81d",
+      "annotated_sha256": "371974b1fca3744a3892c7ee1fcc593b8b4281fc218f4cafd2f709e9df5fd81d",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.crypto.ec/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.crypto.ec/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.crypto.ec/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.crypto.mscapi/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.crypto.mscapi/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.crypto.mscapi/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.dynalink/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.dynalink/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.dynalink/dynalink.md",
+      "original_sha256": "17312591cabee3ef6c34ed8897d92e4e361ba9cea41ec00dcd61a322a8fc2cdb",
+      "annotated_sha256": "17312591cabee3ef6c34ed8897d92e4e361ba9cea41ec00dcd61a322a8fc2cdb",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.dynalink/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.httpserver/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.httpserver/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.httpserver/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.incubator.foreign/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.incubator.foreign/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.incubator.foreign/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.incubator.vector/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.incubator.vector/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.incubator.vector/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.internal.vm.ci/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.internal.vm.ci/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.internal.vm.ci/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.internal.vm.compiler/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.internal.vm.compiler/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.internal.vm.compiler/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.internal.vm.compiler.management/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.internal.vm.compiler.management/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.internal.vm.compiler.management/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.jdwp.agent/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.jdwp.agent/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.jdwp.agent/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.jfr/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.jfr/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.jfr/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.jsobject/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.jsobject/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.jsobject/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.localedata/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.localedata/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.localedata/cldr.md",
+      "original_sha256": "09972449731a1d1a0863af0384aeb7839f84cac74983c96856e6c305e31ed8b2",
+      "annotated_sha256": "09972449731a1d1a0863af0384aeb7839f84cac74983c96856e6c305e31ed8b2",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.localedata/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.localedata/thaidict.md",
+      "original_sha256": "c326144a2351c9608fa708b5d7d3c5a3da03e82b66479b128e9db4969539824a",
+      "annotated_sha256": "c326144a2351c9608fa708b5d7d3c5a3da03e82b66479b128e9db4969539824a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.management/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.management/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.management/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.management.agent/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.management.agent/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.management.agent/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.management.jfr/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.management.jfr/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.management.jfr/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.naming.dns/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.naming.dns/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.naming.dns/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.naming.rmi/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.naming.rmi/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.naming.rmi/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.net/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.net/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.net/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.nio.mapmode/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.nio.mapmode/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.nio.mapmode/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.sctp/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.sctp/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.sctp/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.security.auth/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.security.auth/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.security.auth/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.security.jgss/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.security.jgss/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.security.jgss/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.unsupported/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.unsupported/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.unsupported/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.xml.dom/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.xml.dom/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.xml.dom/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.zipfs/ADDITIONAL_LICENSE_INFO",
+      "original_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "annotated_sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.zipfs/ASSEMBLY_EXCEPTION",
+      "original_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "annotated_sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/legal/jdk.zipfs/LICENSE",
+      "original_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "annotated_sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/classlist",
+      "original_sha256": "5e70bc24a91a857eb0d01eefe04a9a2d4726010a89046d972b37378336ea046d",
+      "annotated_sha256": "5e70bc24a91a857eb0d01eefe04a9a2d4726010a89046d972b37378336ea046d",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/fontconfig.bfc",
+      "original_sha256": "968ac99bbaaf8a49a474c934e73ad58f88c6c7f2a363cb44771e0378444e36ba",
+      "annotated_sha256": "968ac99bbaaf8a49a474c934e73ad58f88c6c7f2a363cb44771e0378444e36ba",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/fontconfig.properties.src",
+      "original_sha256": "b44540473b97364e0f7a8a0002dd21d7a0717028fa1533f139bc98f40c91c0f0",
+      "annotated_sha256": "b44540473b97364e0f7a8a0002dd21d7a0717028fa1533f139bc98f40c91c0f0",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/jawt.lib",
+      "original_sha256": "af64af138d14b9fd0849d7f66ad6b529a4e5ec9c25476557bf6b3d65a8ac6884",
+      "annotated_sha256": "af64af138d14b9fd0849d7f66ad6b529a4e5ec9c25476557bf6b3d65a8ac6884",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/jfr/default.jfc",
+      "original_sha256": "51099f07cbdafe8c9e12e94ea74db1c92c3e1ae950679ebf6d37a9b4be4f7634",
+      "annotated_sha256": "51099f07cbdafe8c9e12e94ea74db1c92c3e1ae950679ebf6d37a9b4be4f7634",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/jfr/profile.jfc",
+      "original_sha256": "9da7ab71c763344677cabe8898496b0aad1fb42fe49363d5e1ae00df8a1baded",
+      "annotated_sha256": "9da7ab71c763344677cabe8898496b0aad1fb42fe49363d5e1ae00df8a1baded",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/jrt-fs.jar",
+      "original_sha256": "c0ca05b7af856766e6bd6bd8af6155b7066e5bc38b6c5398be435c0d57144cd1",
+      "annotated_sha256": "c0ca05b7af856766e6bd6bd8af6155b7066e5bc38b6c5398be435c0d57144cd1",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/jvm.cfg",
+      "original_sha256": "aa9efb969444c1484e29adecab55a122458090616e766b2f1230ef05bc3867e0",
+      "annotated_sha256": "aa9efb969444c1484e29adecab55a122458090616e766b2f1230ef05bc3867e0",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/jvm.lib",
+      "original_sha256": "78d6360d8daef6bbffb3c0c4b62fb9e3d21d529de1101d167f5d533843edf321",
+      "annotated_sha256": "78d6360d8daef6bbffb3c0c4b62fb9e3d21d529de1101d167f5d533843edf321",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/modules",
+      "original_sha256": "b6180caf1b218506f1cfa425cb6571a043f5a15b394dc09f6d3290ad0150713a",
+      "annotated_sha256": "b6180caf1b218506f1cfa425cb6571a043f5a15b394dc09f6d3290ad0150713a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/psfont.properties.ja",
+      "original_sha256": "5a4bd51b969bf187ff86d94f4a71fdfbfa602762975fa3c73d264b4575f7c78f",
+      "annotated_sha256": "5a4bd51b969bf187ff86d94f4a71fdfbfa602762975fa3c73d264b4575f7c78f",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/psfontj2d.properties",
+      "original_sha256": "780c565d5af3ee6f68b887b75c041cdf46a0592f67012f12eeb691283e92630a",
+      "annotated_sha256": "780c565d5af3ee6f68b887b75c041cdf46a0592f67012f12eeb691283e92630a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/security/blocked.certs",
+      "original_sha256": "583500b76965eb54b03493372989ab4d3426f85462d1db232c5ae6706a4d6c58",
+      "annotated_sha256": "583500b76965eb54b03493372989ab4d3426f85462d1db232c5ae6706a4d6c58",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/security/cacerts",
+      "original_sha256": "229eba133aba1e538de07e695155d1c3443059d298d3a1de02d7818887ff9043",
+      "annotated_sha256": "229eba133aba1e538de07e695155d1c3443059d298d3a1de02d7818887ff9043",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/security/default.policy",
+      "original_sha256": "f6340c1f4084d6927dc6491d9a1747e5d9b761f9f8158c0e36cb4d3ce519fcda",
+      "annotated_sha256": "f6340c1f4084d6927dc6491d9a1747e5d9b761f9f8158c0e36cb4d3ce519fcda",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/security/public_suffix_list.dat",
+      "original_sha256": "37e71e43c8605f29b9072f152d0ea4708735cdf335a5b68b2bc2f875760806c3",
+      "annotated_sha256": "37e71e43c8605f29b9072f152d0ea4708735cdf335a5b68b2bc2f875760806c3",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/tzdb.dat",
+      "original_sha256": "5906b44e25a8a730131d7ba1beb5d15af27043f6536f1a169ca8a5d8b8bed8f8",
+      "annotated_sha256": "5906b44e25a8a730131d7ba1beb5d15af27043f6536f1a169ca8a5d8b8bed8f8",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/lib/tzmappings",
+      "original_sha256": "36dc51c4bf787f640a4b45cbb84ab6954f6e595cbd3617c2f5a4e1e607b38bff",
+      "annotated_sha256": "36dc51c4bf787f640a4b45cbb84ab6954f6e595cbd3617c2f5a4e1e607b38bff",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/NOTICE",
+      "original_sha256": "c02756bcd9fa8191bf0fda4451bc018414dd44ee35bf09922c24377a475e4b5a",
+      "annotated_sha256": "c02756bcd9fa8191bf0fda4451bc018414dd44ee35bf09922c24377a475e4b5a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "runtime/release",
+      "original_sha256": "9c921ee9192c9abd72d5f398481e1ed6c7204928eb29a9f42f69a0e4a2ea93d0",
+      "annotated_sha256": "9c921ee9192c9abd72d5f398481e1ed6c7204928eb29a9f42f69a0e4a2ea93d0",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "scripts/backup-before-update.ps1",
+      "original_sha256": "44e4e3e8125dc67adbad33f7fc9aa68f55505e6243a55875afe7474f2d9a2736",
+      "annotated_sha256": "5326eb5d017da1febef3df5e360e404fd0a94226322df22c8ca670aad297fd4f",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "scripts/build-installer.ps1",
+      "original_sha256": "c465c7f1508f2d311592d108ac614c4bee2cdc5a31ff72663972084e84ef6d71",
+      "annotated_sha256": "b1b22765c9e2a98caa7ba5542bef1d32d9289c94a136d80d79f21d9746636dd5",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "scripts/build.ps1",
+      "original_sha256": "53b5335afa0cd94c61b53f06e554b61b951c2227d8aed3e3251d6220e2de77bb",
+      "annotated_sha256": "ca5fb802735aaa20d3ba563534e80c07e13eb5165d56dec66c121879a54e6a50",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "scripts/build.py",
+      "original_sha256": "68129b8657dba99f15c1725c81c8958bd7e53afda944b36d7c639fcc2dfb995a",
+      "annotated_sha256": "ea514bbefd707431c0457cc1218d6e5bae790a0297ef99c23a2d8bd2eea1289b",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "scripts/i18n-coverage.cjs",
+      "original_sha256": "5e6682f1d49e545777443d1e5f57c7a83e4703b263995acec4406c51d329032b",
+      "annotated_sha256": "fa805491b2db88c04fd109823c7d4635ce4d38d334ba912a1578b3ecdffb120d",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "scripts/package.py",
+      "original_sha256": "0012fcd4ad61c81ad779fa3b27f2417c4b987f00f31f82eb1ef1c4e99c0a3be0",
+      "annotated_sha256": "ae1d1c53080aa516f8af2a4b33daceea02fd80a147909461cda339790dd01773",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "scripts/replace-web-assets.ps1",
+      "original_sha256": "bc0ee54ce61a0460e489e9c219a3a35685be8bf1bdb3aad3c737657b1c570be7",
+      "annotated_sha256": "e7ccf3d736e479d25ef8e82d1fec74a3b4b87a447dbe1d794201662768e0d3dd",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "scripts/SetupBootstrap.cs",
+      "original_sha256": "a9bda9e68b33f7018c741b0dfcdd7e981055b97ff0245c5a4cbb45c9be8870d8",
+      "annotated_sha256": "7c3e6850d9094bfe01fbd18ff006fbd19e86e6841a938599670ffe044e93c269",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "scripts/supabase-migration.ps1",
+      "original_sha256": "1109f6f3077390fb307c55d853de5e0dae3b282d506594e6814c62fca92e469e",
+      "annotated_sha256": "5f9fabea5b1932b23d5a8d89daa137c7ee891f4f80d8085da63cf2465f5516de",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "scripts/test.ps1",
+      "original_sha256": "ad6130e1cdfbef8fe854839854c33b6523b5e5a882a8f0ce372490a0c51caf70",
+      "annotated_sha256": "8d7657d599598f13e36428bf40ac554f96a963e7db5923a6db156eccef0d950a",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "scripts/test.py",
+      "original_sha256": "04c7bfb5c840a7e3f4b0b0f90b7b61477cf310d7c9d616a37156bfc87c6a4a43",
+      "annotated_sha256": "8bf3f1f3b1714baa0ae039d5547997ed7f3a81b064d9985e668dac591636770b",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "scripts/uninstall.ps1",
+      "original_sha256": "4239e23ef4e6d8816976e442a727d22292370f0a53b92107eb11d2a5837f9cf4",
+      "annotated_sha256": "3d27d34a21162c307d54c8b1cd9af248de890103e18c6cd211817aa3cc32ecad",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/AdminConsole.java",
+      "original_sha256": "970b57510d2f16f8872a871e3585c77768e52bacb88eba763b64f93eae33de4c",
+      "annotated_sha256": "04a15d1a1c4db32cf0d613e44312a99033176b8c9eb1f545b9c81592b348b962",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/AI.java",
+      "original_sha256": "512ae8cc91ffc130e85efab59f94edd901d1633bb0b3daa538f33baf57a40bd4",
+      "annotated_sha256": "5239d9088d38c76dde77d2f32fc79618cc56037f66687afb0cc84215cda00b5f",
+      "added_comment_blocks": 14,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/AnalyticsTest.java",
+      "original_sha256": "ad669dd34fee3ac91a43b9d5c6d6763c20de1ba945949a2d6b23371c9cf29e8c",
+      "annotated_sha256": "0cd579c498a40f1f1f185001e8f0666e0461ea0dd166e0580d7dfa1ff5dc7e94",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/Bootstrap.java",
+      "original_sha256": "819c72a27088d70f65d03193680f997395ff10fee3c6904d0006f48d9ab20e2e",
+      "annotated_sha256": "d88e74264ad3763822ea3ec78de5861d868954ea5ac998794125c9661ec6af51",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/CertificatePdf.java",
+      "original_sha256": "f117a58df2a727e3c35d803dc63b2b1c4f9c21d43cfe2083dfa18c86db6b34ac",
+      "annotated_sha256": "e1f9fce8ad10f78dedf77a7d30de974c68a203a8ebf75324faa409476c81b725",
+      "added_comment_blocks": 3,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/CourseLab.java",
+      "original_sha256": "a271de8b553fd472be92cbfc61fd07dbd261cb0156327724dc4c14c58763e18f",
+      "annotated_sha256": "014cb3551a5e1b38dd8b19972a1b5112bb4bd6af7c7094ba0fb47ae698773a3b",
+      "added_comment_blocks": 23,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/Database.java",
+      "original_sha256": "0e0bc8f989a036a262aa879558db6a78fc727fede308c3428b2c4ded49ed2771",
+      "annotated_sha256": "d12c04d47b80ff20284823e1da2320c1e6d6c6c26b3b1dd63360cfe3bf6e2e72",
+      "added_comment_blocks": 11,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/DesktopWindow.java",
+      "original_sha256": "14c1d1006356f2b77a1945058c14c498e9e83695ce4623b7ec9fee51bcf556db",
+      "annotated_sha256": "45436a1f9a967709904546173c795655321429bb52023a5418369b62ae650509",
+      "added_comment_blocks": 3,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/Documents.java",
+      "original_sha256": "ebdc079e53f0caecd39f3d8d3493152b2edbfd4d0ca43e9b74b1fbf7af87597f",
+      "annotated_sha256": "7f5f983a6c8fec2940a49d2c329b5df6bfb0e5c583ad8f7b81e365534a9af7c0",
+      "added_comment_blocks": 2,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/Excel.java",
+      "original_sha256": "11ab78ef26de8a10b10c51ab4c8755e4506546a90658be029bdc9eede9134bf4",
+      "annotated_sha256": "13b2a197e194a1c423fdf74f3cc8dfae9f6e89a7351e6da079d5fe39ed5c9a09",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/GoogleLink.java",
+      "original_sha256": "bafb49c29fdc5094b9bfe3f866423d034766774f9150e4cb2fa8381c3dd06103",
+      "annotated_sha256": "4d41b4a6991348fa0e35a29de469c20cc69fa3b68850482a98994cac9d3353be",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/GoogleLinkTest.java",
+      "original_sha256": "692931470716d6e61391bb8dba46f9f6f4d382419909c428ece3b60f39b22dd9",
+      "annotated_sha256": "a69eddff2544320f251a4d5553b9513f99367b1d4e805ff427319dd14bdc313c",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/HttpTest.java",
+      "original_sha256": "ed8a2472403eeb6ec35c988108eb5c98f044a81f87d6eaef27ae0a3be6e78076",
+      "annotated_sha256": "84811353e66c45543b338f251da46d4f22aec9276d7b79cd8c0ab7c76c57b52c",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/JournalExport.java",
+      "original_sha256": "b7a15188b9d38a7f27a3453ea78e84b657cd5c98183505a36cfe93509bbd1605",
+      "annotated_sha256": "afa0a91bbb24288893ada38791edd79196866236a346ea9f8b6be3917e574e1a",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/Json.java",
+      "original_sha256": "fb56bba23860e4b1f3d3174bcfda8fd2683cea5e918c79ecf78e1de50ab06500",
+      "annotated_sha256": "907f207d8b6f0d9c509c39100e75661d6093a2117b9d3ffd6c4c4e83b62347be",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/Launcher.java",
+      "original_sha256": "4fa13526a8b012cf11b4e16b29f0e5aa767b936e2661a55ccc7868e51a7577dd",
+      "annotated_sha256": "3e9dca9073e725eeda9c189998b005ea283b03bbcd1729cb5e0f020898dba3c4",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/LaunchTest.java",
+      "original_sha256": "cce3fd8a40ff1bf26a99d8f95765df3b0239aaccd0fafeacc70180d859d189c9",
+      "annotated_sha256": "5febbc2e2ea5690ba88a685a66e400a3a998581bbefa0c239be4e6b8f9d9874b",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/LearningEvidence.java",
+      "original_sha256": "3565823131a95970e4d2142a037f188752018c2cd27bd11da0d20a3950fa0133",
+      "annotated_sha256": "348212908ee872157a96e52d9fa0aa255bd1f6e769ab896ea3a7f13eba1152f0",
+      "added_comment_blocks": 10,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/LearningPlans.java",
+      "original_sha256": "d3e6004db3f6ef1ee193d0d759f6e5327f38bc0988ac53031f97eb2f85f59864",
+      "annotated_sha256": "b21bbab7f60ee5cd44d4d041026569e010378780465bf3e3af60a2314bd9f244",
+      "added_comment_blocks": 4,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/LearningTest.java",
+      "original_sha256": "64eae6cbdbff690ad53d9a117c1f0b8996b6fc54fa6d59146e4b39c7f83396af",
+      "annotated_sha256": "699afde187fdb7bd687c5b598d1225c36677a82b744dde4d0494b2c33b0c8d75",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/OriginAndDocumentTest.java",
+      "original_sha256": "53c199b88694c42b04fcb2e2c8ef738cfe132e3275b9e00d98362f2ddb66cccc",
+      "annotated_sha256": "ddf3f0052d900af58ef5013d2b622b81e82b5e45076c2cf57227322804ee44f7",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/PersistenceTest.java",
+      "original_sha256": "44beeb1609cac67232ac3000265691cf30a500bba9e9dceba5738b39cbaa0a83",
+      "annotated_sha256": "38d5410daedb61e63a05af3deca5fd9f7e4e3aecc848ea6ae08c2a7f1ee0651d",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/Runner.java",
+      "original_sha256": "60f15e7f5a66c3c3e395becf4d575cf7eb52c874914c0aaf66d786bd5b2c283a",
+      "annotated_sha256": "d44d8f46cbce71a0278215e6942137e32ed2d61687566a2a8382b30eb9e87c81",
+      "added_comment_blocks": 8,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/SafeLaunch.java",
+      "original_sha256": "1b06552c4a6c15170dc7a43b1bb293a043569e3173a3df6d9a374714f262c5f4",
+      "annotated_sha256": "60e7688678b7e1faa7bfd46111b5fb36ee99073dbe2d679299fdba634b9b4648",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/SecurityTest.java",
+      "original_sha256": "e2b10dd5061726e9eae1732d7e8bb5fe097ff65874807dbfaa9ac96d97a9dcbe",
+      "annotated_sha256": "e8846ff7aad41e67edcf4a5f4089f1520c9c3ba3808f6445aac343feebc086e6",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/Server.java",
+      "original_sha256": "4586ecb3b90ed6ebfbf76304fa2d290606bd87a68fd7630465f7482befd170d7",
+      "annotated_sha256": "2b8065544ec3d1e6c6234240bc7ae1f04213308a804d5e657876c97a63787d77",
+      "added_comment_blocks": 7,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/Service.java",
+      "original_sha256": "9aa264cffe1bc6fea7ab8a746b8472c0597b52f8c16a10aa285a711a70bf83dc",
+      "annotated_sha256": "759c6ba8455478f6412a969abbf72fc9073370e2b0a66ffec113b1946f3fc580",
+      "added_comment_blocks": 30,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/StudentAnalytics.java",
+      "original_sha256": "42a2a070e683fd46ac1897c297ae18312bdb4349cd4cd3a82e80ff5aca75b1ff",
+      "annotated_sha256": "0b40dfa157aaa5ec470817993cdf881e8bfccad6430731bdfd85f8b802603fc0",
+      "added_comment_blocks": 15,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/SuiteTest.java",
+      "original_sha256": "bfb7ede0d6465313330d138797601ecbd29d1dbb68640f2d551f616993562bcc",
+      "annotated_sha256": "89136f1412632fa3677f89adc9aa8f18d377a1a94683087cabb08d715434096e",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/SupabaseMigration.java",
+      "original_sha256": "1d37ad8308733348049adf909a8449fd85f547b8a0b2a57729fb2ff161576e3b",
+      "annotated_sha256": "1f167e09e701daeeed6d3dd7b5cf8d7b341eff3a013c973468f4dcee8885ae58",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/SupabaseMigrationTest.java",
+      "original_sha256": "e754661ec5fa3fee297d5184c491b04f295d59ff2ef17237266e6abee6697186",
+      "annotated_sha256": "1b6ee4cf103bbf885a93f0c0cde9d08080626d5715045149fb6cc46ac946a974",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/TrustedOrigin.java",
+      "original_sha256": "d34c09a5e6bd2102cb10fb40a09c9166a8557b0f147d145d6011b18456af9c71",
+      "annotated_sha256": "432db0e354ffd5e600711ba0c4547131b58b501a8a6519c5a3119f845d60c268",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/Tunnel.java",
+      "original_sha256": "0c97e7a415a7d814f02deade3f83c923c477bcad13da586f37d9d54f5740972e",
+      "annotated_sha256": "5a911fba3f3812c4ae63ac320d6382902100e362e07c55e84ee48bf66d05b089",
+      "added_comment_blocks": 3,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/TunnelTest.java",
+      "original_sha256": "5e251bfdbaa35d6735d3256d608cea2e00383309471ade0e91f17f194904d93a",
+      "annotated_sha256": "34dc2beab263ab04ea564eb87ab36f99fb6ac681bd9fca4a05ae5ebd4b2912b0",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/TutorService.java",
+      "original_sha256": "311354fc6a6f273629f6b3bb37c62b832a7da61f1f2144c2e28167e65b101e27",
+      "annotated_sha256": "8a4c08738ff38a55a7c825875b94a7f0b2b0d70fb774f8c5a46ac285a63c1a91",
+      "added_comment_blocks": 2,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/Util.java",
+      "original_sha256": "3840c9f12b4cad816de6c4be4765e7ba2125d2349df0b8c6edb610d00f932150",
+      "annotated_sha256": "3cbb9dcc85e71f7347038af528e5f670241225f76e7e586c39828b50a2948170",
+      "added_comment_blocks": 4,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/VoiceCalls.java",
+      "original_sha256": "b02f7e938470721c6214bfd45c2aeb9d46a8e97596e7085162a9084a932ccef4",
+      "annotated_sha256": "ea45d8f5fcd9650dfde86467056ab94eafe7f5c0cde9569d6ce17c4c6c421460",
+      "added_comment_blocks": 3,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/WebSecurity.java",
+      "original_sha256": "902e996f918434ba20e0c0c7eab5c8009ad17c95af38f465408a718ab1caa063",
+      "annotated_sha256": "dca2f59aba65f5e6846eed5d069e63238f9f1b98bae7e9c7a3a7b588100b05f0",
+      "added_comment_blocks": 3,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/ZerdeDesktop25.java",
+      "original_sha256": "b94f92f5e2c0742a572a614ce34c809df555c33859bfbc05af2502a57493410a",
+      "annotated_sha256": "1f301077f20bb1bd9d788a76efca07113915822758721cff35c3b409724914c7",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "src/ZerdeMain.java",
+      "original_sha256": "274c653c96a6b0994be78c9f456ef7590318628adb4dfb2a8afa25f60bf27501",
+      "annotated_sha256": "93c3c81e1f3c2ed96925fafad1ca2131dd282e4e264670dbd91798092bfc78a3",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "START_HERE.txt",
+      "original_sha256": "06dc48bcbadf4415186a552492de1a9e0290495cb39371994d20bc3812cd8d38",
+      "annotated_sha256": "06dc48bcbadf4415186a552492de1a9e0290495cb39371994d20bc3812cd8d38",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "START_SERVER.bat",
+      "original_sha256": "ebf2a4215495fd44d0b3c2c1f29da8f5953233ac8343ffe5195c91df1afed301",
+      "annotated_sha256": "ebf2a4215495fd44d0b3c2c1f29da8f5953233ac8343ffe5195c91df1afed301",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "START_SUPABASE.bat",
+      "original_sha256": "59d60b24c0be4ff0e586d8412647c0ffa181886c5a3068f52f5251dd6c5a5cc2",
+      "annotated_sha256": "59d60b24c0be4ff0e586d8412647c0ffa181886c5a3068f52f5251dd6c5a5cc2",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "START_SUPABASE.ps1",
+      "original_sha256": "509bd128f9908b0976e2165189be4a64b7c3d6b1d97add8706b6837431397c5b",
+      "annotated_sha256": "509bd128f9908b0976e2165189be4a64b7c3d6b1d97add8706b6837431397c5b",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "START_WIFI.bat",
+      "original_sha256": "7f2baa6bf3b9840c2cc53296ce056e83a9e228b8db153432cda0299b6450d75d",
+      "annotated_sha256": "7f2baa6bf3b9840c2cc53296ce056e83a9e228b8db153432cda0299b6450d75d",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "START_WINDOWS.bat",
+      "original_sha256": "b3f7319760e9f61ff02e42408f2ab56d37e68e4c78f29ae9647055e033ddc307",
+      "annotated_sha256": "b3f7319760e9f61ff02e42408f2ab56d37e68e4c78f29ae9647055e033ddc307",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "START_ZERDE_SAFE.bat",
+      "original_sha256": "a930425e8970b6e6196ed2731a347065e40525a1b50ef69bcea749cde1d6a20b",
+      "annotated_sha256": "a930425e8970b6e6196ed2731a347065e40525a1b50ef69bcea749cde1d6a20b",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "supabase/migrations/20261110172522_zerdeai_records.sql",
+      "original_sha256": "38234d582b50a1e74009f2687471c6a48c65a11a8814eaec565c38c9dc4b9db4",
+      "annotated_sha256": "38234d582b50a1e74009f2687471c6a48c65a11a8814eaec565c38c9dc4b9db4",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "SUPABASE_MIGRATION_RU.md",
+      "original_sha256": "640af5e71378fb8daf234415ca13c0f9e3a6f5c970ce24d09f0f61cbc97c6237",
+      "annotated_sha256": "640af5e71378fb8daf234415ca13c0f9e3a6f5c970ce24d09f0f61cbc97c6237",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "TEST_PROJECT.cmd",
+      "original_sha256": "aa1926f2c43c14857b04bf6682a0a18f2dcea3c9575cab3bc6313acb454a4a95",
+      "annotated_sha256": "aa1926f2c43c14857b04bf6682a0a18f2dcea3c9575cab3bc6313acb454a4a95",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "tools/cloudflared.exe",
+      "original_sha256": "76b2805253d0d6ffacb092a7acfbee99e7af6917835c0c5410e23f3ef5052da2",
+      "annotated_sha256": "76b2805253d0d6ffacb092a7acfbee99e7af6917835c0c5410e23f3ef5052da2",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "tools/quick-tunnel.yml",
+      "original_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "annotated_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "tools/SOURCE.txt",
+      "original_sha256": "3202b72fa0b2d507e1076293ab80fa4a590ae7e8e62f911d75ddb3e6edbcd7ed",
+      "annotated_sha256": "3202b72fa0b2d507e1076293ab80fa4a590ae7e8e62f911d75ddb3e6edbcd7ed",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/ANALYTICS_TEST_2026-12-01.txt",
+      "original_sha256": "76296634cf04a0bbd208811529867528f9d007158201c8d0a128735303d580b6",
+      "annotated_sha256": "76296634cf04a0bbd208811529867528f9d007158201c8d0a128735303d580b6",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/BACKUP_DOCS_STATIC_REVIEW_2026-12-01.json",
+      "original_sha256": "03f519fbc4973b711e2d8a87db6c254b5b33024a06f7325f1686cf0617c01836",
+      "annotated_sha256": "03f519fbc4973b711e2d8a87db6c254b5b33024a06f7325f1686cf0617c01836",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/browser-tests/AnalyticsUiFixture.java",
+      "original_sha256": "5fb130438e73ad8bac59b8d82efe517294cf5b3528b53f498adb1eb83dcd83f9",
+      "annotated_sha256": "5fb130438e73ad8bac59b8d82efe517294cf5b3528b53f498adb1eb83dcd83f9",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/browser-tests/README_RU.md",
+      "original_sha256": "1ff02118cb4dcc63535fc5feebd773e6c5438b80ea8df07be53e50a72f68f25c",
+      "annotated_sha256": "1ff02118cb4dcc63535fc5feebd773e6c5438b80ea8df07be53e50a72f68f25c",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/browser-tests/test_ui_isolated.py",
+      "original_sha256": "03aec75322617d29f35d07d7bb9871505508d2f90c32c0527d2ca226e2e0b242",
+      "annotated_sha256": "03aec75322617d29f35d07d7bb9871505508d2f90c32c0527d2ca226e2e0b242",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/browser-tests/test_ui_live.py",
+      "original_sha256": "a7ccbd67fa4d97fa8462e85f93df5150d0893a36a6bb415ff00967ded1d46b04",
+      "annotated_sha256": "a7ccbd67fa4d97fa8462e85f93df5150d0893a36a6bb415ff00967ded1d46b04",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/changed-files.json",
+      "original_sha256": "9039e100cfba29119bffaec9185fc8f815b6fd2f73800c876ae40a36c663de5a",
+      "annotated_sha256": "9039e100cfba29119bffaec9185fc8f815b6fd2f73800c876ae40a36c663de5a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/CODEX_WORK_LOG_2026-11-10.txt",
+      "original_sha256": "eadcb9f9a79bb1d721ac60458d120ebd74b8c0697907d1b6daff3b0ba5c074f3",
+      "annotated_sha256": "eadcb9f9a79bb1d721ac60458d120ebd74b8c0697907d1b6daff3b0ba5c074f3",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/COURSES_BROWSER_TESTS_2026-12-01.json",
+      "original_sha256": "1e666427963ff1c1bc5507c6fcc259eeee021ca104e3a8effb5d64f0b44694fc",
+      "annotated_sha256": "1e666427963ff1c1bc5507c6fcc259eeee021ca104e3a8effb5d64f0b44694fc",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/history/SHA256SUMS_before_2_5.txt",
+      "original_sha256": "1af17e65f7494270ab47e44d2208d9e6124b7c5b07b5986bc144d7f54c4be02d",
+      "annotated_sha256": "1af17e65f7494270ab47e44d2208d9e6124b7c5b07b5986bc144d7f54c4be02d",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/I18N_BASELINE_MISSING_2026-12-01.json",
+      "original_sha256": "e2aa146f7e25e817ef87c5381d1086191489361bc001d68ce959a8efc7ff2ee4",
+      "annotated_sha256": "e2aa146f7e25e817ef87c5381d1086191489361bc001d68ce959a8efc7ff2ee4",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/I18N_COVERAGE_2026-12-01.json",
+      "original_sha256": "a47c0e0bb443d8396fa5e19dc11e8c94b63241321c751899c1d901517368c4f4",
+      "annotated_sha256": "a47c0e0bb443d8396fa5e19dc11e8c94b63241321c751899c1d901517368c4f4",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/INSTALLER_BUILDER_STATIC_REVIEW_2026-12-01.json",
+      "original_sha256": "0062a02a1b8ac44129914127e6cbdb7678f43d923cb001d72fb46235fb77ab74",
+      "annotated_sha256": "0062a02a1b8ac44129914127e6cbdb7678f43d923cb001d72fb46235fb77ab74",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/INSTALLER_SYNTAX_REVIEW_2026-12-01.json",
+      "original_sha256": "a120455d947daad874c7de4d16c575350635541131b47202c67719ca61dc363e",
+      "annotated_sha256": "a120455d947daad874c7de4d16c575350635541131b47202c67719ca61dc363e",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/LaunchTest-2026-12-01.log",
+      "original_sha256": "93b151109f95b132e4ee1348b302d58c5b1756b4aee167e58fd9f888044b6c3d",
+      "annotated_sha256": "93b151109f95b132e4ee1348b302d58c5b1756b4aee167e58fd9f888044b6c3d",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/LearningTest-2026-12-01.log",
+      "original_sha256": "63b124fa7a65723a8c5fcaf09c8bfe1e7d868c71d10710f41e1b5b9ce816a419",
+      "annotated_sha256": "63b124fa7a65723a8c5fcaf09c8bfe1e7d868c71d10710f41e1b5b9ce816a419",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/AnalyticsTest.log",
+      "original_sha256": "b3bbfd42205d8c14a57aadd96080b31c708d59800c9294929811901086406568",
+      "annotated_sha256": "b3bbfd42205d8c14a57aadd96080b31c708d59800c9294929811901086406568",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/baseline-GoogleLinkTest.log",
+      "original_sha256": "b94fc0bfbc5e69e81aec4bf60bf4b7f9de3f94b284009ef3aa0cd6f519bcb9ee",
+      "annotated_sha256": "b94fc0bfbc5e69e81aec4bf60bf4b7f9de3f94b284009ef3aa0cd6f519bcb9ee",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/baseline-HttpTest.log",
+      "original_sha256": "3ce5b09f4296f104e4b8696d95d21f6df2e5830aa81449d74069cbd8c1cbbc95",
+      "annotated_sha256": "3ce5b09f4296f104e4b8696d95d21f6df2e5830aa81449d74069cbd8c1cbbc95",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/baseline-LaunchTest.log",
+      "original_sha256": "569710de8de7748630d0fdfd1ecd67cb4a679cf160f7f5aa7a836e0cb64efe26",
+      "annotated_sha256": "569710de8de7748630d0fdfd1ecd67cb4a679cf160f7f5aa7a836e0cb64efe26",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/baseline-PersistenceTest.log",
+      "original_sha256": "68ac2e76da835b21e986d28038af4134d6bb4fb3ab803183e6abf007fcedcf36",
+      "annotated_sha256": "68ac2e76da835b21e986d28038af4134d6bb4fb3ab803183e6abf007fcedcf36",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/baseline-SuiteTest.log",
+      "original_sha256": "9cdcc5ce56b31b4c9bfd1a11b3adfde2ca4007c90d4942639a2ad81463b1f01f",
+      "annotated_sha256": "9cdcc5ce56b31b4c9bfd1a11b3adfde2ca4007c90d4942639a2ad81463b1f01f",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/baseline-SupabaseMigrationTest.log",
+      "original_sha256": "63d7bea173ba7ce75225c078049462de0f7f9841a1b1762c337680c67955eb70",
+      "annotated_sha256": "63d7bea173ba7ce75225c078049462de0f7f9841a1b1762c337680c67955eb70",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/baseline-TunnelTest.log",
+      "original_sha256": "a645c2062b90e008493556b35aa0041e78dfe887a7085814f3a8f99e6972bca5",
+      "annotated_sha256": "a645c2062b90e008493556b35aa0041e78dfe887a7085814f3a8f99e6972bca5",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/build-current.log",
+      "original_sha256": "a97883fc6139f1e0c27646746092b9c2871de1b70160ff16a4e0bed8d6a4843a",
+      "annotated_sha256": "a97883fc6139f1e0c27646746092b9c2871de1b70160ff16a4e0bed8d6a4843a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/build-initial.log",
+      "original_sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171",
+      "annotated_sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/build-installer-delivery.log",
+      "original_sha256": "a97883fc6139f1e0c27646746092b9c2871de1b70160ff16a4e0bed8d6a4843a",
+      "annotated_sha256": "a97883fc6139f1e0c27646746092b9c2871de1b70160ff16a4e0bed8d6a4843a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/full-test-run.log",
+      "original_sha256": "ae7207f4c0670abcce29ad7666712bf27e5e3557e0b73cb84e9972e86b7d45a8",
+      "annotated_sha256": "ae7207f4c0670abcce29ad7666712bf27e5e3557e0b73cb84e9972e86b7d45a8",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/GoogleLinkTest.log",
+      "original_sha256": "b94fc0bfbc5e69e81aec4bf60bf4b7f9de3f94b284009ef3aa0cd6f519bcb9ee",
+      "annotated_sha256": "b94fc0bfbc5e69e81aec4bf60bf4b7f9de3f94b284009ef3aa0cd6f519bcb9ee",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/home-ui.log",
+      "original_sha256": "83987f6da600f71fb604993f84d376bdc179581231d2291d3fba50224309d763",
+      "annotated_sha256": "83987f6da600f71fb604993f84d376bdc179581231d2291d3fba50224309d763",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/HttpTest.log",
+      "original_sha256": "3ce5b09f4296f104e4b8696d95d21f6df2e5830aa81449d74069cbd8c1cbbc95",
+      "annotated_sha256": "3ce5b09f4296f104e4b8696d95d21f6df2e5830aa81449d74069cbd8c1cbbc95",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/LaunchTest.log",
+      "original_sha256": "a9f0258da5b110e68391989cb7887c6f626fa8f4e05b56280b6733423189bb5f",
+      "annotated_sha256": "a9f0258da5b110e68391989cb7887c6f626fa8f4e05b56280b6733423189bb5f",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/LearningTest.log",
+      "original_sha256": "83864daad343a0e779f0457209c1ba6c74856f760a254590eb6d6436f024e1b1",
+      "annotated_sha256": "83864daad343a0e779f0457209c1ba6c74856f760a254590eb6d6436f024e1b1",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/OriginAndDocumentTest.log",
+      "original_sha256": "d61f2e777392b6ca895ca8ac6c610902f4bd822d23b69b1e712f50138d0d4410",
+      "annotated_sha256": "d61f2e777392b6ca895ca8ac6c610902f4bd822d23b69b1e712f50138d0d4410",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/PersistenceTest.log",
+      "original_sha256": "68ac2e76da835b21e986d28038af4134d6bb4fb3ab803183e6abf007fcedcf36",
+      "annotated_sha256": "68ac2e76da835b21e986d28038af4134d6bb4fb3ab803183e6abf007fcedcf36",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/SecurityTest.log",
+      "original_sha256": "cbab8c1ab0b0a470fff2f03ad73d110e9a6a31a1382d5c75d6a5f695eb76f935",
+      "annotated_sha256": "cbab8c1ab0b0a470fff2f03ad73d110e9a6a31a1382d5c75d6a5f695eb76f935",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/SuiteTest.log",
+      "original_sha256": "c1683f639c788a590237cb12965d22172df2adcb207022c6baffee80410dff2a",
+      "annotated_sha256": "c1683f639c788a590237cb12965d22172df2adcb207022c6baffee80410dff2a",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/SupabaseMigrationTest.log",
+      "original_sha256": "170693b28e4e96e680ad0ba3c92993d91d15a591f5e3412c29774c8e594247b4",
+      "annotated_sha256": "170693b28e4e96e680ad0ba3c92993d91d15a591f5e3412c29774c8e594247b4",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/modernization/TunnelTest.log",
+      "original_sha256": "a645c2062b90e008493556b35aa0041e78dfe887a7085814f3a8f99e6972bca5",
+      "annotated_sha256": "a645c2062b90e008493556b35aa0041e78dfe887a7085814f3a8f99e6972bca5",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/OriginAndDocumentTest-2026-12-01.log",
+      "original_sha256": "55ba3246c3d9ef1735f88b33165a22b68e9296303fbba088a42f05a78b58fed0",
+      "annotated_sha256": "55ba3246c3d9ef1735f88b33165a22b68e9296303fbba088a42f05a78b58fed0",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/RECOVERY_NOTES.txt",
+      "original_sha256": "a94dd70c3952a662168908f84822cd818d007632b8edc6293c3ae140cd9dfefd",
+      "annotated_sha256": "a94dd70c3952a662168908f84822cd818d007632b8edc6293c3ae140cd9dfefd",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/screenshots/group-dark-mobile.png",
+      "original_sha256": "e4f19388c038c99d43524a0db4b69c62803326bdccf532badc5578af9ecfad78",
+      "annotated_sha256": "e4f19388c038c99d43524a0db4b69c62803326bdccf532badc5578af9ecfad78",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/screenshots/group-light-desktop.png",
+      "original_sha256": "d597ef3bd6cbad1f5fe695ee896a72b2e65944ad41cce46dd66a5dcafa3194f2",
+      "annotated_sha256": "d597ef3bd6cbad1f5fe695ee896a72b2e65944ad41cce46dd66a5dcafa3194f2",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/screenshots/journal-light-desktop.png",
+      "original_sha256": "dd7c6af90d085f76a7214c89bfc390a8a00adb4fd03f0073d85808dafff3c1d8",
+      "annotated_sha256": "dd7c6af90d085f76a7214c89bfc390a8a00adb4fd03f0073d85808dafff3c1d8",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/screenshots/profile-light-desktop.png",
+      "original_sha256": "ceff5c17b70fb2119df49ed5d4616acb52ebb9a220123b02838ad46c24ca85c1",
+      "annotated_sha256": "ceff5c17b70fb2119df49ed5d4616acb52ebb9a220123b02838ad46c24ca85c1",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/screenshots/README_RU.txt",
+      "original_sha256": "79bbe14c437241dd86f0058772c988a631ca266da52d24761514dbbc32269bcb",
+      "annotated_sha256": "79bbe14c437241dd86f0058772c988a631ca266da52d24761514dbbc32269bcb",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/screenshots/teacher-home-light.png",
+      "original_sha256": "574e7e4ecdd11de5eb23a3a441d84a25da921d8c7a47bc14fcb7f067731192d0",
+      "annotated_sha256": "574e7e4ecdd11de5eb23a3a441d84a25da921d8c7a47bc14fcb7f067731192d0",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/SHA256SUMS.txt",
+      "original_sha256": "282ea9de2cecfb2090b83286a93c5652a2570bcc07098ad9e7ca3c5d45aad670",
+      "annotated_sha256": "282ea9de2cecfb2090b83286a93c5652a2570bcc07098ad9e7ca3c5d45aad670",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/TEST_RESULTS_RU.md",
+      "original_sha256": "23f7338c8e3f8dd147fbf85b3ba0d351a997a565f70e4a2b17cebc543abe4e5f",
+      "annotated_sha256": "23f7338c8e3f8dd147fbf85b3ba0d351a997a565f70e4a2b17cebc543abe4e5f",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/ui-i18n-smoke-results.json",
+      "original_sha256": "ad19026ecfde173f8d930f2cadc4f2a2542f979e7beaadb76923e0b94976cc22",
+      "annotated_sha256": "ad19026ecfde173f8d930f2cadc4f2a2542f979e7beaadb76923e0b94976cc22",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/ui-isolated-results.json",
+      "original_sha256": "6416dde72c1eb1208562057299da650320fa5e0356f63253a3cb72d690725272",
+      "annotated_sha256": "6416dde72c1eb1208562057299da650320fa5e0356f63253a3cb72d690725272",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/ui-live-results.json",
+      "original_sha256": "33e54b1d920b29bebefa00b64d576a22f5874763d6eae1c863a511dcab31d4dd",
+      "annotated_sha256": "33e54b1d920b29bebefa00b64d576a22f5874763d6eae1c863a511dcab31d4dd",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "verification/ui-visual-results.json",
+      "original_sha256": "4a9eab201813c3b10626f57938c582bd23ef4f965f6450df011b6bbe70157f68",
+      "annotated_sha256": "4a9eab201813c3b10626f57938c582bd23ef4f965f6450df011b6bbe70157f68",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "VERSION.txt",
+      "original_sha256": "a6226a4894a450087056223584bee01b20da687bec1be373c3c8292ccd54e08e",
+      "annotated_sha256": "a6226a4894a450087056223584bee01b20da687bec1be373c3c8292ccd54e08e",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "web/analytics.js",
+      "original_sha256": "2eec39f28748f982907c7705bd0d0c56b5792a87eb0402bc5a8f5fdbc6e4994d",
+      "annotated_sha256": "b6c51131ba7a900e34abc2bddd5ca4a23b084bc96c3e713ee449a50813ad5f9f",
+      "added_comment_blocks": 9,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "web/app.js",
+      "original_sha256": "4e1cc69422e0e51bbee902b5392f10f593c5e120c1d04bbdc7b425ed7818b7f5",
+      "annotated_sha256": "fd5a9528997abda45a17138cdec33b74fa4ce2d1703dc23af6487c357a5d37f9",
+      "added_comment_blocks": 10,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "web/course-modern.css",
+      "original_sha256": "8eb240cfd2d370179c385874d543ab923b29f8f3788971330a5ecbf48b5e298d",
+      "annotated_sha256": "2e430609a726a0f7b828c9c8651eaf96605db955472dea47c842eaf1339ef5dd",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "web/courses.js",
+      "original_sha256": "e5c994b727bc0476feb98aa4213e14414adffe4fc61ff6263d6890abff7370ca",
+      "annotated_sha256": "b41f1a5fde1a45de17d6c0e3ee7ec8b449c5476a34b8a35060c510550b57557e",
+      "added_comment_blocks": 9,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "web/dashboard.css",
+      "original_sha256": "85c52c3da8f9a29a65d5c31c00c9a5c3430b6cddeef1a2073e070271ffe3a59c",
+      "annotated_sha256": "c9d11aacf60cded87fcf5ae787f8c43e5486ba83050a7df61ad8207be3473177",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "web/dashboard.js",
+      "original_sha256": "eb239809d32dae27adc8fa5e1cb697b404d1cbec1b584fa38c5946948198873b",
+      "annotated_sha256": "4dadbad28e3c1d23b679cacade01d73de298614b82ecd36e574ed6870d720df7",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "web/i18n-legacy.js",
+      "original_sha256": "adc79347b37c02d307ed7e0c0264d7a4ac6a34c5d5ce90626923d17d928159c0",
+      "annotated_sha256": "7add351cfd6df70024340ea20bc67c1c58ab44b1fa5ed2a47ab754573f38b3ec",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "web/i18n-modern.js",
+      "original_sha256": "7f66070d26800239fdd919e06089d511c28ea065753277897072ad46c71b96b2",
+      "annotated_sha256": "6bf378df0685691581c5014ed30726164b5623753e779b6f557914e38e6f7c4e",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "web/index.html",
+      "original_sha256": "48d75a0f9a9094dd2a3704c78b40d82d8bf13ce22fee4c25da5ddd3fa6b53b0d",
+      "annotated_sha256": "b8afb35833dbf367d1687458cb693bc0973b3cfd1af9f8f8a1c8098d78470f2b",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "web/modern.css",
+      "original_sha256": "29979e77f311bd9f88c3e4ebcfc7d6d1173461432b3416a160b3996a2a855cfe",
+      "annotated_sha256": "32d12fa2aeedad8dbd18a0ce5bdc48a5503f5a831acea6e9b9388ec2fc8220b1",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "web/ringtone.mp3",
+      "original_sha256": "09f1b95e0a2a3c9d36087cb6dd06ed143f008acf0138b2c8ba6ef0abfb6e19b8",
+      "annotated_sha256": "09f1b95e0a2a3c9d36087cb6dd06ed143f008acf0138b2c8ba6ef0abfb6e19b8",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "web/style.css",
+      "original_sha256": "a61f2b5322824baf7ab5f9ce75d9f3e7c03c035fdd31aa8e3aa0f22b87ecc729",
+      "annotated_sha256": "d91e2c8b55da8263cf5f7c04b64436a9bf163d5c40e4cb5f3a6dbf767c24bf10",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "web/theme.js",
+      "original_sha256": "9f0217c9fc2aa5d73ad83d1118a6859ab5b5eb9886924e754094ed6ffc656712",
+      "annotated_sha256": "8c0424f124d429e8bcd9398ecd877b1d5987b2b51302b2f9a51dc65cc1e93d2f",
+      "added_comment_blocks": 1,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "windows-lib/javafx-base-17.0.14-win.jar",
+      "original_sha256": "99541df56cd25016d80c328c1223f895b038d91a5a4425e17b0ef4cbe4a2660f",
+      "annotated_sha256": "99541df56cd25016d80c328c1223f895b038d91a5a4425e17b0ef4cbe4a2660f",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "windows-lib/javafx-controls-17.0.14-win.jar",
+      "original_sha256": "1b9d5d6be6ad4c46ff897345071c6d1567fb9b8f60c7c8b276385e433a67c9ea",
+      "annotated_sha256": "1b9d5d6be6ad4c46ff897345071c6d1567fb9b8f60c7c8b276385e433a67c9ea",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "windows-lib/javafx-graphics-17.0.14-win.jar",
+      "original_sha256": "70a76f1ad42190b94e28513b4092a4bad183baf40d053ec14c11f7f44640cfd4",
+      "annotated_sha256": "70a76f1ad42190b94e28513b4092a4bad183baf40d053ec14c11f7f44640cfd4",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "windows-lib/javafx-media-17.0.14-win.jar",
+      "original_sha256": "a72f02b0863de5616776658ec54360b7e7694c55734b1369ce63d9b10ce67f4b",
+      "annotated_sha256": "a72f02b0863de5616776658ec54360b7e7694c55734b1369ce63d9b10ce67f4b",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "windows-lib/javafx-web-17.0.14-win.jar",
+      "original_sha256": "0b089740f4f6ee2c395f4f0041418bfd7512523426246a571a2427e7ec4222ea",
+      "annotated_sha256": "0b089740f4f6ee2c395f4f0041418bfd7512523426246a571a2427e7ec4222ea",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    },
+    {
+      "path": "ЗАПУСТИТЬ_ZERDE_AI.vbs",
+      "original_sha256": "5406ea27d2bb63b7bacf1e71cbc319df252ba19c100fabaee022b19bddd1c6ac",
+      "annotated_sha256": "5406ea27d2bb63b7bacf1e71cbc319df252ba19c100fabaee022b19bddd1c6ac",
+      "added_comment_blocks": 0,
+      "unchanged_after_removing_added_comments": true
+    }
+  ]
+}

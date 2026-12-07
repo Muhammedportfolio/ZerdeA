@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-01",
+  "scope": "Static source inspection only, not Windows execution or a successful installer build.",
+  "checks": {
+    "builder_rebuilds_current_jar": true,
+    "jar_resource_hash_check_present": true,
+    "java17_class_header_check_present": true,
+    "explicit_folder_and_root_allowlist": true,
+    "unique_temporary_stage": true,
+    "known_user_data_and_secret_exclusions": true,
+    "prepare_only_honestly_reports_no_exe": true,
+    "unique_candidate_and_pe_validation": true,
+    "iexpress_exit_code_check_and_ascii_guard": true,
+    "desktop_icon_argument": true,
+    "concurrent_stdout_stderr_draining": true,
+    "bounded_captured_output": true,
+    "bootstrap_product_version": true,
+    "build_script_utf8_bom_for_windows51": true,
+    "process_only_execution_policy_preserved": true,
+    "csharp_utf8_source_encoding_argument": true
+  },
+  "all_static_checks_passed": true,
+  "tools_found": {
+    "powershell": null,
+    "pwsh": null,
+    "csc": null,
+    "dotnet": null,
+    "mcs": null,
+    "mono": null,
+    "wine": null
+  },
+  "powershell_parser_executed": false,
+  "csharp_compilation_executed": false,
+  "installer_built": false,
+  "windows_installation_executed": false,
+  "requires_windows_validation": [
+    "PowerShell parsing and execution",
+    "csc or IExpress output and resources",
+    "installation and update",
+    "desktop shortcut launches new JAR",
+    "user data preservation and uninstall",
+    "paths with spaces and Cyrillic (ordinary C# route)"
+  ],
+  "policy_note": "The existing process-scoped ExecutionPolicy parameter is preserved; no machine or GroupPolicy settings are changed."
+}

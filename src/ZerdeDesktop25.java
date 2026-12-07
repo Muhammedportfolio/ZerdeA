@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Текущее desktop-окно поверх DesktopWindow. Добавляет локальную административную вкладку и переключение между ней и основной программой.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import javafx.application.Application;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -23,7 +28,7 @@ public final class ZerdeDesktop25 extends DesktopWindow {
       if (var1.getScene() != null) {
          if (this.local != null) {
             try {
-               this.admin = new AdminConsole(this.local.db);
+               this.admin = new AdminConsole(this.local.db,this.local.http.getAddress().getPort());
             } catch (Exception var11) {
                new Alert(AlertType.WARNING, "Админ-сервер не запустился: " + var11.getMessage(), new ButtonType[0]).show();
                return;
@@ -48,8 +53,9 @@ public final class ZerdeDesktop25 extends DesktopWindow {
             var5.setOnAction(var2x -> var4.setCenter(var3));
             var6.setOnAction(var2x -> {
                var4.setCenter(var10);
-               if (var10.getEngine().getLocation() == null || !var10.getEngine().getLocation().startsWith("http://127.0.0.1:8082/")) {
-                  var10.getEngine().load("http://127.0.0.1:8082/");
+               String adminUrl="http://127.0.0.1:"+this.admin.port()+"/";
+               if (var10.getEngine().getLocation() == null || !var10.getEngine().getLocation().startsWith(adminUrl)) {
+                  var10.getEngine().load(adminUrl);
                }
             });
             var2.setRoot(var4);

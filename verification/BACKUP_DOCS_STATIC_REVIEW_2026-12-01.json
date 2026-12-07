@@ -1,0 +1,53 @@
+{
+  "kind": "static_review_only",
+  "powershellAvailable": false,
+  "powershellExecuted": false,
+  "windowsExecuted": false,
+  "checks": [
+    {
+      "name": "backup script ASCII for Windows PowerShell 5.1",
+      "passed": true
+    },
+    {
+      "name": "no process termination commands",
+      "passed": true
+    },
+    {
+      "name": "source opens read-only with exclusive sharing",
+      "passed": true
+    },
+    {
+      "name": "destination writes use CreateNew",
+      "passed": true
+    },
+    {
+      "name": "exclusive handles released in finally",
+      "passed": true
+    },
+    {
+      "name": "cloud backup excluded explicitly",
+      "passed": true
+    },
+    {
+      "name": "copy verification and unfinished marker present",
+      "passed": true
+    },
+    {
+      "name": "script reports execution limitation",
+      "passed": true
+    },
+    {
+      "name": "all local documentation links exist",
+      "passed": true
+    },
+    {
+      "name": "install instructions explicitly separate views/cloud data/account preservation",
+      "passed": true
+    },
+    {
+      "name": "security report includes fixed current protections",
+      "passed": true
+    }
+  ],
+  "note": "These content checks do not execute or parse PowerShell and do not prove successful Windows backup/restore."
+}

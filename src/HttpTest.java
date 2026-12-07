@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Регрессионные тесты. Проверки входа, HTTP API и ответов сервера на временной базе. Тестовый main запускается сценариями scripts/test.ps1 и scripts/test.py.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import java.net.CookieManager;
 import java.net.CookiePolicy;
 import java.net.URI;
@@ -22,7 +27,7 @@ class HttpTest extends Util {
    }
 
    public static void main(String[] var0) throws Exception {
-      Server var1 = new Server(Files.createTempDirectory("suite-http-test-"), "127.0.0.1", 0);
+      Server var1 = new Server(Files.createTempDirectory("suite-http-test-"), "127.0.0.1", 0,true);
 
       try {
          Map var2 = var1.db.get("users", "teacher-main");

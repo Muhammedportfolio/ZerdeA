@@ -1,0 +1,416 @@
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Build OK. Start with START_WINDOWS.bat.
+Running SuiteTest
+PASS pre-update certificates form a numbered closed cohort
+PASS new certificate stays ordinary despite backdating, same student or supplied Legacy flag
+PASS restart preserves closed membership
+PASS atomic cohort creation cannot replace an existing registry
+PASS restoring a backup without registry preserves the closed edition
+PASS archived Legacy PDF identifies its original evidence status
+PASS empty initial cohort stays permanently closed
+PASS AI parses valid object
+PASS AI accepts fenced JSON
+PASS malformed AI JSON rejected clearly
+PASS AI response requires JSON object
+PASS AI retries malformed response once
+PASS AI retries temporary provider error once
+PASS repeated AI format failure has a bounded retry
+PASS format retry limit enforced
+PASS teacher full name and Cyrillic login
+PASS duplicate surname with distinct passwords
+PASS login resolves correct duplicate surname
+PASS duplicate complete credential pair rejected
+PASS student cannot create accounts
+PASS role gate
+PASS group assignment isolation
+PASS student catalog hides answers and tests
+PASS unassigned student cannot start
+PASS attempt strips correct answers
+PASS stale revision rejected
+PASS other student attempt inaccessible
+PASS weighted grading
+PASS missing AI starter receives a Java scaffold
+PASS empty starter receives a Python scaffold
+PASS empty starter receives a C++ scaffold
+PASS existing starter remains unchanged
+PASS missing generated solution is requested separately
+PASS generated practice gets a language scaffold
+PASS unverified generated quote is removed with explicit warning
+PASS verified source quote is retained
+PASS manual source attribution remains strictly validated
+PASS missing reference cannot become a fabricated solution
+PASS journal reads submitted weighted grades without duplicating a completed task
+PASS personal analytics blocks another student
+PASS analytics requires the teacher of the assigned group
+PASS analytics chat requires a teacher
+PASS chat blocks out-of-group questions
+PASS student cannot export a peer report
+PASS own analytical PDF available
+PASS student cannot assign a grade
+PASS missing grade cannot be saved as zero
+PASS student cannot export teacher journal
+PASS journal exports xlsx
+PASS journal exports pdf
+PASS manual grade edits preserve history without duplicates
+PASS manual grades are private to the student
+PASS reading cannot complete assessed lesson
+PASS course submission restricted to enrolled student
+PASS incorrect answer leaves the lesson open
+PASS correct answer completes assessed lesson
+PASS a short quiz alone does not grant a verified course certificate
+PASS student course hides answer key
+PASS duplicate submission idempotent
+PASS published edit creates version 2
+PASS old scores stay tied to old version
+PASS old published version archived
+PASS grade override preserves original and audit
+PASS student cannot alter grade
+PASS server timeout auto-submits saved answers
+PASS attempt limit spans task versions
+PASS student cannot trash tasks
+PASS trash hides task from student
+PASS trashed task cannot be edited
+PASS trash preserves grades
+PASS restore does not republish
+PASS answers withheld until deadline
+PASS student analytics respects delayed answer release
+PASS answers released after deadline
+PASS PDF text extracted with page reference
+PASS DOCX text extracted
+PASS material stored with original and extracted pages
+PASS fabricated quote rejected
+PASS profile photo normalized
+PASS photo deletion and Kazakh preference
+PASS old password invalid after teacher reset
+PASS new password after reset works
+PASS AI keys not returned to browser
+PASS API keys excluded from backup
+PASS Excel file has valid OOXML package parts
+PASS invalid backup references rejected before mutation
+PASS failed restore leaves database intact
+PASS backup restore preserves users materials and attempts
+PASS H2 survives restart
+TOTAL 89 checks passed
+Running HttpTest
+PASS anonymous API access blocked
+PASS HTTP login issues session
+PASS HttpOnly session cookie
+PASS authenticated state strips password data
+PASS CSRF missing rejected
+PASS foreign origin rejected
+PASS valid authenticated mutation accepted
+PASS packaged web resources and CSP served
+TOTAL 8 HTTP checks passed
+Running PersistenceTest
+PASS independent browser sessions
+PASS translation preferences accept and persist the requested language settings
+PASS unsupported translation languages are rejected
+PASS translation preferences reload for their owner
+PASS student created on client A visible on client B
+PASS student without a group has no available teacher contacts
+PASS student cannot see teacher directory or network details
+PASS translation preferences default per user and stay private from public user data
+PASS assigned student can select the teacher who owns the group
+PASS student chat state includes teacher photo but keeps their preferences private
+PASS teacher chat state includes the student profile photo
+PASS chat retry is idempotent and isolated state contains the sent message
+PASS cached message translation is visible only to its intended recipient
+PASS sender cannot request a recipient-only translation for their own message
+PASS chat attachment upload is idempotent and returns metadata only
+PASS attachment-only chat message can be retried without a duplicate
+PASS chat participant can download the original attachment
+PASS authorized chat state contains attachment metadata but not file bytes
+PASS unsupported chat attachment type is rejected
+PASS all 16 supported image, document, archive and code formats are accepted
+PASS invalid UTF-8 source file is rejected
+PASS reused message id cannot change its saved content
+PASS tutor blocks direct and spaced answer requests before calling a provider
+PASS tutor dialog title is saved from the first learner question
+PASS published group course is visible to assigned student
+PASS other student cannot see private chat, attachments or unassigned course
+PASS server rejects reading another student's chat
+PASS server rejects downloading an attachment from another student's chat
+PASS shared AI setting never exposes secret
+PASS backup excludes API secret
+PASS backup restore preserves linked chat translations, attachments, course progress and tutor history records
+PASS on-disk settings are encrypted
+PASS student survives server restart
+PASS chat messages, original attachment bytes, courses and lesson progress survive server restart
+PASS AI connection survives server restart
+PASS model change retains saved key
+PASS restore/disconnect clear persists
+PASS rate limit and billing quota distinguished
+PASS errors do not echo provider secrets
+TOTAL 39 persistence and multi-client checks passed
+Running GoogleLinkTest
+PASS unconfigured OAuth cannot start
+PASS Google authorization uses PKCE S256
+PASS callback only binds loopback
+PASS invalid state rejected before external requests
+PASS PKCE verifier sent to token endpoint
+PASS key restricted to Gemini API
+PASS OAuth callback completes with mocked Google
+PASS key automatically saved to Gemini settings
+PASS callback and public status do not expose credentials
+PASS PKCE verifier sent to token endpoint
+PASS reconnect reuses same key without duplicate creation
+PASS cancel closes pending authorization
+PASS resulting Gemini key survives restart
+PASS OAuth access token is not persisted
+PASS Google permission denial handled without retry
+PASS denial does not create keys
+TOTAL 16 Google OAuth checks passed (mock provider)
+Running TunnelTest
+PASS URL alone is not a connected tunnel
+PASS registered connection exposes exact HTTPS URL
+PASS connection loss clears ready state
+PASS retry clears previous address
+PASS retry replaces only owned child process
+PASS close kills child and removes link
+PASS closed owner cannot spawn another child
+PASS early process exit reports failure with no stale URL
+PASS missing binary produces useful error
+PASS rejects lookalike external domain
+PASS paths with spaces remain a single process argument
+TOTAL 11 tunnel checks passed
+Running LaunchTest
+PASS: fresh launch, occupied-port fallback, legacy reconnect, product-marker reconnect, unrelated-service rejection
+Running SupabaseMigrationTest
+������ H2 ����� �������� (3 �����):
+  audit: 1
+  users: 1
+  zerde-admin: 1
+������� ����� ��������� ����� (��� ����������): C:\Users\TechHub\AppData\Local\Temp\zerdeai-migration-test-5950260969109413722\safe copy.migration-backup.json
+���� �������� ������� ������/���������. ������� ��� �������� � �� ���������� � GitHub.
+PASS backup format created
+PASS non-domain admin account included in full record export
+������ H2 ����� �������� (3 �����):
+  audit: 1
+  users: 1
+  zerde-admin: 1
+PASS apply refuses to fall back to H2
+������ H2 ����� �������� (3 �����):
+  audit: 1
+  users: 1
+  zerde-admin: 1
+PASS existing backup is not overwritten
+TOTAL 4 Supabase migration checks passed
+Running SecurityTest
+PASS non-finite JSON numbers cannot poison saved records
+PASS ambiguous duplicate JSON fields are rejected
+PASS nonstandard signed JSON numbers are rejected
+PASS excessively nested JSON is rejected without stack overflow
+PASS non-finite generated values cannot be serialized as invalid JSON
+PASS fresh installation creates a private unique first-login credential
+PASS fresh installations never share a built-in password hash
+PASS teacher sees only own students, including no foreign unassigned accounts
+PASS creator can manage own unassigned student
+PASS teacher cannot reset or transfer another teacher's student
+PASS rejected account edit leaves persisted data intact
+PASS unassigned account ownership cannot be bypassed
+PASS unrestricted task audience is still limited to the teacher's groups
+PASS student catalog never includes another teacher's unrestricted task
+PASS teacher cannot target a student outside permitted groups
+PASS English assignment content is accepted by the server
+PASS call coordination accepts a current teacher-student relationship without contacting a provider
+PASS former teacher cannot list historical attempts after group transfer
+PASS former teacher cannot request a transferred student's attempt by ID
+PASS student retains access to own historical attempts after transfer
+PASS group transfer revokes an in-progress call before any further audio is relayed
+PASS historical chat membership cannot authorize a new call outside current groups
+PASS domain restore preserves local admin and unrelated extension records
+PASS backup restore preserves existing password hashes
+PASS invalid plan references are rejected before restore begins
+PASS failed restore leaves all five user accounts intact
+PASS test teacher authenticates
+PASS test teacher authenticates
+PASS test teacher authenticates
+PASS local server owner can download a complete backup
+PASS group teacher cannot download global account data
+PASS forwarded localhost requests cannot download global backup
+PASS proxy-origin Google setup is blocked before provider access
+PASS unexpected HTTP verbs are rejected
+PASS theme bootstrap is served without an inline-script CSP violation
+PASS active embedded objects are blocked by CSP
+PASS authenticated password change succeeds
+PASS password change revokes other active sessions
+PASS password change preserves current verified session
+PASS group teacher cannot restore or replace the whole server database
+PASS server owner can restore a validated local snapshot
+PASS restore preserves encrypted AI settings for retained teachers
+TOTAL 42 security checks passed
+Running AnalyticsTest
+PASS empty profile has null average, not zero
+PASS student cannot inspect a classmate profile
+PASS teacher cannot inspect another teacher's student
+PASS student cannot access group analytics
+PASS group selector cannot bypass teacher ownership
+PASS real zero remains a graded result
+PASS retries count separately but official average uses one latest grade
+PASS retakes do not duplicate completed work
+PASS best result and last result remain distinct
+PASS three retries of one work do not establish independent topic mastery
+PASS repeated wrong question has concrete attempt references
+PASS assignment versions share a single official family result
+PASS missing imported score is not fabricated as zero
+PASS missing score is excluded from average
+PASS zero manual grade participates in average
+PASS manual update preserves zero, author and prior revision in history
+PASS teacher edit is explicitly protected against course auto-grading
+PASS stale mark revision cannot overwrite another change
+PASS existing grade update requires revision
+PASS cleared grade stays distinct from zero and retains audit history
+PASS clearing requires an audit reason
+PASS grade mutation cannot cross teacher group boundary
+PASS students cannot change official grades
+PASS official final mark is shown separately and not double-counted in average
+PASS student analytics respects hidden answer reveal policy
+PASS authorized teacher retains concrete error analysis
+PASS topic sufficiency counts distinct graded work, excluding missing grade
+PASS server journal deduplicates and keeps cleared marks editable
+PASS group analytics counts ungraded students without lowering the average
+PASS group average derives from graded students only
+PASS empty subject selection has null group average
+PASS course trial history contributes to metrics without duplicating the best official mark
+PASS course attempts are inspectable evidence and not extra official grade rows
+PASS course recheck cannot overwrite a teacher-cleared nullable grade
+PASS changed course revision is historical evidence, not current mastery
+PASS plan generation refuses invented learning evidence
+PASS unsupported plan duration rejected
+PASS unchanged evidence reuses the seven-day plan without duplicates
+PASS local schedule is honestly labelled and does not impersonate an AI response
+PASS fourteen-day plan has Kazakh goals and criteria
+PASS thirty-day plan has English goals and criteria
+PASS student cannot publish a study-plan assignment
+PASS another teacher cannot publish this student's plan
+PASS assignment retry is idempotent
+PASS approved plan task is genuinely published to only the selected student
+PASS follow-up task has its own family without overwriting original attempts
+PASS plan reevaluation uses actual follow-up work without claiming causation
+PASS student plan hides teacher-only unpublished task suggestions
+PASS group transfer immediately revokes previous teacher profile access
+PASS group transfer removes old marks from teacher state
+PASS current teacher cannot read the previous teacher's historical assessment
+PASS forecast requires enough comparable independent work across dates
+PASS forecast refuses mixed-subject extrapolation
+PASS personal PDF renders with bundled Cyrillic font on Linux
+PASS XLSX is generated from authorized server-side rows
+PASS journal PDF export is portable
+PASS backup includes all new learning plans
+PASS backup restore preserves plan-to-task links
+PASS learning plans persist after database reopen
+PASS nullable marks and change history persist after reopen
+AnalyticsTest: 60 checks passed; isolated H2 only, no real AI calls.
+Running LearningTest
+PASS student cannot delete course
+PASS other teacher cannot delete course
+PASS deleted course is hidden from students
+PASS stale manage version rejected
+PASS course can be restored
+PASS assign all includes only teacher groups
+PASS generated practice contains a real assessment and requires teacher review
+PASS practice generator rejects insufficient automated tests
+PASS practice language is validated
+PASS conceptual legacy question selects semantic AI grading
+PASS teacher can explicitly select exact grading
+PASS code exercises always use automated tests
+PASS rubric awards semantic response using evidence and criterion weights
+PASS AI cannot award points using fabricated answer quotes
+PASS invalid rubric totals are rejected
+PASS unconfigured AI fails without treating answer as incorrect
+PASS AI failure does not create zero grade or consume attempt
+PASS test validation binds teacher and exact exercise
+PASS another teacher cannot reuse test validation
+PASS editing task invalidates test verification
+PASS student cannot obtain reference solution test output
+PASS AI code review respects course access
+PASS students cannot repair instructor tests
+PASS student course excludes reference and repair diagnostics
+PASS AI cannot replace or reorder original test inputs
+PASS output correction uses a stable test number
+PASS repair keeps original draft unmodified
+PASS repair rejects unknown test number
+PASS repair rejects duplicate output correction
+PASS enrolled student can access own teacher course
+PASS cross-group student and other teacher cannot access course
+PASS irrelevant editor language default does not invalidate text assessment mastery
+PASS student DTO removes answer keys and other audience metadata
+PASS empty learning evidence never creates completed work
+PASS reading changes viewed percentage without mastery
+PASS reading cannot certify an assessed lesson
+PASS opening an assessment records viewing without a grade or verification
+PASS required prerequisite blocks assessment skipping
+PASS course submission enforces group ownership
+PASS zero is a real failed assessment, not missing evidence
+PASS submitted answer is preserved in the owner's attempt history
+PASS repeated request token reuses the same attempt
+PASS request token cannot be reused for a different answer
+PASS network retry does not duplicate learning history
+PASS correct answer verifies current lesson revision
+PASS later failure keeps best verified current-version mark
+PASS automatic mark updates retain audit and optimistic revision
+PASS multiple lesson attempts produce only one journal result
+PASS automatic assessment never overwrites a teacher's null override
+PASS ordinary checks cannot issue course certificate without final exam and project
+PASS mastery and attempt totals use persisted evidence
+PASS already completed course issues completion certificate without retaking lessons
+PASS completion certificate records policy and actual evidence
+PASS certificate snapshots the actual course version
+PASS certificate period is based on recorded learning evidence
+PASS completion reconciliation is idempotent
+PASS incomplete student never receives completion certificate
+PASS completion PDF describes the actual requirements
+PASS assessment edit invalidates only the changed lesson's verification
+PASS stale course edit is rejected with optimistic version check
+PASS changed prerequisite must be passed again
+PASS unsafe video URL is rejected before save
+PASS duplicate lesson identifiers are rejected
+PASS teacher cannot assign course to another teacher's group
+PASS theory-only course reports insufficient assessment evidence instead of 100% mastery
+PASS certificate requires explicit exam and testable project
+PASS verified exam and project produce one evidence-backed certificate
+PASS certificate records exact learning evidence and course revision
+PASS certificate issuance is idempotent for a course revision
+PASS students cannot download another student's certificate
+PASS verified certificate exports as PDF with Kazakh text
+PASS legacy certificate cannot masquerade as a verified certificate
+PASS lesson provider context accepts all three interface languages
+PASS graded-check feedback never exposes hidden stdin echoed to stderr
+PASS tutor offers an English hint without sending an answer request to a provider
+PASS programming language is part of assessment revision
+PASS assessment role is part of assessment revision
+PASS deactivated account is rejected even with a stale caller object
+PASS student moved to another group loses course submission rights
+PASS former teacher loses access to transferred student's certificate
+PASS student keeps access to an earned certificate after group transfer
+PASS learning evidence and archived certificates survive restart
+PASS all learning attempts remain after restart
+LearningTest: 83 checks passed; Docker and live AI deliberately not exercised.
+Running OriginAndDocumentTest
+PASS same origin permits different routes and fragments
+PASS HTTPS default port and host case are normalized
+PASS scheme change is rejected
+PASS port change is rejected
+PASS different host aliases are distinct origins
+PASS lookalike host is rejected
+PASS credentials-style host confusion is rejected
+PASS non-network origins cannot receive native bridge
+PASS relative URLs and invalid ports are rejected
+PASS explicit IPv6 loopback origin is supported
+PASS 600000-character text produces all 120 chunks without short overflow
+PASS long text round-trips without truncation
+PASS text fragment IDs remain ordered past 32767 characters
+PASS document character limit is enforced
+[Fatal Error] :1:10: DOCTYPE is disallowed when the feature "http://apache.org/xml/features/disallow-doctype-decl" set to true.
+PASS DOCX parser rejects external entity declaration
+PASS DOCX limits actual cumulative inflated bytes before document XML
+PASS DOCX archive entry count is bounded
+PASS DOCX XML payload has its own 4MB bound
+PASS ordinary DOCX with preceding entries still imports
+PASS XLSX containing invalid controls is sanitized into parseable XML
+PASS Excel addresses handle AA and the last supported column
+PASS XLSX preserves Kazakh and valid Unicode while removing invalid controls
+PASS spreadsheet input remains a string rather than an executable formula
+OriginAndDocumentTest: 23 checks passed; native JavaFX navigation requires Windows validation.
+All test programs passed.

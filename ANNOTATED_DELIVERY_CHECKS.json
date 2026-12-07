@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-06",
+  "originals_unchanged": true,
+  "added_comment_blocks": 218,
+  "annotated_files": 65,
+  "java_syntax_trees_equal": 40,
+  "python_syntax_trees_equal": 3,
+  "javascript_syntax": "8 files passed",
+  "powershell_token_equality": true,
+  "guide_links_checked": 84,
+  "test_programs": [
+    "SuiteTest",
+    "HttpTest",
+    "PersistenceTest",
+    "GoogleLinkTest",
+    "TunnelTest",
+    "LaunchTest",
+    "SupabaseMigrationTest",
+    "SecurityTest",
+    "AnalyticsTest",
+    "LearningTest",
+    "OriginAndDocumentTest"
+  ],
+  "test_programs_passed": 11,
+  "claim_boundary": "Comments/documentation only. Tests use temporary databases. No Windows GUI, live AI provider, production PostgreSQL, real two-device call or installer execution is claimed."
+}

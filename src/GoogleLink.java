@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Интеграция с Google OAuth. Хранит локальные параметры подключения и выполняет обмен кодов авторизации. Для полноценной работы нужны настройки владельца и реальная авторизация.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;

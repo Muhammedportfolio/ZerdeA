@@ -1,4 +1,7 @@
-﻿$ErrorActionPreference = 'Stop'
+﻿# Учебное описание ZerdeAI (RU).
+# Удаление установки и ярлыков с отдельной обработкой пользовательских данных.
+# Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+$ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 $installDir = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
@@ -6,6 +9,54 @@ $registryPath = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Zerde
 $menuDir = Join-Path ([Environment]::GetFolderPath('StartMenu')) 'Programs\ZerdeAI'
 $desktopLink = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Zerde AI.lnk'
 $dataDir = Join-Path $env:USERPROFILE 'EduTestSuite2'
+
+# Only remove the registered dedicated application directory. A copied script
+# must never turn its parent directory into an arbitrary recursive-delete target.
+$installDir = [IO.Path]::GetFullPath($installDir).TrimEnd('\')
+$dataFull = [IO.Path]::GetFullPath($dataDir).TrimEnd('\')
+$registration = Get-ItemProperty -LiteralPath $registryPath -Name InstallLocation -ErrorAction Stop
+if (-not $registration.InstallLocation -or -not $installDir.Equals([IO.Path]::GetFullPath($registration.InstallLocation).TrimEnd('\'),[StringComparison]::OrdinalIgnoreCase)) {
+  throw 'Папка не совпадает с зарегистрированной установкой ZerdeAI. Ничего не удалено.'
+}
+if ($installDir.Length -le 3 -or $installDir -notmatch '^[A-Za-z]:\\') { throw 'Небезопасный путь программы. Ничего не удалено.' }
+foreach ($protected in @($dataFull,$env:WINDIR)) {
+  $protectedFull = [IO.Path]::GetFullPath($protected).TrimEnd('\')
+  if ($installDir.Equals($protectedFull,[StringComparison]::OrdinalIgnoreCase) -or
+      $installDir.StartsWith($protectedFull + '\',[StringComparison]::OrdinalIgnoreCase) -or
+      $protectedFull.StartsWith($installDir + '\',[StringComparison]::OrdinalIgnoreCase)) {
+    throw 'Папка программы пересекается с данными или Windows. Ничего не удалено.'
+  }
+}
+foreach ($protected in @($env:USERPROFILE,$env:LOCALAPPDATA,$env:APPDATA,$env:ProgramFiles,${env:ProgramFiles(x86)},$env:ProgramData,[Environment]::GetFolderPath('DesktopDirectory'),[Environment]::GetFolderPath('MyDocuments'))) {
+  if ($protected -and $installDir.Equals([IO.Path]::GetFullPath($protected).TrimEnd('\'),[StringComparison]::OrdinalIgnoreCase)) { throw 'Общую папку нельзя удалить как программу. Ничего не удалено.' }
+}
+foreach ($marker in @('EduTestSuite.jar','Launch_ZerdeAI.vbs','START_WINDOWS.bat')) {
+  if (-not (Test-Path -LiteralPath (Join-Path $installDir $marker) -PathType Leaf)) { throw 'Каталог не распознан как установка ZerdeAI. Ничего не удалено.' }
+}
+$ancestor = $installDir
+while ($ancestor) {
+  if (Test-Path -LiteralPath $ancestor) {
+    if (((Get-Item -LiteralPath $ancestor -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Ссылки и junction не поддерживаются при удалении. Ничего не удалено.' }
+  }
+  $parent = [IO.Directory]::GetParent($ancestor)
+  $ancestor = if ($null -eq $parent) { $null } else { $parent.FullName }
+}
+
+function Assert-NoLinkedChildren([string]$path) {
+  if (-not (Test-Path -LiteralPath $path)) { return }
+  $pending = New-Object 'System.Collections.Generic.Queue[string]'
+  $pending.Enqueue($path)
+  while ($pending.Count -gt 0) {
+    $current = Get-Item -LiteralPath ($pending.Dequeue()) -Force
+    if (($current.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Папка содержит ссылку или junction. Ничего не удалено.' }
+    if ($current.PSIsContainer) {
+      foreach ($child in @(Get-ChildItem -LiteralPath $current.FullName -Force)) {
+        if (($child.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Папка содержит ссылку или junction. Ничего не удалено.' }
+        if ($child.PSIsContainer) { $pending.Enqueue($child.FullName) }
+      }
+    }
+  }
+}
 
 function Confirm-Remove {
   $form = New-Object Windows.Forms.Form
@@ -29,18 +80,20 @@ function Confirm-Remove {
 }
 
 if (-not (Confirm-Remove)) { exit 0 }
-foreach ($proc in Get-Process javaw -ErrorAction SilentlyContinue) {
-  try {
-    if ($proc.Path -and $proc.Path.StartsWith([IO.Path]::GetFullPath($installDir).TrimEnd('\') + '\',[StringComparison]::OrdinalIgnoreCase)) {
-      [Windows.Forms.MessageBox]::Show('Сначала закройте Zerde AI и повторите удаление.','Zerde AI') | Out-Null
-      exit 1
-    }
-  } catch {}
+Assert-NoLinkedChildren $installDir
+foreach ($proc in @(Get-CimInstance Win32_Process -Filter "Name = 'java.exe' OR Name = 'javaw.exe'" -ErrorAction Stop)) {
+  if ([string]::IsNullOrWhiteSpace($proc.CommandLine)) { throw 'Не удалось проверить Java-процессы. Закройте ZerdeAI вручную и повторите. Ничего не удалено.' }
+  if (($proc.ExecutablePath -and $proc.ExecutablePath.StartsWith($installDir + '\',[StringComparison]::OrdinalIgnoreCase)) -or
+      $proc.CommandLine -match '(?i)EduTestSuite(?:\.next)?\.jar|(?:^|\s)(?:SafeLaunch|ZerdeDesktop25|ZerdeMain|DesktopWindow)(?:\s|$)') {
+    [Windows.Forms.MessageBox]::Show('Сначала закройте Zerde AI и повторите удаление.','Zerde AI') | Out-Null
+    exit 1
+  }
 }
 if ($script:removeData) {
   $expected = [IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'EduTestSuite2'))
   $actual = [IO.Path]::GetFullPath($dataDir)
   if (-not [string]::Equals($expected,$actual,[StringComparison]::OrdinalIgnoreCase) -or $actual -eq [IO.Path]::GetPathRoot($actual)) { throw 'Путь данных не прошёл проверку. Ничего не удалено.' }
+  Assert-NoLinkedChildren $dataDir
 }
 Remove-Item -LiteralPath $registryPath -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item -LiteralPath $menuDir -Recurse -Force -ErrorAction SilentlyContinue

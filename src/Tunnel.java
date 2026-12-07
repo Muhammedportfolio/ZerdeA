@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Управляет процессом cloudflared Quick Tunnel и извлекает временный внешний адрес. Ссылка маршрутизирует запросы к тому же Java-серверу; база остаётся на серверной стороне.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -33,6 +38,7 @@ final class Tunnel implements AutoCloseable {
       this.listener = var2;
    }
 
+   /* Пояснение RU: Строит команду Quick Tunnel к локальному порту приложения. */
    static List<String> command(Path var0, int var1) {
       return List.of(
          var0.resolve("tools/cloudflared.exe").toString(),
@@ -45,6 +51,7 @@ final class Tunnel implements AutoCloseable {
       );
    }
 
+   /* Пояснение RU: Возвращает текущий статус туннеля для отображения в интерфейсе. */
    synchronized Tunnel.View snapshot() {
       return this.view;
    }

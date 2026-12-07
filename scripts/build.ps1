@@ -1,4 +1,7 @@
-﻿$ErrorActionPreference = 'Stop'
+﻿# Учебное описание ZerdeAI (RU).
+# Собирает все Java-файлы с --release 17 и UTF-8, затем упаковывает классы, web и assets в JAR. При ошибке компиляции прежний JAR сохраняется.
+# Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+$ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $root
 $java = Join-Path $root 'runtime\bin\java.exe'

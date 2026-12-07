@@ -1,3 +1,6 @@
+# Учебное описание ZerdeAI (RU).
+# Оболочка контролируемого экспорта/проверки/импорта. Использование требует явного выбора параметров владельцем.
+# Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
 param(
   [Parameter(Mandatory = $true)][ValidateSet('Export','Apply')][string]$Action,
   [string]$H2DataDirectory = (Join-Path $env:USERPROFILE 'EduTestSuite2'),

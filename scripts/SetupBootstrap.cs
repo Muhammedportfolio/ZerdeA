@@ -1,9 +1,20 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * C#-оболочка самораспаковывающегося установщика. Читает payload и запускает сценарий установки.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 using System;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
+
+[assembly: AssemblyTitle("ZerdeAI Setup")]
+[assembly: AssemblyProduct("ZerdeAI")]
+[assembly: AssemblyVersion("2.5.0.0")]
+[assembly: AssemblyFileVersion("2.5.0.0")]
+[assembly: AssemblyInformationalVersion("2.5.0-review.1")]
 
 internal static class SetupBootstrap
 {
@@ -31,25 +42,65 @@ internal static class SetupBootstrap
             start.CreateNoWindow = true;
             start.RedirectStandardOutput = true;
             start.RedirectStandardError = true;
-            using (Process process = Process.Start(start))
+            using (Process process = new Process())
             {
-                string stdout = process.StandardOutput.ReadToEnd();
-                string stderr = process.StandardError.ReadToEnd();
+                var stdout = new StringBuilder();
+                var stderr = new StringBuilder();
+                process.StartInfo = start;
+                process.OutputDataReceived += delegate(object sender, DataReceivedEventArgs e) { AppendBounded(stdout, e.Data); };
+                process.ErrorDataReceived += delegate(object sender, DataReceivedEventArgs e) { AppendBounded(stderr, e.Data); };
+                if (!process.Start()) throw new InvalidOperationException("Windows PowerShell did not start.");
+                // Drain both pipes concurrently; sequential ReadToEnd can deadlock
+                // when one pipe fills while the other is being read.
+                process.BeginOutputReadLine();
+                process.BeginErrorReadLine();
                 process.WaitForExit();
-                if (process.ExitCode != 0) File.WriteAllText(Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), "ZerdeAI_Setup.error.log"), "PowerShell exit code: " + process.ExitCode + Environment.NewLine + stdout + Environment.NewLine + stderr);
+                if (process.ExitCode != 0)
+                {
+                    string report = "PowerShell exit code: " + process.ExitCode + Environment.NewLine + stdout.ToString() + Environment.NewLine + stderr.ToString();
+                    string log = WriteErrorLog(report);
+                    MessageBox(IntPtr.Zero, "Установщик ZerdeAI завершился с ошибкой. " + (log.Length == 0 ? "Не удалось записать журнал." : "Подробности: " + log), "ZerdeAI", 0x10);
+                }
                 return process.ExitCode;
             }
         }
         catch (Exception ex)
         {
-            try { File.WriteAllText(Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), "ZerdeAI_Setup.error.log"), stage + Environment.NewLine + ex); } catch { }
-            MessageBox(IntPtr.Zero, "Не удалось открыть установщик ZerdeAI. Этап: " + stage + ". Подробности: ZerdeAI_Setup.error.log", "ZerdeAI", 0x10);
+            string log = WriteErrorLog(stage + Environment.NewLine + ex);
+            MessageBox(IntPtr.Zero, "Не удалось открыть установщик ZerdeAI. Этап: " + stage + ". " + (log.Length == 0 ? "Не удалось записать журнал." : "Подробности: " + log), "ZerdeAI", 0x10);
             return 2;
         }
         finally
         {
             try { if (Directory.Exists(work)) Directory.Delete(work, true); } catch { }
         }
+    }
+
+    private static void AppendBounded(StringBuilder buffer, string line)
+    {
+        if (line == null) return;
+        lock (buffer)
+        {
+            const int limit = 65536;
+            if (buffer.Length >= limit) return;
+            int remaining = limit - buffer.Length;
+            if (line.Length > remaining) line = line.Substring(0, remaining);
+            buffer.Append(line);
+            if (buffer.Length < limit) buffer.AppendLine();
+        }
+    }
+
+    private static string WriteErrorLog(string text)
+    {
+        try
+        {
+            string directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ZerdeAI", "SetupLogs");
+            Directory.CreateDirectory(directory);
+            string path = Path.Combine(directory, "ZerdeAI_Setup.error.log");
+            File.WriteAllText(path, text, new UTF8Encoding(true));
+            return path;
+        }
+        catch { return ""; }
     }
 
     private static void Extract(string resource, string destination)

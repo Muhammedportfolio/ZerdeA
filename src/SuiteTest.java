@@ -1,3 +1,8 @@
+/*
+ * Учебное описание ZerdeAI (RU).
+ * Регрессионные тесты. Общие проверки сервисов, генерации, форматов ответов и закрытого реестра Legacy. Фикстуры и заглушки из теста не являются данными студентов. Тестовый main запускается сценариями scripts/test.ps1 и scripts/test.py.
+ * Пояснения добавлены в копию исходников; исполняемые выражения сохранены.
+ */
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -5,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Base64;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.zip.ZipEntry;
@@ -101,11 +107,57 @@ class SuiteTest extends Util {
       );
    }
 
+   static void legacyCertificates() throws Exception {
+      try(var db=new Database(Files.createTempDirectory("legacy-certificates-"),true)){
+         new Service(db);
+         db.delete("audit",Service.LEGACY_CERTIFICATES); // Simulate a pre-update database.
+         var first=m("id","old-one","student","student-one","date",100);
+         var second=m("id","old-two","student","student-two","date",200);
+         db.put("courseCertificates",first);db.put("courseCertificates",second);
+         var service=new Service(db);
+         var edition=service.certificateEdition(first);
+         ok(yes(edition,"legacyEdition")&&lng(edition.get("legacyNumber"))==1&&lng(edition.get("legacyTotal"))==2,"pre-update certificates form a numbered closed cohort");
+         var later=m("id","new-one","student","student-one","date",1,"legacyEdition",true);
+         db.put("courseCertificates",later);
+         ok(!yes(service.certificateEdition(later),"legacyEdition"),"new certificate stays ordinary despite backdating, same student or supplied Legacy flag");
+         var restarted=new Service(db);
+         ok(lng(restarted.certificateEdition(second).get("legacyTotal"))==2&&!yes(restarted.certificateEdition(later),"legacyEdition"),"restart preserves closed membership");
+         var original=db.putIfAbsent("audit",m("id",Service.LEGACY_CERTIFICATES,"members",List.of(later)));
+         ok(list(original,"members").size()==2,"atomic cohort creation cannot replace an existing registry");
+         db.delete("courseCertificates","old-one");db.delete("courseCertificates","old-two");db.delete("courseCertificates","new-one");
+         var backup=db.backup();backup.put("audit",List.of());db.restore(backup);
+         ok(yes(new Service(db).certificateEdition(first),"legacyEdition"),"restoring a backup without registry preserves the closed edition");
+         var pdfCert=copy(first);pdfCert.putAll(edition);pdfCert.put("title","Java");pdfCert.put("name","Student");pdfCert.put("grade",80);
+         try(var pdf=org.apache.pdfbox.Loader.loadPDF(CertificatePdf.render(pdfCert,"en"))){
+            String content=new org.apache.pdfbox.text.PDFTextStripper().getText(pdf);
+            ok(content.contains("LEGACY")&&content.contains("Archived certificate issuance record"),"archived Legacy PDF identifies its original evidence status");
+         }
+      }
+      try(var db=new Database(Files.createTempDirectory("legacy-empty-"),true)){
+         var service=new Service(db);var later=m("id","later","student","student","date",1);
+         db.put("courseCertificates",later);
+         ok(!yes(new Service(db).certificateEdition(later),"legacyEdition"),"empty initial cohort stays permanently closed");
+      }
+   }
+
    public static void main(String[] var0) throws Exception {
+      legacyCertificates();
+      ok(n(AI.parseAnswer("{\"value\":7}").get("value"))==7,"AI parses valid object");
+      ok(n(AI.parseAnswer("~~~json\n{\"value\":7}\n~~~".replace("~~~",String.valueOf((char)96).repeat(3))).get("value"))==7,"AI accepts fenced JSON");
+      rejects(()->AI.parseAnswer("{\"value\":7 \"other\":8}"),"malformed AI JSON rejected clearly");
+      rejects(()->AI.parseAnswer("[]"),"AI response requires JSON object");
+      class Probe extends AI { int calls; boolean broken; boolean temporary;
+         @Override Map<String,Object> performAsk(String owner,String context,String prompt){calls++;if(broken||calls==1){if(temporary)throw new TemporaryFailure(503);throw new FormatFailure();}return m("ok",true);}
+      }
+      var repaired=new Probe();ok(yes(repaired.ask("qa","context","instructions"),"ok")&&repaired.calls==2,"AI retries malformed response once");
+      var unavailable=new Probe();unavailable.temporary=true;ok(yes(unavailable.ask("qa","context","instructions"),"ok")&&unavailable.calls==2,"AI retries temporary provider error once");
+      var broken=new Probe();broken.broken=true;rejects(()->broken.ask("qa","context","instructions"),"repeated AI format failure has a bounded retry");
+      ok(broken.calls==2,"format retry limit enforced");
+
       Path var1 = Files.createTempDirectory("suite-test-");
 
       String var3;
-      try (Database var4 = new Database(var1)) {
+      try (Database var4 = new Database(var1,true)) {
          Service var5 = new Service(var4);
          Map var6 = var4.get("users", "teacher-main");
          String var7 = "qa-" + id();
@@ -153,6 +205,64 @@ class SuiteTest extends Util {
          rejects(() -> var5.getAttempt(var12, var16), "other student attempt inaccessible");
          Map var17 = var5.submit(var11, m("id", var16, "revision", 1, "answers", List.of(1, 0)));
          ok(n(var17.get("score")) == 3 && n(var17.get("total")) == 5, "weighted grading");
+         var practiceDraft=copy(var14);practiceDraft.put("type","practice");
+         practiceDraft.put("body",m("statement","Read an integer and print it.","solution","public class Main { public static void main(String[] args) {} }","tests",List.of(m("input","1","expected","1"))));
+         var5.validateTask(var6,practiceDraft);
+         ok(s(obj(practiceDraft.get("body")),"starter").contains("public class Main"),"missing AI starter receives a Java scaffold");
+         for(String language:List.of("Python","C++")){practiceDraft.put("language",language);obj(practiceDraft.get("body")).put("starter","   ");var5.validateTask(var6,practiceDraft);ok(!s(obj(practiceDraft.get("body")),"starter").isBlank(),"empty starter receives a "+language+" scaffold");}
+         obj(practiceDraft.get("body")).put("starter","custom scaffold");var5.validateTask(var6,practiceDraft);
+         ok(s(obj(practiceDraft.get("body")),"starter").equals("custom scaffold"),"existing starter remains unchanged");
+         class DraftAI extends AI {
+            int requests;
+            @Override Map<String,Object> ask(String owner,String prompt,String system){
+               requests++;
+               return requests==1?m("title","Generated practice","body",m("statement","Read an integer.","tests",List.of(m("input","1","expected","1")),"ref","missing-page","quote","invented quote")):m("solution","public class Main { public static void main(String[] args) {} }");
+            }
+         }
+         var draftProvider=new DraftAI();var generationService=new Service(var4,draftProvider);
+         var generationRequest=copy(practiceDraft);generationRequest.put("count",1);generationRequest.put("language","Java");
+         var generatedTask=generationService.generate(var6,generationRequest);
+         var generatedBody=obj(generatedTask.get("body"));
+         ok(draftProvider.requests==2&&!s(generatedBody,"solution").isBlank(),"missing generated solution is requested separately");
+         ok(s(generatedBody,"starter").contains("public class Main"),"generated practice gets a language scaffold");
+         ok(s(generatedBody,"ref").isEmpty()&&s(generatedBody,"quote").isEmpty()&&!list(generatedTask,"generationWarnings").isEmpty(),"unverified generated quote is removed with explicit warning");
+         var cited=m("type","practice","body",m("ref","p1","quote","real source"));
+         generationService.verifyGeneratedCitations(cited,m("pages",List.of(m("ref","p1","text","A real source fragment"))));
+         ok(s(obj(cited.get("body")),"quote").equals("real source"),"verified source quote is retained");
+         rejects(()->var5.validateSource(m("ref","p1","quote","invented"),m("pages",List.of(m("ref","p1","text","real source")))),"manual source attribution remains strictly validated");
+         var emptyProvider=new AI(){@Override Map<String,Object> ask(String owner,String prompt,String system){return m("solution","");}};
+         var emptyGeneration=new Service(var4,emptyProvider);
+         rejects(()->emptyGeneration.completeGeneratedPractice(var6,m("body",m("statement","Task"),"language","Java")),"missing reference cannot become a fabricated solution");
+         StudentAnalytics analytics = new StudentAnalytics(var5);
+         Map evidence = obj(analytics.profile(var6,s(var11,"id")).get("evidence"));
+         ok(n(obj(list(evidence,"attempts").get(0)).get("grade"))==60 && list(evidence,"pending").isEmpty(), "journal reads submitted weighted grades without duplicating a completed task");
+         rejects(()->analytics.profile(var12,s(var11,"id")), "personal analytics blocks another student");
+         rejects(()->analytics.profile(m("id","unassigned-teacher","role","teacher"),s(var11,"id")), "analytics requires the teacher of the assigned group");
+         var question=m("student",s(var11,"id"),"question","Progress?");
+         rejects(()->analytics.chat(var11,question),"analytics chat requires a teacher");
+         rejects(()->analytics.chat(m("id","other","role","teacher"),question),"chat blocks out-of-group questions");
+         rejects(()->analytics.pdf(var12,s(var11,"id")),"student cannot export a peer report");
+         ok(Base64.getDecoder().decode(s(analytics.pdf(var11,s(var11,"id")),"data"))[0]=='%',"own analytical PDF available");
+         var markInput=m("student",s(var11,"id"),"subject","Java","title","Oral exercise","grade",0,"comment","Review loops");
+         rejects(()->analytics.saveMark(var11,markInput),"student cannot assign a grade");
+         var missing=copy(markInput);missing.remove("grade");rejects(()->analytics.saveMark(var6,missing),"missing grade cannot be saved as zero");
+         var exportInput=m("rows",List.of(Collections.nCopies(10,"Студент"),Collections.nCopies(10,"Қайрат")),"format","xlsx");
+         rejects(()->JournalExport.export(var11,exportInput),"student cannot export teacher journal");
+         for(String format:List.of("xlsx","pdf")){exportInput.put("format",format);byte[] bytes=Base64.getDecoder().decode(s(JournalExport.export(var6,exportInput),"data"));ok(bytes.length>100 && bytes[0]==(format.equals("pdf")?'%':'P'),"journal exports "+format);}
+         var mark=analytics.saveMark(var6,markInput);
+         markInput.put("id",mark.get("id")); markInput.put("revision",mark.get("revision")); markInput.put("grade",84);
+         var revised=analytics.saveMark(var6,markInput);
+         ok(list(revised,"history").size()==1 && list(obj(analytics.profile(var11,s(var11,"id")).get("evidence")),"marks").size()==1,"manual grade edits preserve history without duplicates");
+         ok(analytics.marks(var12).isEmpty(),"manual grades are private to the student");
+         var study=var5.courseSave(var6,m("title","Java QA","groups",List.of(var9.get("id")),"published",true,"sections",List.of(m("title","Ввод","lessons",List.of(m("id","check","title","Арифметика","content","Ввод","question","2+2?","expected","4"))))));
+         var lab=new CourseLab(var5);var submission=m("course",study.get("id"),"lesson","check","answer","2");
+         rejects(()->var5.courseProgress(var11,submission),"reading cannot complete assessed lesson");
+         rejects(()->lab.checkWork(var12,submission),"course submission restricted to enrolled student");
+         ok(!yes(lab.checkWork(var11,submission),"passed"),"incorrect answer leaves the lesson open");
+         submission.put("answer","4");ok(yes(lab.checkWork(var11,submission),"passed"),"correct answer completes assessed lesson");
+         lab.checkWork(var11,submission);
+         ok(var4.all("courseCertificates").isEmpty(),"a short quiz alone does not grant a verified course certificate");
+         ok(!CourseLab.lessons(var5.coursePublic(var11,study)).get(0).containsKey("expected"),"student course hides answer key");
          Map var18 = var5.submit(var11, m("id", var16, "answers", List.of(0, 0)));
          ok(n(var18.get("score")) == 3, "duplicate submission idempotent");
          Map draftVersion = copy(var14);
@@ -188,6 +298,9 @@ class SuiteTest extends Util {
          Map var26 = var5.start(var11, m("id", var25.get("id")));
          Map var27 = var5.submit(var11, m("id", var26.get("id"), "revision", 0, "answers", List.of(1, 3)));
          ok(!var27.containsKey("details") && !yes(var27, "reveal"), "answers withheld until deadline");
+         var privateRows=list(obj(analytics.profile(var11,s(var11,"id")).get("evidence")),"attempts");
+         var privateAttempt=privateRows.stream().map(Util::obj).filter(a->s(a,"id").equals(s(var26,"id"))).findFirst().orElseThrow();
+         ok(list(privateAttempt,"errors").isEmpty(),"student analytics respects delayed answer release");
          Map var28 = var4.get("tasks", s(var25, "id"));
          obj(var28.get("settings")).put("deadline", now() - 1L);
          var4.put("tasks", var28);
@@ -294,7 +407,7 @@ class SuiteTest extends Util {
          ok(var4.all("materials").size() == 1 && var4.all("users").size() == 3, "backup restore preserves users materials and attempts");
       }
 
-      try (Database var54 = new Database(var1)) {
+      try (Database var54 = new Database(var1,true)) {
          ok(var54.all("attempts").size() == 3 && var54.get("users", var3) != null, "H2 survives restart");
       }
 

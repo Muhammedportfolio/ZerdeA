@@ -1,0 +1,65 @@
+Compile: Java17 API and bytecode via JDK21 --system runtime.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+PASS empty profile has null average, not zero
+PASS student cannot inspect a classmate profile
+PASS teacher cannot inspect another teacher's student
+PASS student cannot access group analytics
+PASS group selector cannot bypass teacher ownership
+PASS real zero remains a graded result
+PASS retries count separately but official average uses one latest grade
+PASS retakes do not duplicate completed work
+PASS best result and last result remain distinct
+PASS three retries of one work do not establish independent topic mastery
+PASS repeated wrong question has concrete attempt references
+PASS assignment versions share a single official family result
+PASS missing imported score is not fabricated as zero
+PASS missing score is excluded from average
+PASS zero manual grade participates in average
+PASS manual update preserves zero, author and prior revision in history
+PASS teacher edit is explicitly protected against course auto-grading
+PASS stale mark revision cannot overwrite another change
+PASS existing grade update requires revision
+PASS cleared grade stays distinct from zero and retains audit history
+PASS clearing requires an audit reason
+PASS grade mutation cannot cross teacher group boundary
+PASS students cannot change official grades
+PASS official final mark is shown separately and not double-counted in average
+PASS student analytics respects hidden answer reveal policy
+PASS authorized teacher retains concrete error analysis
+PASS topic sufficiency counts distinct graded work, excluding missing grade
+PASS server journal deduplicates and keeps cleared marks editable
+PASS group analytics counts ungraded students without lowering the average
+PASS group average derives from graded students only
+PASS empty subject selection has null group average
+PASS course trial history contributes to metrics without duplicating the best official mark
+PASS course attempts are inspectable evidence and not extra official grade rows
+PASS course recheck cannot overwrite a teacher-cleared nullable grade
+PASS changed course revision is historical evidence, not current mastery
+PASS plan generation refuses invented learning evidence
+PASS unsupported plan duration rejected
+PASS unchanged evidence reuses the seven-day plan without duplicates
+PASS local schedule is honestly labelled and does not impersonate an AI response
+PASS fourteen-day plan has Kazakh goals and criteria
+PASS thirty-day plan has English goals and criteria
+PASS student cannot publish a study-plan assignment
+PASS another teacher cannot publish this student's plan
+PASS assignment retry is idempotent
+PASS approved plan task is genuinely published to only the selected student
+PASS follow-up task has its own family without overwriting original attempts
+PASS plan reevaluation uses actual follow-up work without claiming causation
+PASS student plan hides teacher-only unpublished task suggestions
+PASS group transfer immediately revokes previous teacher profile access
+PASS group transfer removes old marks from teacher state
+PASS current teacher cannot read the previous teacher's historical assessment
+PASS forecast requires enough comparable independent work across dates
+PASS forecast refuses mixed-subject extrapolation
+PASS personal PDF renders with bundled Cyrillic font on Linux
+PASS XLSX is generated from authorized server-side rows
+PASS journal PDF export is portable
+PASS backup includes all new learning plans
+PASS backup restore preserves plan-to-task links
+PASS learning plans persist after database reopen
+PASS nullable marks and change history persist after reopen
+AnalyticsTest: 60 checks passed; isolated H2 only, no real AI calls.
